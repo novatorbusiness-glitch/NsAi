@@ -8,6 +8,7 @@ export const redirects: Record<string, string> = {
 	"/b24u": "/",
 	"/ex-nihilo": "/",
 	"/portfolio": "/keisy",
+	"/cases": "/keisy",
 	"/roadmap": "/keisy",
 	"/ai-training": "/",
 	"/primer-razbora": "/primer-audita", // переименовано 22.10: это аудит, а не разбор
