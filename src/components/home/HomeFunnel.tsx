@@ -43,22 +43,13 @@ export default function HomeFunnel() {
 				p.t += p.speed;
 				if (p.t > 1.02) p.t = -0.02;
 
-				let x: number;
-				let y: number;
-				if (p.ret && p.t > 0.72) {
-					// Часть частиц поднимается вверх по правой возвратной дуге (повторные покупки)
-					const k = (p.t - 0.72) / 0.3;
-					y = (0.72 - k * 0.42) * h;
-					x = cx + (0.13 + Math.sin(k * Math.PI) * 0.25) * w;
-				} else {
-					y = (0.04 + Math.min(p.t, 0.75) * 0.92) * h;
-					const halfW = (0.42 - Math.min(p.t, 0.75) * 0.36) * w;
-					x = cx + p.lane * halfW * 1.75;
-				}
+				const y = (0.04 + p.t * 0.9) * h;
+				const halfW = p.t < 0.72 ? (0.42 - p.t * 0.34) * w : 0.22 * w;
+				const x = cx + p.lane * halfW * 1.75;
 
 				ctx.beginPath();
 				ctx.arc(x, y, p.r, 0, Math.PI * 2);
-				ctx.fillStyle = p.ret ? "rgba(127, 211, 182, 0.85)" : "rgba(47, 181, 138, 0.62)";
+				ctx.fillStyle = p.ret ? "rgba(127, 211, 182, 0.8)" : "rgba(47, 181, 138, 0.58)";
 				ctx.fill();
 			}
 			raf = requestAnimationFrame(tick);
@@ -106,20 +97,6 @@ export default function HomeFunnel() {
 
 							{/* Внешний контур самой воронки */}
 							<path d="M 24,14 L 496,14 L 336,266 L 184,266 Z" fill="url(#vfCone)" stroke="rgba(127,211,182,0.16)" strokeWidth="1" />
-
-							{/* Дуга повторных продаж и лояльности (от 4 этапа обратно вверх) */}
-							<path
-								d="M 396,320 C 468,320 482,190 442,140"
-								fill="none"
-								stroke={active === 3 ? "#7fd3b6" : "rgba(127,211,182,0.38)"}
-								strokeWidth={active === 3 ? "2.4" : "1.6"}
-								strokeDasharray="5 5"
-								className="vf-loop-arc"
-							/>
-							<polygon
-								points="436,133 449,138 441,148"
-								fill={active === 3 ? "#7fd3b6" : "rgba(127,211,182,0.5)"}
-							/>
 
 							{c.stages.map((s, i) => {
 								const isOn = active === i;
