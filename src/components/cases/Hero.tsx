@@ -1,5 +1,6 @@
 import { keisy } from "@content/pages/keisy";
 import { common } from "@content/pages/common";
+import { site } from "@/config/site";
 
 // Первый экран кейсов v2: опыт целиком, две кнопки; справа объёмная сцена: три своих продукта на телефонах с подписью и цифрой, без цифр кейсов: они есть ниже (29.10).
 export default function Hero() {
@@ -14,7 +15,7 @@ export default function Hero() {
 						<h1 className="ph1">{c.h1}</h1>
 						<p className="lead">{c.lead}</p>
 						<div className="cta-row">
-							<a className="btn p" href="#contact" data-goal="cta_start">{c.primary}</a>
+							<a className="btn p" href={site.contacts.telegram} target="_blank" rel="noopener noreferrer" data-direct="1" data-goal="cta_start">{c.primary}</a>
 							<a className="btn s" href="#cases">{c.secondary}</a>
 						</div>
 					</div>

@@ -12,6 +12,8 @@ export const redirects: Record<string, string> = {
 	"/ai-training": "/",
 	"/primer-razbora": "/primer-audita", // переименовано 22.10: это аудит, а не разбор
 	"/nastavnichestvo": "/", // наставничество убрано 23.10, код — тег archive/mentorship
+	"/kak-my-rabotaem": "/",
+	"/svoya-ai-sreda": "/",
 	"/book/read": "/book",
 	"/book/00-a-znakomstvo": "/book/00-nachalo", // v2 22.10: знакомство и пролог — одна глава
 	"/book/00-b-prolog": "/book/00-nachalo",

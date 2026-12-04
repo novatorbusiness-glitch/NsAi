@@ -3,7 +3,6 @@ import Hero from "@/components/cases/Hero";
 import Path from "@/components/cases/Path";
 import Cases from "@/components/cases/Cases";
 import Products from "@/components/cases/Products";
-import Bridge from "@/components/cases/Bridge";
 import Quotes from "@/components/cases/Quotes";
 import Contact from "@/components/home/Contact";
 import { keisy } from "@content/pages/keisy";
@@ -22,9 +21,8 @@ export default function Page() {
 			<Path />
 			<Cases />
 			<Products />
-			<Bridge />
 			<Quotes />
-			<Contact h2={keisy.contactH2} />
+			<Contact h2={keisy.contactH2} hideOptions />
 			<JsonLd data={[crumbs([{ name: keisy.hero.crumb, path: "/keisy" }]), casesLd(allCases())]} />
 		</>
 	);

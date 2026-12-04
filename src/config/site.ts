@@ -20,29 +20,24 @@ export const site = {
 	// Книга на Литрес (вышла 24.10): ссылка на карточке книги на главной, на /book и в разметке Book.
 	litres: "https://www.litres.ru/book/il-ia-novitskii-34062304/neiro-voronka-kak-stroit-sistemy-prodazh-74459107/",
 	requisites: "Новицкий Илья Сергеевич, самозанятый (НПД), ИНН 550115335168",
-	// Шапка: четыре пункта; меню на телефоне и подвал — все страницы.
+	// Шапка: три пункта меню; мобильное меню и подвал — те же разделы.
 	nav: [
-		{ href: "/kak-my-rabotaem", label: "Как работаю" },
 		{ href: "/keisy", label: "Кейсы" },
-		{ href: "/svoya-ai-sreda", label: "Консультация по ИИ" },
 		{ href: "/blog", label: "Блог" },
+		{ href: "/book", label: "Книга" },
 	],
 	menu: [
-		{ href: "/kak-my-rabotaem", label: "Как работаю" },
 		{ href: "/keisy", label: "Кейсы" },
-		{ href: "/svoya-ai-sreda", label: "Консультация по ИИ" },
 		{ href: "/blog", label: "Блог" },
+		{ href: "/book", label: "Книга" },
 	],
 	footerNav: [
-		{ href: "/kak-my-rabotaem", label: "Как работаю" },
 		{ href: "/keisy", label: "Кейсы" },
-		{ href: "/svoya-ai-sreda", label: "Консультация по ИИ" },
 		{ href: "/blog", label: "Блог" },
 		{ href: "/book", label: "Книга" },
 	],
 	legal: [
 		{ href: "/privacy", label: "Политика обработки данных" },
 		{ href: "/consent", label: "Согласие на обработку данных" },
-		{ href: "/offer", label: "Оферта" },
 	],
 } as const;

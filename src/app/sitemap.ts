@@ -17,12 +17,10 @@ const changed = (...files: string[]) => {
 };
 
 const pageFiles: Record<string, string[]> = {
-	"/": ["content/pages/home.ts", "content/pages/faq.ts"],
-	"/kak-my-rabotaem": ["content/pages/kak-my-rabotaem.ts"],
+	"/": ["content/pages/home.ts"],
 	"/keisy": ["content/pages/keisy.ts", "content/cases"],
 	"/primer-chertezha": ["content/pages/primer.ts"],
 	"/primer-audita": ["content/pages/razbor.ts"],
-	"/svoya-ai-sreda": ["content/pages/sreda.ts"],
 	"/blog": ["content/pages/blog.ts", "content/blog"],
 	"/book": ["content/pages/book.ts"],
 };
