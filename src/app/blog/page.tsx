@@ -40,7 +40,7 @@ export default function BlogPage() {
 					</div>
 				</div>
 			</section>
-			<section className="alt blogs">
+			<section className="blogs">
 				<div className="wrap" id="posts">
 					<TagFilter tags={tags} all={blog.allTopics} />
 					<ArticleCard p={first} big />

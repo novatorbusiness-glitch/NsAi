@@ -11,10 +11,10 @@ export const metadata: Metadata = pageMeta(book.meta, "/book", "book");
 
 export default function Page() {
 	return (
-		<>
+		<div className="book-page">
 			<Hero />
 			<Toc />
 			<JsonLd data={[crumbs([{ name: book.hero.crumb, path: "/book" }]), bookLd(book.hero.h1, book.meta.description, chapters().length)]} />
-		</>
+		</div>
 	);
 }

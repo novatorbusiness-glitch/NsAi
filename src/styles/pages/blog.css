@@ -1,5 +1,11 @@
 /* Стили страницы: блог: список и статьи. Общее — в styles/base.css. */
-.blog-shell{position:relative;overflow-x:clip}
+.blog-shell{position:relative;overflow-x:clip;background:
+  radial-gradient(75% 28% at 15% 6%,rgba(47,181,138,.20),transparent 62%),
+  radial-gradient(65% 26% at 85% 24%,rgba(16,185,129,.12),transparent 60%),
+  radial-gradient(70% 26% at 25% 58%,rgba(47,181,138,.12),transparent 62%),
+  radial-gradient(65% 26% at 80% 82%,rgba(56,189,248,.08),transparent 60%),
+  #070c0b}
+.blog-shell .bloghero,.blog-shell .blogs,.blog-shell .final{background:transparent!important;border-top:0!important}
 .blog-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .blog-orbs .bo{position:absolute;border-radius:50%;filter:blur(90px);opacity:.22}
 .blog-orbs .bo.o1{width:52vw;height:52vw;max-width:680px;max-height:680px;left:-14vw;top:-10vw;background:radial-gradient(circle,rgba(47,181,138,.55),transparent 70%)}
