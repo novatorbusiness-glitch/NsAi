@@ -2,9 +2,9 @@
 export const site = {
 	url: "https://ilya-novitsky.ru",
 	name: "Илья Новицкий",
-	role: "архитектор продукта и продаж",
+	role: "архитектор воронок и ИИ-решений",
 	og: "/og/home.jpg",
-	roleFooter: "архитектор продукта и продаж",
+	roleFooter: "архитектор воронок и ИИ-решений",
 	metrikaId: 112582890,
 	contacts: {
 		telegram: "https://t.me/Ilya_novator",

@@ -32,6 +32,7 @@ export default function Hero() {
 			</div>
 			<div className="wrap home-wrap">
 				<div className="home-role">
+					<img className="home-avatar" src="/images/site/ilya-avatar.jpg" alt="Илья Новицкий" width={56} height={56} />
 					<span className="home-pill">{c.pill}</span>
 				</div>
 				<h1 className="home-h1"><Rich t={c.h1} /></h1>

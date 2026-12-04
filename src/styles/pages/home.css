@@ -34,7 +34,8 @@
 .ha-nodes .ha-ring{fill:none;stroke:rgba(78,227,172,.35);stroke-width:1.2;transform-origin:center;animation:haRing 3.4s ease-out infinite}
 @keyframes haRing{0%{opacity:.7}100%{opacity:.12}}
 
-.home-hero .home-role{margin:0 0 18px}
+.home-hero .home-role{display:flex;align-items:center;gap:14px;margin:0 0 18px}
+.home-hero .home-avatar{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(127,211,182,.55);box-shadow:0 0 24px -4px rgba(47,181,138,.6);flex:none}
 .home-hero .home-pill{display:inline-flex;align-items:center;padding:7px 14px;border-radius:999px;background:rgba(47,181,138,.12);border:1px solid rgba(127,211,182,.28);color:#a8e5cd;font:500 12.5px/1.2 var(--m);letter-spacing:.02em;backdrop-filter:blur(8px)}
 .home-hero .home-h1{margin:0 0 24px;max-width:22ch;font:800 clamp(32px,4.2vw,52px)/1.09 var(--f);letter-spacing:-.025em;color:#f7f8fa}
 .home-hero .home-facts{display:grid;grid-template-columns:1fr;gap:10px;margin:0 0 28px}
