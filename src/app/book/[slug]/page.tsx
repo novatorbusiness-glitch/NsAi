@@ -12,6 +12,7 @@ import JsonLd from "@/components/ui/JsonLd";
 import Redirect from "@/components/layout/Redirect";
 import Chapter from "@/components/book/Chapter";
 import Pager from "@/components/book/Pager";
+import BookSidebar from "@/components/book/BookSidebar";
 import "@/styles/pages/book.css";
 
 // Глава книги: читалка в стиле сайта, одна страница = одна подглава v2. Старые адреса глав — переадресация.
@@ -37,20 +38,24 @@ export default function ChapterPage({ params }: { params: { slug: string } }) {
 	const { chapter: c, body, index, total, prev, next } = r;
 	const t = book.reader;
 	const mark = c.num ? `${t.chap} ${c.num}` : index === 0 ? t.start : t.end;
+	const all = chapters();
 	return (
 		<div className="article bk">
-			<div className="wrap bk-col">
-				<p className="crumbs"><Link href="/">{common.ui.home}</Link><span>/</span><Link href="/book">{book.hero.crumb}</Link><span>/</span><span className="nav-chap">{mark}</span></p>
-				<div className="bk-head">
-					<span className="tagc">{c.part ? `${t.part} ${c.part}` : book.hero.h1}</span>
-					<h1>{c.title}</h1>
-					<p className="bk-meta">{t.of(index + 1, total)} · {readMins(body)} {t.mins}</p>
+			<div className="wrap bk-layout">
+				<BookSidebar currentSlug={c.slug} items={all} />
+				<div className="bk-col">
+					<p className="crumbs"><Link href="/">{common.ui.home}</Link><span>/</span><Link href="/book">{book.hero.crumb}</Link><span>/</span><span className="nav-chap">{mark}</span></p>
+					<div className="bk-head">
+						<span className="tagc">{c.part ? `${t.part} ${c.part}` : book.hero.h1}</span>
+						<h1>{c.title}</h1>
+						<p className="bk-meta">{t.of(index + 1, total)} · {readMins(body)} {t.mins}</p>
+					</div>
+					<Chapter slug={c.slug} body={body} title={c.title} tocLabel={t.toc}>
+						<Pager prev={prev} next={next} />
+						<p className="pall"><Link href="/book#toc">{t.all} →</Link></p>
+						<div className="author"><img src="/images/site/ilya-main.jpg" alt={site.name} width={72} height={72} /><div><b>{site.name}</b><p>{t.author}</p><Link href="/">{t.about}</Link> <a className="tga" href={site.contacts.channel} target="_blank" rel="noopener" data-goal={goals.channel}>{common.ui.channelLink}</a></div></div>
+					</Chapter>
 				</div>
-				<Chapter slug={c.slug} body={body} title={c.title} tocLabel={t.toc}>
-					<Pager prev={prev} next={next} />
-					<p className="pall"><Link href="/book#toc">{t.all} →</Link></p>
-					<div className="author"><img src="/images/site/ilya-main.jpg" alt={site.name} width={72} height={72} /><div><b>{site.name}</b><p>{t.author}</p><Link href="/">{t.about}</Link> <a className="tga" href={site.contacts.channel} target="_blank" rel="noopener" data-goal={goals.channel}>{common.ui.channelLink}</a></div></div>
-				</Chapter>
 			</div>
 			<JsonLd data={[crumbs([{ name: book.hero.crumb, path: "/book" }, { name: label(c), path: `/book/${c.slug}` }])]} />
 		</div>
