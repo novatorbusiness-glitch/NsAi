@@ -1,32 +1,33 @@
-/* Стили страницы: блог: список и статьи. Общее — в styles/base.css. */
-.blog-shell{position:relative;overflow-x:clip;background:
-  radial-gradient(75% 28% at 15% 6%,rgba(47,181,138,.20),transparent 62%),
-  radial-gradient(65% 26% at 85% 24%,rgba(16,185,129,.12),transparent 60%),
-  radial-gradient(70% 26% at 25% 58%,rgba(47,181,138,.12),transparent 62%),
-  radial-gradient(65% 26% at 80% 82%,rgba(56,189,248,.08),transparent 60%),
-  #070c0b}
+/* Стили страницы: блог: список и статьи (светлая читаемая тема). Общее — в styles/base.css. */
+.blog-shell{--bg:#f6f8f7;--bg2:#edf2ef;--card:#ffffff;--ink:#1f2724;--ink2:#4a5550;--mut:#6a7570;--line:rgba(24,36,31,.10);--line2:rgba(24,36,31,.16);--acc:#0f7a5c;--acc-soft:rgba(15,122,92,.09);position:relative;overflow-x:clip;background:
+  radial-gradient(75% 28% at 15% 6%,rgba(47,181,138,.11),transparent 62%),
+  radial-gradient(65% 26% at 85% 24%,rgba(56,189,248,.07),transparent 60%),
+  #f6f8f7;
+  color:var(--ink)}
+.blog-shell h1,.blog-shell h2,.blog-shell h3{color:#1f2724}
 .blog-shell .bloghero,.blog-shell .blogs,.blog-shell .final{background:transparent!important;border-top:0!important}
+.blog-shell .final .card{background:#ffffff;border:1px solid rgba(24,36,31,.10);box-shadow:0 16px 40px -24px rgba(16,24,20,.14)}
 .blog-orbs{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
-.blog-orbs .bo{position:absolute;border-radius:50%;filter:blur(90px);opacity:.22}
-.blog-orbs .bo.o1{width:52vw;height:52vw;max-width:680px;max-height:680px;left:-14vw;top:-10vw;background:radial-gradient(circle,rgba(47,181,138,.55),transparent 70%)}
-.blog-orbs .bo.o2{width:46vw;height:46vw;max-width:580px;max-height:580px;right:-12vw;bottom:-10vw;background:radial-gradient(circle,rgba(56,189,248,.35),transparent 70%)}
+.blog-orbs .bo{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18}
+.blog-orbs .bo.o1{width:52vw;height:52vw;max-width:680px;max-height:680px;left:-14vw;top:-10vw;background:radial-gradient(circle,rgba(47,181,138,.35),transparent 70%)}
+.blog-orbs .bo.o2{width:46vw;height:46vw;max-width:580px;max-height:580px;right:-12vw;bottom:-10vw;background:radial-gradient(circle,rgba(56,189,248,.24),transparent 70%)}
 .blog-shell section{position:relative;z-index:1}
 .bloghero{padding-bottom:28px}
 .bloghero .lead{margin-left:0;margin-right:0}
-.bstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:540px;margin:22px 0 0;border-radius:14px;background:rgba(20,24,23,.72);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(12px);overflow:hidden}
-.bstats > div{padding:12px 16px;display:grid;gap:2px;border-left:1px solid rgba(255,255,255,.07)}
+.bstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:540px;margin:22px 0 0;border-radius:14px;background:rgba(255,255,255,.88);border:1px solid rgba(24,36,31,.10);backdrop-filter:blur(12px);overflow:hidden}
+.bstats > div{padding:12px 16px;display:grid;gap:2px;border-left:1px solid rgba(24,36,31,.08)}
 .bstats > div:first-child{border-left:0}
-.bstats b{font:800 18px/1.2 var(--f);color:#f7f8fa;font-variant-numeric:tabular-nums}
-.bstats span{font:500 11.5px/1.3 var(--m);color:#8a9691}
+.bstats b{font:800 18px/1.2 var(--f);color:#1f2724;font-variant-numeric:tabular-nums}
+.bstats span{font:500 11.5px/1.3 var(--m);color:#6a7570}
 .blogs{padding-top:36px}
-.acard{display:grid;background:rgba(20,24,23,.74);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(12px);border-radius:16px;overflow:hidden;color:var(--ink);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
-.acard:hover{text-decoration:none;transform:translateY(-4px);border-color:rgba(47,181,138,.48);box-shadow:0 22px 50px -20px rgba(0,0,0,.75)}
+.acard{display:grid;background:#ffffff;border:1px solid rgba(24,36,31,.10);border-radius:16px;overflow:hidden;color:var(--ink);box-shadow:0 6px 24px -16px rgba(16,24,20,.14);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.acard:hover{text-decoration:none;transform:translateY(-4px);border-color:rgba(15,122,92,.45);box-shadow:0 18px 40px -18px rgba(16,24,20,.20)}
 .ameta-row{margin-top:auto;padding-top:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.aread{font:600 12.5px/1 var(--m);color:#7fd3b6;transition:transform .2s ease}
+.aread{font:600 12.5px/1 var(--m);color:#0f7a5c;transition:transform .2s ease}
 .acard:hover .aread{transform:translateX(4px)}
 .acover::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;border:1.5px solid currentColor;opacity:.15}
 .c-emerald{background:linear-gradient(150deg,#3bd39f,#0b5242);color:#fff}
-.c-dark{background:linear-gradient(150deg,var(--card),var(--card));color:#e9ecea}
+.c-dark{background:linear-gradient(150deg,#1a2420,#111815);color:#e9ecea}
 .c-sand{background:linear-gradient(150deg,#f6ece4,#eadbcf);color:#3a2a20}
 .c-lilac{background:linear-gradient(150deg,#efeafb,#e1d9f7);color:#2a1f4a}
 .c-mint{background:linear-gradient(150deg,#e8f3ef,#d5ebe2);color:#123f33}
@@ -46,14 +47,23 @@
 .agrid .acard{grid-template-rows:auto 1fr}
 .tgline{margin:14px 0 0;font-size:15px;color:var(--ink2)}
 .bcontrols{display:grid;gap:16px;margin:0 0 22px}
-.bsearch{display:flex;align-items:center;gap:10px;max-width:460px;padding:10px 16px;border-radius:999px;background:rgba(20,24,23,.78);border:1px solid rgba(255,255,255,.11);backdrop-filter:blur(10px);transition:border-color .2s ease,box-shadow .2s ease}
-.bsearch:focus-within{border-color:rgba(47,181,138,.65);box-shadow:0 0 0 4px rgba(47,181,138,.12)}
-.bsearch svg{width:17px;height:17px;flex:none;fill:none;stroke:#8a9691;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.bsearch input{width:100%;border:0;background:none;outline:none;font:500 14.5px/1.3 var(--f);color:#f7f8fa}
-.bsearch input::placeholder{color:#8a9691}
+.bsearch{display:flex;align-items:center;gap:10px;max-width:460px;padding:10px 16px;border-radius:999px;background:#ffffff;border:1px solid rgba(24,36,31,.14);transition:border-color .2s ease,box-shadow .2s ease}
+.bsearch:focus-within{border-color:rgba(15,122,92,.65);box-shadow:0 0 0 4px rgba(15,122,92,.10)}
+.bsearch svg{width:17px;height:17px;flex:none;fill:none;stroke:#6a7570;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.bsearch input{width:100%;border:0;background:none;outline:none;font:500 14.5px/1.3 var(--f);color:#1f2724}
+.bsearch input::placeholder{color:#6a7570}
 .btags{display:flex;flex-wrap:wrap;gap:8px;margin:0} /* все темы видны сразу, без прокрутки вбок (24.10) */
-.tagb{flex:0 0 auto;font:600 14px/1 var(--f);color:var(--ink2);background:var(--card);border:1px solid var(--line2);border-radius:999px;padding:9px 14px;cursor:pointer}
-.tagb.on{background:var(--ink);border-color:var(--ink);color:#09090a}
+.tagb{flex:0 0 auto;font:600 14px/1 var(--f);color:#4a5550;background:#ffffff;border:1px solid rgba(24,36,31,.14);border-radius:999px;padding:9px 14px;cursor:pointer;transition:background .15s ease,color .15s ease,border-color .15s ease}
+.tagb.on{background:#1f2724;border-color:#1f2724;color:#ffffff}
+
+/* Светлая читалка для страниц статей (/blog/[slug]) */
+.article{--card:#f4f6f5;--bg:#ffffff;--bg2:#f4f6f5;--ink:#3a423f;--ink2:#58625d;--mut:#6a7570;--line:rgba(24,36,31,.12);--line2:rgba(24,36,31,.18);--acc:#0f7a5c;--acc-soft:rgba(15,122,92,.09);background:#ffffff;color:var(--ink)}
+.article h1,.article h2,.article h3,.article b,.article strong{color:#1f2724}
+.article .related{background:#f4f6f5;border-top:1px solid rgba(24,36,31,.08)}
+.article .related .acard{background:#ffffff;border:1px solid rgba(24,36,31,.10)}
+.article .pn{background:#f4f6f5;border-color:rgba(24,36,31,.12)}
+.article .acta{background:#f4f6f5;border:1px solid rgba(24,36,31,.10)}
+.blog-shell .btn.p,.article .btn.p{color:#ffffff}
 .acta{grid-template-columns:1fr!important}
 .acta-act .cta-row{gap:10px}
 .bviz-l{margin:0 0 14px !important;font:600 11.5px/1 var(--m) !important;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
