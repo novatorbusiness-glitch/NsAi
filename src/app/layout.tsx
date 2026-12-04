@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Header from "@/components/layout/Header";
+import Snowfall from "@/components/ui/Snowfall";
 import Footer from "@/components/layout/Footer";
 import CookieBanner from "@/components/layout/CookieBanner";
 import Goals from "@/components/layout/Goals";
@@ -50,6 +51,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 				<link rel="stylesheet" href="/fonts/fonts.css" />
 			</head>
 			<body>
+				<Snowfall />
 				<Header />
 				<main>{children}</main>
 				<Footer />
