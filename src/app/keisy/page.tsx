@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Hero from "@/components/cases/Hero";
-import Path from "@/components/cases/Path";
 import Cases from "@/components/cases/Cases";
 import Products from "@/components/cases/Products";
+import Path from "@/components/cases/Path";
 import Quotes from "@/components/cases/Quotes";
 import Contact from "@/components/home/Contact";
 import { keisy } from "@content/pages/keisy";
@@ -13,10 +13,10 @@ import "@/styles/pages/keisy.css";
 
 export const metadata: Metadata = pageMeta(keisy.meta, "/keisy", "keisy");
 
-// Кейсы: сначала денежные кейсы (через роль архитектора), затем кастомные решения, затем путь, отзывы и связь.
+// Кейсы: единый переливающийся фон, сначала кейсы, затем кастомные ИИ-решения, затем путь, отзывы и связь.
 export default function Page() {
 	return (
-		<>
+		<div className="keisy-page">
 			<Hero />
 			<Cases />
 			<Products />
@@ -24,6 +24,6 @@ export default function Page() {
 			<Quotes />
 			<Contact h2={keisy.contactH2} hideOptions />
 			<JsonLd data={[crumbs([{ name: keisy.hero.crumb, path: "/keisy" }]), casesLd(allCases())]} />
-		</>
+		</div>
 	);
 }

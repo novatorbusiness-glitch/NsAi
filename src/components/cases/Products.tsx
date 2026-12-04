@@ -1,88 +1,90 @@
 import Rich from "@/components/ui/Rich";
-import { allCases } from "@/lib/cases";
 import { keisy } from "@content/pages/keisy";
-import SectionHead from "@/components/ui/SectionHead";
 
-// 02 · Кастомные ИИ-решения: GAZE (из content/cases/gaze.md) + Витрина проектов и ИИ-доска задач.
+function Scheme({ viz }: { viz: string }) {
+	if (viz === "radar") {
+		return (
+			<div className="kscheme ks-radar" aria-hidden="true">
+				<span className="ks-step">Запросы в сети</span>
+				<i className="ks-arr" />
+				<span className="ks-step on">Фильтр и парсинг</span>
+				<i className="ks-arr" />
+				<span className="ks-step">Целевой лид</span>
+			</div>
+		);
+	}
+	if (viz === "board") {
+		return (
+			<div className="kscheme ks-board" aria-hidden="true">
+				<span className="ks-step">Контекст работы</span>
+				<i className="ks-arr" />
+				<span className="ks-step on">ИИ дробит на подзадачи</span>
+				<i className="ks-arr" />
+				<span className="ks-step">Витрина и статусы</span>
+			</div>
+		);
+	}
+	return (
+		<div className="kscheme ks-agents" aria-hidden="true">
+			<span className="ks-step">Звонки</span>
+			<i className="ks-arr" />
+			<span className="ks-step on">Отчёты</span>
+			<i className="ks-arr" />
+			<span className="ks-step">База знаний</span>
+		</div>
+	);
+}
+
+// 02 · Кастомные ИИ-решения: GAZE (два реальных необрезанных скрина) + 3 живые схемы решений.
 export default function Products() {
 	const c = keisy.products;
-	const gaze = allCases().find((k) => k.slug === "gaze");
-	const sc = c.showcase;
+	const g = c.gaze;
 
 	return (
-		<section id="products">
+		<section id="products" className="keisy-sec">
 			<div className="wrap">
-				<SectionHead num={c.num} label={c.label} title={c.h2} lead={c.lead} />
-				<div className="kprods">
-					{gaze && (
-						<article className="kp" key={gaze.slug}>
-							<div className={`pv v-${gaze.view}`}>
-								<img src={gaze.image} alt={gaze.imageAlt} width={gaze.w} height={gaze.h} loading="lazy" />
-							</div>
-							<div className="kp-t">
-								<span className="tag">{gaze.title.split(":")[0]} · {gaze.tag}</span>
-								<h3>{gaze.headline}</h3>
-								<p><Rich t={gaze.text} /></p>
-								{gaze.metrics.length > 0 && (
-									<ul className="pf">
-										{gaze.metrics.map((m) => (
-											<li key={m.value}><b>{m.value}</b>{m.label}</li>
-										))}
-									</ul>
-								)}
-								{gaze.forYou && <p className="for-you"><b>{c.forYou}</b> <Rich t={gaze.forYou} /></p>}
-							</div>
-						</article>
-					)}
+				<div className="khead">
+					<span className="ktag">{c.num} / {c.label}</span>
+					<h2><Rich t={c.h2} /></h2>
+					<p><Rich t={c.lead} /></p>
+				</div>
 
-					<article className="kp kp-board">
-						<div className="pv pv-board" aria-hidden="true">
-							<div className="kb-win">
-								<div className="kb-bar">
-									<span className="kb-dots"><i /><i /><i /></span>
-									<span className="kb-url">showcase / board.local</span>
-									<span className="kb-live">ИИ-доска</span>
-								</div>
-								<div className="kb-body">
-									<div className="kb-side">
-										<b>Проекты</b>
-										<span className="on">Личный бренд</span>
-										<span>GAZE · CRM</span>
-										<span>Клиника · Воронка</span>
-										<span>Документы</span>
-									</div>
-									<div className="kb-tasks">
-										<div className="kb-task done">
-											<i>✓</i>
-											<span>Собрать архитектуру и перенести тексты</span>
-											<small>закрыто ИИ</small>
-										</div>
-										<div className="kb-task active">
-											<i>2/3</i>
-											<span>Разбить задачу на подзадачи и проверить</span>
-											<small>в работе</small>
-										</div>
-										<div className="kb-task">
-											<i>•</i>
-											<span>Синхронизировать отчёт и статусы</span>
-											<small>план</small>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-						<div className="kp-t">
-							<span className="tag">{sc.title} · {sc.tag}</span>
-							<h3>{sc.headline}</h3>
-							<p>{sc.text}</p>
-							<ul className="pf">
-								{sc.metrics.map((m) => (
-									<li key={m.value}><b>{m.value}</b>{m.label}</li>
+				<article className="kgaze">
+					<div className="kgaze-shots">
+						{g.shots.map((s) => (
+							<figure key={s.src} className="kgaze-shot">
+								<img src={s.src} alt={s.alt} width={800} height={1159} loading="lazy" />
+							</figure>
+						))}
+					</div>
+					<div className="kgaze-body">
+						<span className="tag">{g.tag}</span>
+						<h3>{g.title}</h3>
+						<p><Rich t={g.text} /></p>
+						<ul className="pf">
+							{g.metrics.map((m) => (
+								<li key={m.value}><b>{m.value}</b>{m.label}</li>
+							))}
+						</ul>
+						<p className="for-you"><b>{c.forYou}</b> {g.forYou}</p>
+					</div>
+				</article>
+
+				<div className="kcustom-grid">
+					{c.items.map((item) => (
+						<article key={item.tag} className="kcustom-card">
+							<Scheme viz={item.viz} />
+							<span className="tag">{item.tag}</span>
+							<h3>{item.title}</h3>
+							<p><Rich t={item.text} /></p>
+							<ul className="kcustom-pts">
+								{item.points.map((pt) => (
+									<li key={pt}>{pt}</li>
 								))}
 							</ul>
-							<p className="for-you"><b>{c.forYou}</b> {sc.forYou}</p>
-						</div>
-					</article>
+							<p className="for-you"><b>{c.forYou}</b> {item.forYou}</p>
+						</article>
+					))}
 				</div>
 			</div>
 		</section>

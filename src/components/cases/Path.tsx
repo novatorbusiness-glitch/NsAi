@@ -1,15 +1,26 @@
 import Rich from "@/components/ui/Rich";
 import { keisy } from "@content/pages/keisy";
-import SectionHead from "@/components/ui/SectionHead";
 
-// 01 · путь за 10 лет: четыре этапа линией — от первых продаж до ИИ-среды.
+// 03 · Путь за 10 лет: ниже кейсов и кастомных решений.
 export default function Path() {
 	const c = keisy.path;
 	return (
-		<section id="path" className="dark">
+		<section id="path" className="keisy-sec">
 			<div className="wrap">
-				<SectionHead num={c.num} label={c.label} title={c.h2} lead={c.lead} />
-				<ol className="kpath">{c.steps.map((s) => <li key={s.y}><span className="ky">{s.y}</span><h3>{s.t}</h3><p><Rich t={s.d} /></p></li>)}</ol>
+				<div className="khead">
+					<span className="ktag">{c.num} / {c.label}</span>
+					<h2><Rich t={c.h2} /></h2>
+					<p><Rich t={c.lead} /></p>
+				</div>
+				<ol className="kpath">
+					{c.steps.map((s) => (
+						<li key={s.y}>
+							<span className="ky">{s.y}</span>
+							<h3>{s.t}</h3>
+							<p><Rich t={s.d} /></p>
+						</li>
+					))}
+				</ol>
 			</div>
 		</section>
 	);
