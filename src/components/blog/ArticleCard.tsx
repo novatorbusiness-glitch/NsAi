@@ -14,7 +14,10 @@ export default function ArticleCard({ p, big = false }: { p: Post; big?: boolean
 			<div className="abody">
 				<h3>{big ? p.h1 : p.title}</h3>
 				<p>{p.description}</p>
-				<div className="ameta">{p.mins} {blog.article.mins} · {dateRu(p.updated)}</div>
+				<div className="ameta-row">
+					<span className="ameta">{p.mins} {blog.article.mins} · {dateRu(p.updated)}</span>
+					<span className="aread">Читать статью →</span>
+				</div>
 			</div>
 		</Link>
 	);

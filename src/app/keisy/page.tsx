@@ -13,14 +13,14 @@ import "@/styles/pages/keisy.css";
 
 export const metadata: Metadata = pageMeta(keisy.meta, "/keisy", "keisy");
 
-// Кейсы v2 (23.10): путь → кейсы агентства по направлениям → свои продукты → связка с услугами → отзывы → разбор задачи.
+// Кейсы: сначала денежные кейсы (через роль архитектора), затем кастомные решения, затем путь, отзывы и связь.
 export default function Page() {
 	return (
 		<>
 			<Hero />
-			<Path />
 			<Cases />
 			<Products />
+			<Path />
 			<Quotes />
 			<Contact h2={keisy.contactH2} hideOptions />
 			<JsonLd data={[crumbs([{ name: keisy.hero.crumb, path: "/keisy" }]), casesLd(allCases())]} />

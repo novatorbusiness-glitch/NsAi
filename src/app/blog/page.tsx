@@ -17,16 +17,27 @@ export default function BlogPage() {
 	const posts = allPosts();
 	const [first, ...rest] = posts;
 	const tags = Array.from(new Set(posts.map((p) => p.tag)));
+	const totalMins = posts.reduce((s, p) => s + p.mins, 0);
 	const h = blog.hero;
 	const f = blog.final;
+
 	return (
-		<>
+		<div className="blog-shell">
+			<div className="blog-orbs" aria-hidden="true">
+				<span className="bo o1" />
+				<span className="bo o2" />
+			</div>
 			<section className="hero bloghero">
 				<div className="wrap">
 					<p className="crumbs"><Link href="/">{common.ui.home}</Link><span>/</span>{h.crumb}</p>
 					<h1>{h.h1}</h1>
 					<p className="lead">{h.lead}</p>
 					<p className="tgline">{h.channel} <a href={site.contacts.channel} target="_blank" rel="noopener">{site.contacts.channelHandle}</a></p>
+					<div className="bstats" aria-label="Статистика блога">
+						<div><b>{posts.length}</b><span>статей</span></div>
+						<div><b>{totalMins} мин</b><span>общего чтения</span></div>
+						<div><b>{tags.length}</b><span>основных тем</span></div>
+					</div>
 				</div>
 			</section>
 			<section className="alt blogs">
@@ -50,6 +61,6 @@ export default function BlogPage() {
 				</div>
 			</section>
 			<JsonLd data={crumbs([{ name: h.crumb, path: "/blog" }])} />
-		</>
+		</div>
 	);
 }

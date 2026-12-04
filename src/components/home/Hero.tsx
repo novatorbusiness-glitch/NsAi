@@ -1,11 +1,22 @@
 import Link from "next/link";
 import { home } from "@content/pages/home";
 
-// Изолированный одноэкранный Hero (декабрь 2026) на точном позиционировании.
+// Экран 1: Hero с плавными многослойными SVG-волнами и мягким изумрудным свечением.
 export default function Hero() {
 	const c = home.hero;
 	return (
 		<section className="home-hero">
+			<div className="home-waves" aria-hidden="true">
+				<svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="hw w1">
+					<path d="M0,192 C240,120 480,260 720,180 C960,100 1200,240 1440,170 L1440,320 L0,320 Z" />
+				</svg>
+				<svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="hw w2">
+					<path d="M0,210 C320,270 620,130 920,200 C1140,250 1300,160 1440,195 L1440,320 L0,320 Z" />
+				</svg>
+				<svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="hw w3">
+					<path d="M0,235 C280,175 560,275 860,210 C1120,155 1280,245 1440,220 L1440,320 L0,320 Z" />
+				</svg>
+			</div>
 			<div className="wrap home-wrap">
 				<div className="home-role">
 					<span className="home-pill">{c.pill}</span>
@@ -15,10 +26,12 @@ export default function Hero() {
 					{c.facts.map((f) =>
 						"href" in f && f.href ? (
 							<Link key={f.text} className="home-fact" href={f.href}>
+								<b>{f.num}</b>
 								<span>{f.text}</span>
 							</Link>
 						) : (
 							<div key={f.text} className="home-fact">
+								<b>{f.num}</b>
 								<span>{f.text}</span>
 							</div>
 						),

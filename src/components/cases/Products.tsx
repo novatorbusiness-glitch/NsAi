@@ -3,29 +3,87 @@ import { allCases } from "@/lib/cases";
 import { keisy } from "@content/pages/keisy";
 import SectionHead from "@/components/ui/SectionHead";
 
-// 03 · разработка и свои продукты: две главные карточки (мой ИИ-сервис, GAZE), остальные — строкой. Кейсы — content/cases/*.md.
+// 02 · Кастомные ИИ-решения: GAZE (из content/cases/gaze.md) + Витрина проектов и ИИ-доска задач.
 export default function Products() {
 	const c = keisy.products;
-	const main = allCases().filter((k) => k.order <= 2);
+	const gaze = allCases().find((k) => k.slug === "gaze");
+	const sc = c.showcase;
+
 	return (
 		<section id="products">
 			<div className="wrap">
 				<SectionHead num={c.num} label={c.label} title={c.h2} lead={c.lead} />
 				<div className="kprods">
-					{main.map((k) => (
-						<article className="kp" key={k.slug}>
-							<div className={`pv v-${k.view}`}><img src={k.image} alt={k.imageAlt} width={k.w} height={k.h} loading="lazy" /></div>
+					{gaze && (
+						<article className="kp" key={gaze.slug}>
+							<div className={`pv v-${gaze.view}`}>
+								<img src={gaze.image} alt={gaze.imageAlt} width={gaze.w} height={gaze.h} loading="lazy" />
+							</div>
 							<div className="kp-t">
-								<span className="tag">{k.title.split(":")[0]} · {k.tag}</span>
-								<h3>{k.headline}</h3>
-								<p><Rich t={k.text} /></p>
-								{k.metrics.length > 0 && <ul className="pf">{k.metrics.map((m) => <li key={m.value}><b>{m.value}</b>{m.label}</li>)}</ul>}
-								{k.forYou && <p className="for-you"><b>{c.forYou}</b> <Rich t={k.forYou} /></p>}
+								<span className="tag">{gaze.title.split(":")[0]} · {gaze.tag}</span>
+								<h3>{gaze.headline}</h3>
+								<p><Rich t={gaze.text} /></p>
+								{gaze.metrics.length > 0 && (
+									<ul className="pf">
+										{gaze.metrics.map((m) => (
+											<li key={m.value}><b>{m.value}</b>{m.label}</li>
+										))}
+									</ul>
+								)}
+								{gaze.forYou && <p className="for-you"><b>{c.forYou}</b> <Rich t={gaze.forYou} /></p>}
 							</div>
 						</article>
-					))}
+					)}
+
+					<article className="kp kp-board">
+						<div className="pv pv-board" aria-hidden="true">
+							<div className="kb-win">
+								<div className="kb-bar">
+									<span className="kb-dots"><i /><i /><i /></span>
+									<span className="kb-url">showcase / board.local</span>
+									<span className="kb-live">ИИ-доска</span>
+								</div>
+								<div className="kb-body">
+									<div className="kb-side">
+										<b>Проекты</b>
+										<span className="on">Личный бренд</span>
+										<span>GAZE · CRM</span>
+										<span>Клиника · Воронка</span>
+										<span>Документы</span>
+									</div>
+									<div className="kb-tasks">
+										<div className="kb-task done">
+											<i>✓</i>
+											<span>Собрать архитектуру и перенести тексты</span>
+											<small>закрыто ИИ</small>
+										</div>
+										<div className="kb-task active">
+											<i>2/3</i>
+											<span>Разбить задачу на подзадачи и проверить</span>
+											<small>в работе</small>
+										</div>
+										<div className="kb-task">
+											<i>•</i>
+											<span>Синхронизировать отчёт и статусы</span>
+											<small>план</small>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div className="kp-t">
+							<span className="tag">{sc.title} · {sc.tag}</span>
+							<h3>{sc.headline}</h3>
+							<p>{sc.text}</p>
+							<ul className="pf">
+								{sc.metrics.map((m) => (
+									<li key={m.value}><b>{m.value}</b>{m.label}</li>
+								))}
+							</ul>
+							<p className="for-you"><b>{c.forYou}</b> {sc.forYou}</p>
+						</div>
+					</article>
 				</div>
-				<p className="team-own">{c.more}</p>
 			</div>
 		</section>
 	);

@@ -115,3 +115,26 @@
 .kph.f1,.kph.f3{top:118px}
 @media(max-width:480px){.kfan{height:420px}}
 .kph.f2{left:31%;width:38%}@media(max-width:480px){.kph.f2{left:30%;width:40%}}
+
+/* Превью витрины проектов и ИИ-доски в «Кастомных решениях» */
+.kp .pv-board{background:radial-gradient(120% 90% at 50% 0%,rgba(47,181,138,.18),#0c100f 75%);padding:22px 20px;display:flex;align-items:center;justify-content:center}
+.kb-win{width:100%;border-radius:12px;background:#111514;border:1px solid rgba(255,255,255,.1);overflow:hidden;box-shadow:0 24px 48px -24px rgba(0,0,0,.85)}
+.kb-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;background:#171c1a;border-bottom:1px solid rgba(255,255,255,.07)}
+.kb-dots{display:flex;gap:5px}
+.kb-dots i{display:block;width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.22)}
+.kb-url{font:500 11px/1 var(--m);color:#8a9691;margin-right:auto}
+.kb-live{padding:3px 8px;border-radius:999px;background:rgba(47,181,138,.18);color:#7fd3b6;font:600 10px/1 var(--m)}
+.kb-body{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 12px}
+@media(max-width:480px){.kb-body{grid-template-columns:1fr}}
+.kb-side{display:grid;gap:5px;align-content:start;border-right:1px solid rgba(255,255,255,.07);padding-right:10px}
+@media(max-width:480px){.kb-side{display:none}}
+.kb-side b{font:600 10px/1 var(--m);text-transform:uppercase;letter-spacing:.06em;color:#8a9691;margin-bottom:4px}
+.kb-side span{font:500 11.5px/1.3 var(--f);color:#a8b3ae;padding:5px 7px;border-radius:6px}
+.kb-side span.on{background:rgba(47,181,138,.16);color:#7fd3b6;font-weight:600}
+.kb-tasks{display:grid;gap:7px}
+.kb-task{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:8px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);font-size:12px;color:#dce2df}
+.kb-task i{font-style:normal;font:700 10px/1 var(--m);padding:4px 6px;border-radius:5px;background:rgba(255,255,255,.07);color:#a8b3ae}
+.kb-task.done i{background:rgba(47,181,138,.2);color:#7fd3b6}
+.kb-task.active{border-color:rgba(47,181,138,.38);background:rgba(47,181,138,.06)}
+.kb-task.active i{background:#2fb58a;color:#05231c}
+.kb-task small{font:500 10.5px/1 var(--m);color:#8a9691;white-space:nowrap}
