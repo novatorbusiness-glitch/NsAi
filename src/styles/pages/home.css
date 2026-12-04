@@ -18,13 +18,13 @@
 .home-page .home-btn-s{display:inline-flex;align-items:center;justify-content:center;padding:14px 24px;border-radius:12px;background:rgba(255,255,255,.04);color:#e9ecea;border:1px solid rgba(127,211,182,.26);font:600 15.5px/1.2 var(--f);text-decoration:none;transition:border-color .2s ease,color .2s ease,background .2s ease,transform .15s ease}
 .home-page .home-btn-s:hover{border-color:#7fd3b6;color:#7fd3b6;background:rgba(47,181,138,.08);text-decoration:none;transform:translateY(-1px)}
 
-/* Экран 1: Hero с волнами и мягкой сеткой */
-.home-hero{position:relative;overflow:hidden;padding:64px 0 72px;border-top:0}
-.home-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(127,211,182,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(127,211,182,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 35%,transparent 100%);pointer-events:none}
-.home-waves{position:absolute;left:0;right:0;bottom:0;height:300px;overflow:hidden;pointer-events:none;opacity:.65;mask-image:linear-gradient(to top,#000 24%,transparent 100%)}
+/* Экран 1: Hero с волнами и мягкой сеткой без нижней границы */
+.home-hero{position:relative;overflow:hidden;padding:64px 0 72px;border-top:0;background:transparent}
+.home-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(127,211,182,.04) 1px,transparent 1px),linear-gradient(to bottom,rgba(127,211,182,.04) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 82% 70% at 50% 32%,#000 25%,transparent 92%);pointer-events:none}
+.home-waves{position:absolute;left:0;right:0;bottom:0;height:300px;overflow:hidden;pointer-events:none;opacity:.6;mask-image:linear-gradient(to bottom,transparent 0%,#000 32%,#000 68%,transparent 100%)}
 .home-waves .hw{position:absolute;left:0;bottom:0;width:200%;height:100%;fill:none;stroke-width:1.6}
-.home-waves .hw.w1{stroke:rgba(47,181,138,.52);fill:rgba(47,181,138,.04);animation:homeWave 14s linear infinite}
-.home-waves .hw.w2{stroke:rgba(127,211,182,.34);fill:rgba(127,211,182,.025);animation:homeWave 20s linear infinite reverse}
+.home-waves .hw.w1{stroke:rgba(47,181,138,.52);animation:homeWave 14s linear infinite}
+.home-waves .hw.w2{stroke:rgba(127,211,182,.34);animation:homeWave 20s linear infinite reverse}
 .home-waves .hw.w3{stroke:rgba(56,189,248,.22);animation:homeWave 11s linear infinite}
 @keyframes homeWave{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 
