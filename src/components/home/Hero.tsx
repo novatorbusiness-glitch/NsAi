@@ -1,7 +1,8 @@
 import Link from "next/link";
+import Rich from "@/components/ui/Rich";
 import { home } from "@content/pages/home";
 
-// Экран 1: Hero с плавными многослойными SVG-волнами и мягким изумрудным свечением.
+// Экран 1: Hero с плавными многослойными SVG-волнами и выделением смыслов.
 export default function Hero() {
 	const c = home.hero;
 	return (
@@ -42,7 +43,7 @@ export default function Hero() {
 						<article key={card.tag} className="home-card">
 							<span className="home-tag">{card.tag}</span>
 							<h2>{card.title}</h2>
-							<p>{card.text}</p>
+							<p><Rich t={card.text} /></p>
 						</article>
 					))}
 				</div>

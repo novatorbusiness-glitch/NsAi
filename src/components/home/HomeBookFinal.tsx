@@ -1,9 +1,10 @@
 "use client";
 import { useEffect, useRef } from "react";
 import Link from "next/link";
+import Rich from "@/components/ui/Rich";
 import { home } from "@content/pages/home";
 
-// Экран 3: Книга «Нейро-воронка» + финальный CTA в Telegram на фоне мягких изумрудных частиц.
+// Экран 4: Книга «Нейро-воронка» + финальный CTA в Telegram на фоне мягких изумрудных частиц.
 export default function HomeBookFinal() {
 	const { book, final } = home.bookFinal;
 	const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -29,7 +30,7 @@ export default function HomeBookFinal() {
 			y: ((i * 41) % 100) / 100,
 			r: 1.2 + (i % 3) * 0.7,
 			vx: 0.00025 + (i % 4) * 0.00012,
-			vy: ((i % 2 === 0 ? 1 : -1) * (0.00008 + (i % 3) * 0.00005)),
+			vy: (i % 2 === 0 ? 1 : -1) * (0.00008 + (i % 3) * 0.00005),
 			a: 0.22 + (i % 4) * 0.12,
 		}));
 
@@ -67,7 +68,7 @@ export default function HomeBookFinal() {
 					<div className="hb-body">
 						<span className="home-tag">{book.label}</span>
 						<h2>{book.title}</h2>
-						<p className="hb-text">{book.text}</p>
+						<p className="hb-text"><Rich t={book.text} /></p>
 						<p className="hb-note">{book.note}</p>
 						<div className="home-cta">
 							<Link className="home-btn-p" href={book.readHref}>
@@ -84,7 +85,7 @@ export default function HomeBookFinal() {
 					<canvas ref={canvasRef} className="hfin-canvas" aria-hidden="true" />
 					<div className="hfin-inner">
 						<h2>{final.h2}</h2>
-						<p>{final.text}</p>
+						<p><Rich t={final.text} /></p>
 						<div className="home-cta hfin-cta">
 							<a className="home-btn-p" href={final.href} target="_blank" rel="noopener noreferrer" data-direct="1" data-goal="cta_start">
 								{final.cta}
