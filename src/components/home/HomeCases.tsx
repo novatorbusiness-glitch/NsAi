@@ -77,7 +77,7 @@ export default function HomeCases() {
 			<div className="wrap home-wrap">
 				<div className="home-head">
 					<span className="home-tag">{c.label}</span>
-					<h2>{c.h2}</h2>
+					<h2><Rich t={c.h2} /></h2>
 					<p><Rich t={c.lead} /></p>
 				</div>
 
@@ -96,7 +96,7 @@ export default function HomeCases() {
 				<div className="hcust">
 					<div className="hcust-head">
 						<span className="home-tag">{c.customLabel}</span>
-						<h3>{c.customTitle}</h3>
+						<h3><Rich t={c.customTitle} /></h3>
 					</div>
 					<div className="hcust-grid">
 						{c.custom.map((item) => (

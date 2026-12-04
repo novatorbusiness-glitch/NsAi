@@ -9,7 +9,7 @@ import { common } from "@content/pages/common";
 // убрать невидимые знаки типографики из метатегов и разметки
 export const clean = (s: string) => s.replace(/\u2060/g, "");
 
-export const plain = (s: string) => clean(s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/\[(.+?)\]\((.+?)\)/g, "$1").replace(/\{\{(.+?)\}\}/g, "$1").replace(/\u00a0/g, " "));
+export const plain = (s: string) => clean(s.replace(/\*\*(.+?)\*\*/g, "$1").replace(/==(.+?)==/g, "$1").replace(/\[(.+?)\]\((.+?)\)/g, "$1").replace(/\{\{(.+?)\}\}/g, "$1").replace(/\u00a0/g, " "));
 
 type PageMeta = { title: string; description: string };
 

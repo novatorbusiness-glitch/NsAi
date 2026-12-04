@@ -2,27 +2,39 @@ import Link from "next/link";
 import Rich from "@/components/ui/Rich";
 import { home } from "@content/pages/home";
 
-// Экран 1: Hero с плавными многослойными SVG-волнами и выделением смыслов.
+// Экран 1: Hero с архитектурным чертежом связей (от разрозненных точек входа к единой системе продаж).
 export default function Hero() {
 	const c = home.hero;
 	return (
 		<section className="home-hero">
-			<div className="home-waves" aria-hidden="true">
-				<svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="hw w1">
-					<path d="M0,192 C240,120 480,260 720,180 C960,100 1200,240 1440,170 L1440,320 L0,320 Z" />
-				</svg>
-				<svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="hw w2">
-					<path d="M0,210 C320,270 620,130 920,200 C1140,250 1300,160 1440,195 L1440,320 L0,320 Z" />
-				</svg>
-				<svg viewBox="0 0 1440 320" preserveAspectRatio="none" className="hw w3">
-					<path d="M0,235 C280,175 560,275 860,210 C1120,155 1280,245 1440,220 L1440,320 L0,320 Z" />
+			<div className="home-arch" aria-hidden="true">
+				<svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
+					{/* Тонкие направляющие архитектуры: разрозненные входы -> логические узлы -> результат */}
+					<path className="ha-line" d="M -40,120 C 260,120 420,250 740,250 C 1020,250 1180,170 1480,170" />
+					<path className="ha-line" d="M -40,340 C 310,340 460,250 740,250 C 1020,250 1200,360 1480,360" />
+					<path className="ha-line" d="M -40,490 C 340,490 520,390 860,390 C 1140,390 1280,260 1480,260" />
+
+					{/* Бегущие изумрудные импульсы по маршрутам системы */}
+					<path className="ha-pulse p1" d="M -40,120 C 260,120 420,250 740,250 C 1020,250 1180,170 1480,170" />
+					<path className="ha-pulse p2" d="M -40,340 C 310,340 460,250 740,250 C 1020,250 1200,360 1480,360" />
+					<path className="ha-pulse p3" d="M -40,490 C 340,490 520,390 860,390 C 1140,390 1280,260 1480,260" />
+
+					{/* Узлы связки на фоне */}
+					<g className="ha-nodes">
+						<circle cx="740" cy="250" r="5" />
+						<circle cx="740" cy="250" r="16" className="ha-ring" />
+						<circle cx="860" cy="390" r="4" />
+						<circle cx="1160" cy="210" r="4" />
+						<circle cx="1220" cy="340" r="5" />
+						<circle cx="1220" cy="340" r="14" className="ha-ring" />
+					</g>
 				</svg>
 			</div>
 			<div className="wrap home-wrap">
 				<div className="home-role">
 					<span className="home-pill">{c.pill}</span>
 				</div>
-				<h1 className="home-h1">{c.h1}</h1>
+				<h1 className="home-h1"><Rich t={c.h1} /></h1>
 				<div className="home-facts">
 					{c.facts.map((f) =>
 						"href" in f && f.href ? (

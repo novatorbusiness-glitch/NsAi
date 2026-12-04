@@ -85,7 +85,7 @@ export default function HomeFunnel() {
 			<div className="wrap home-wrap">
 				<div className="home-head">
 					<span className="home-tag">{c.label}</span>
-					<h2>{c.h2}</h2>
+					<h2><Rich t={c.h2} /></h2>
 					<p><Rich t={c.lead} /></p>
 				</div>
 
