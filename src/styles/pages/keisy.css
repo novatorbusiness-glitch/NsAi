@@ -19,13 +19,17 @@
 .keisy-hero .btn.s:hover{border-color:#7fd3b6;color:#7fd3b6}
 
 .ks-panel{padding:24px 24px 20px;border-radius:18px;background:rgba(12,21,18,.76);border:1px solid rgba(127,211,182,.18);backdrop-filter:blur(12px);box-shadow:0 24px 54px -28px rgba(0,0,0,.85)}
-.ks-lbl{display:block;margin-bottom:14px;font:600 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:#7fd3b6}
-.ks-rows{display:grid;gap:12px}
-.ks-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
-.ks-row b{display:block;font:800 22px/1.1 var(--f);color:#7fd3b6;letter-spacing:-.02em}
-.ks-row span{display:block;margin-top:3px;font:500 13px/1.35 var(--f);color:#b9c4bf}
-.ks-viz{width:80px;height:28px;flex:none}
-.ks-foot{margin:14px 0 0;font:500 12.5px/1.4 var(--m);color:#8fa39b}
+.ks-lbl{display:block;margin-bottom:16px;font:600 11px/1 var(--m);letter-spacing:.08em;text-transform:uppercase;color:#7fd3b6}
+.ks-flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;position:relative}
+.ks-node{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07)}
+.ks-node:not(:last-child)::after{content:"";position:absolute;left:28px;bottom:-11px;width:2px;height:11px;background:rgba(78,227,172,.35)}
+.ks-stepnum{display:flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:rgba(47,181,138,.16);border:1px solid rgba(127,211,182,.35);font:700 12px/1 var(--m);color:#7fd3b6}
+.ks-nbody{min-width:0}
+.ks-nbody b{display:block;font:700 14.5px/1.25 var(--f);color:#f7f8fa}
+.ks-nbody span{display:block;margin-top:3px;font:400 12.5px/1.35 var(--f);color:#a8b5b0}
+.ks-own{font:600 11px/1 var(--m);font-style:normal;padding:5px 8px;border-radius:999px;white-space:nowrap;background:rgba(56,189,248,.12);color:#93c5fd;border:1px solid rgba(56,189,248,.22)}
+.ks-own.me{background:rgba(47,181,138,.15);color:#7fd3b6;border-color:rgba(127,211,182,.28)}
+.ks-foot{margin:16px 0 0;font:500 12.5px/1.4 var(--m);color:#8fa39b}
 
 /* Общие заголовки секций */
 .keisy-sec{background:transparent!important;border-top:0!important;padding:64px 0}

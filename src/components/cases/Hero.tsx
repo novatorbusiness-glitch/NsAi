@@ -2,33 +2,7 @@ import Rich from "@/components/ui/Rich";
 import { keisy } from "@content/pages/keisy";
 import { common } from "@content/pages/common";
 
-function MiniViz({ viz }: { viz: string }) {
-	if (viz === "growth") {
-		return (
-			<svg className="ks-viz" viewBox="0 0 80 28" aria-hidden="true">
-				<path d="M2,24 C20,22 36,16 52,11 C64,7 72,4 78,2" fill="none" stroke="#4ee3ac" strokeWidth="2" />
-				<circle cx="78" cy="2" r="2.5" fill="#7fd3b6" />
-			</svg>
-		);
-	}
-	if (viz === "bars") {
-		return (
-			<svg className="ks-viz" viewBox="0 0 80 28" aria-hidden="true">
-				{[7, 11, 16, 21, 25].map((h, i) => (
-					<rect key={h} x={i * 16 + 2} y={27 - h} width="10" height={h} rx="2" fill={i === 4 ? "#4ee3ac" : "rgba(127,211,182,0.3)"} />
-				))}
-			</svg>
-		);
-	}
-	return (
-		<svg className="ks-viz" viewBox="0 0 80 28" aria-hidden="true">
-			<polyline points="2,22 18,18 34,20 50,10 66,13 78,4" fill="none" stroke="#7fd3b6" strokeWidth="2" />
-			<circle cx="78" cy="4" r="2.5" fill="#4ee3ac" />
-		</svg>
-	);
-}
-
-// Первый экран /keisy: 2 колонки, слева оффер и роль, справа стеклянная витрина главных цифр без обрезки.
+// Первый экран /keisy: 2 колонки, слева оффер и роль, справа схема работы в каждом проекте.
 export default function Hero() {
 	const c = keisy.hero;
 	return (
@@ -46,17 +20,18 @@ export default function Hero() {
 				</div>
 				<div className="ks-panel" aria-label={c.summaryLabel}>
 					<span className="ks-lbl">{c.summaryLabel}</span>
-					<div className="ks-rows">
+					<ol className="ks-flow">
 						{c.summary.map((item) => (
-							<div key={item.num} className="ks-row">
-								<div>
-									<b>{item.num}</b>
-									<span>{item.label}</span>
+							<li key={item.step} className="ks-node">
+								<span className="ks-stepnum">{item.step}</span>
+								<div className="ks-nbody">
+									<b>{item.title}</b>
+									<span>{item.desc}</span>
 								</div>
-								<MiniViz viz={item.viz} />
-							</div>
+								<em className={item.owner === "моя часть" ? "ks-own me" : "ks-own"}>{item.owner}</em>
+							</li>
 						))}
-					</div>
+					</ol>
 					<p className="ks-foot">{c.summaryFoot}</p>
 				</div>
 			</div>
