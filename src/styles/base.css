@@ -766,6 +766,8 @@ section.dark .kpath .ky{color:#7fd3b6}
 
 /* Шапка в стиле zcode (06.11): лого без имени, ссылки мельче и не жирные, кнопки заявки нет. */
 .top .nav{font-weight:500;font-size:14px}
+@media(min-width:900px){.top .nav{margin-left:auto}.top .cta-row{display:none}}
+.top .brand:focus:not(:focus-visible){outline:none}
 .top .menu a{font-weight:500;font-size:14px}
 
 /* Шапка тёмная, как у zcode (06.11). */
