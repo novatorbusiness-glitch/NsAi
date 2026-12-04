@@ -36,7 +36,7 @@
 
 /* 01 · Кейсы (единая сетка 8 проектов) */
 .kcards{display:grid;grid-template-columns:1fr;gap:16px}
-@media(min-width:820px){.kcards{grid-template-columns:1fr 1fr;gap:20px;align-items:start}}
+@media(min-width:820px){.kcards{grid-template-columns:1fr 1fr;gap:20px;align-items:start}.kc{min-height:325px}}
 .kc{background:rgba(13,22,20,.68);border:1px solid rgba(127,211,182,.14);backdrop-filter:blur(10px);border-radius:16px;padding:24px;display:flex;flex-direction:column;transition:border-color .2s ease,transform .2s ease}
 .kc:hover{border-color:rgba(47,181,138,.45);transform:translateY(-2px)}
 .kc-a{margin:0 0 8px;font:600 12px/1.3 var(--m);color:#8fa39b}
