@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
 import HomeFunnel from "@/components/home/HomeFunnel";
 import HomeCases from "@/components/home/HomeCases";
+import HomeStrategy from "@/components/home/HomeStrategy";
 import HomeBookFinal from "@/components/home/HomeBookFinal";
 import { home } from "@content/pages/home";
 import { pageMeta } from "@/lib/seo";
@@ -15,6 +16,7 @@ export default function Page() {
 			<Hero />
 			<HomeFunnel />
 			<HomeCases />
+			<HomeStrategy />
 			<HomeBookFinal />
 		</div>
 	);
