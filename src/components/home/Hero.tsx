@@ -36,6 +36,7 @@ export default function Hero() {
 					<span className="home-pill">{c.pill}</span>
 				</div>
 				<h1 className="home-h1"><Rich t={c.h1} /></h1>
+				<p className="home-h1-sub">{c.sub}</p>
 				<div className="home-facts">
 					{c.facts.map((f) =>
 						"href" in f && f.href ? (
