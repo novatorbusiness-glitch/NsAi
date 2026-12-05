@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/home/Hero";
+import HomeFormats from "@/components/home/HomeFormats";
 import HomeFunnel from "@/components/home/HomeFunnel";
 import HomeCases from "@/components/home/HomeCases";
 import HomeStrategy from "@/components/home/HomeStrategy";
@@ -14,6 +15,7 @@ export default function Page() {
 	return (
 		<div className="home-page">
 			<Hero />
+			<HomeFormats />
 			<HomeFunnel />
 			<HomeCases />
 			<HomeStrategy />

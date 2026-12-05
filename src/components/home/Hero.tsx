@@ -52,23 +52,6 @@ export default function Hero() {
 						),
 					)}
 				</div>
-				<div className="home-cards">
-					{c.cards.map((card) =>
-						"href" in card && card.href ? (
-							<a key={card.tag} className="home-card home-card-link" href={card.href}>
-								<span className="home-tag">{card.tag}</span>
-								<h2>{card.title}</h2>
-								<p><Rich t={card.text} /></p>
-							</a>
-						) : (
-							<article key={card.tag} className="home-card">
-								<span className="home-tag">{card.tag}</span>
-								<h2>{card.title}</h2>
-								<p><Rich t={card.text} /></p>
-							</article>
-						),
-					)}
-				</div>
 				<div className="home-cta">
 					<a className="home-btn-p" href={c.primaryHref} target="_blank" rel="noopener noreferrer" data-direct="1" data-goal="cta_start">
 						{c.primaryCta}

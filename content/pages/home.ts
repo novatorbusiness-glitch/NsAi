@@ -17,6 +17,18 @@ export const home = typo({
 			{ num: "100 000+", text: "заявок и 50 млн ₽ на запусках" },
 			{ num: "Книга", text: "Автор книги «Нейро-воронка»", href: "/book" },
 		],
+		primaryCta: "Обсудить задачу в Telegram",
+		primaryHref: site.contacts.telegram,
+		secondaryCta: "Смотреть кейсы →",
+		secondaryHref: "/keisy",
+		subNoteBefore: "Начать можно с бесплатного 15-минутного созвона: разберём вашу ситуацию и поймём, подойдёт ли вам 2-часовая ",
+		subNoteLink: "стратегическая сессия",
+		subNoteAfter: ".",
+	},
+
+	formats: {
+		label: "ФОРМАТЫ РАБОТЫ",
+		h2: "Три способа решить задачу: ==от разбора до готовой системы==",
 		cards: [
 			{
 				tag: "01 / СТРАТЕГИЯ",
@@ -35,13 +47,6 @@ export const home = typo({
 				text: "Дашборды, аналитика рекламы, разбор звонков, отчёты и ассистенты для команды: собираем ==готовое решение под ваши задачи==.",
 			},
 		],
-		primaryCta: "Обсудить задачу в Telegram",
-		primaryHref: site.contacts.telegram,
-		secondaryCta: "Смотреть кейсы →",
-		secondaryHref: "/keisy",
-		subNoteBefore: "Начать можно с бесплатного 15-минутного созвона: разберём вашу ситуацию и поймём, подойдёт ли вам 2-часовая ",
-		subNoteLink: "стратегическая сессия",
-		subNoteAfter: ".",
 	},
 
 	funnel: {
