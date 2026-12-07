@@ -62,7 +62,12 @@
 .article .related{background:#f4f6f5;border-top:1px solid rgba(24,36,31,.08)}
 .article .related .acard{background:#ffffff;border:1px solid rgba(24,36,31,.10)}
 .article .pn{background:#f4f6f5;border-color:rgba(24,36,31,.12)}
-.article .acta{background:#f4f6f5;border:1px solid rgba(24,36,31,.10)}
+.article .acta{background:#f4f6f5;border:1px solid rgba(24,36,31,.12);color:#1f2724}
+.article .acta h3{color:#111916}
+.article .acta p{color:#3e4d47}
+.article .acta .under,.article .acta .under.cnote{color:#4a5952}
+.article .acta .under.cnote a{color:#0e7a5b;font-weight:600}
+.article .acta .btn.s{background:#ffffff;color:#111916;border-color:rgba(17,25,22,.22)}
 .blog-shell .btn.p,.article .btn.p{color:#ffffff}
 .acta{grid-template-columns:1fr!important}
 .acta-act .cta-row{gap:10px}

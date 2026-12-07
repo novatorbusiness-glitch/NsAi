@@ -15,7 +15,7 @@
 @keyframes kaDash{0%{stroke-dashoffset:1010}100%{stroke-dashoffset:0}}
 .ka-nodes circle{fill:#0e7a5b;opacity:.45}
 .keisy-hero .wrap{position:relative;z-index:2}
-.keisy-hero .ph1{max-width:16ch;font-weight:800;letter-spacing:-.025em;line-height:1.09;color:#111916}
+.keisy-hero .ph1{max-width:24ch;font-size:clamp(28px,3.2vw,42px);font-weight:800;letter-spacing:-.025em;line-height:1.1;color:#111916}
 .keisy-hero .lead{max-width:60ch;color:#3e4d47}
 .keisy-hero .btn.p{background:#0e7a5b;color:#ffffff;font-weight:700}
 .keisy-hero .btn.p:hover{background:#0a6047;color:#ffffff}

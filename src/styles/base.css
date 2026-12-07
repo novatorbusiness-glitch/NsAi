@@ -788,10 +788,12 @@ section.dark .kpath .ky{color:#7fd3b6}
 .booktoc .cc{font:600 11px var(--m);color:var(--acc);letter-spacing:.04em}
 .booktoc .bpart{border-radius:16px;padding:22px;background:var(--card);border-color:var(--line)}
 
-/* Лёгкий новогодний снег сверху экрана */
-.snow-layer{position:fixed;top:0;left:0;right:0;height:380px;pointer-events:none;z-index:45;overflow:hidden;mask-image:linear-gradient(to bottom,#000 38%,transparent 100%)}
-.snow-flake{position:absolute;top:-12px;border-radius:50%;background:radial-gradient(circle,rgba(108,128,121,.58) 25%,rgba(145,165,158,.24) 100%);box-shadow:0 0 3px rgba(17,25,22,.14);animation:snowDrop linear infinite;will-change:transform}
-@keyframes snowDrop{0%{transform:translate3d(0,-12px,0)}50%{transform:translate3d(16px,200px,0)}100%{transform:translate3d(-10px,410px,0)}}
-@media(prefers-reduced-motion:reduce){.snow-layer{display:none}}
+/* Инженерная сетка лаборатории с редкими импульсами трафика сверху экрана */
+.lab-layer{position:fixed;top:0;left:0;right:0;height:360px;pointer-events:none;z-index:45;overflow:hidden;background-image:linear-gradient(to right,rgba(14,122,91,.035) 1px,transparent 1px),linear-gradient(to bottom,rgba(14,122,91,.035) 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(to bottom,#000 32%,transparent 100%)}
+.lab-pulse-x{position:absolute;left:-140px;width:140px;height:1.5px;background:linear-gradient(90deg,transparent,rgba(14,122,91,.42),transparent);animation:labFlowX linear infinite;will-change:transform}
+.lab-pulse-y{position:absolute;top:-110px;width:1.5px;height:110px;background:linear-gradient(180deg,transparent,rgba(14,122,91,.36),transparent);animation:labFlowY linear infinite;will-change:transform}
+@keyframes labFlowX{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(calc(100vw + 280px),0,0)}}
+@keyframes labFlowY{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,480px,0)}}
+@media(prefers-reduced-motion:reduce){.lab-pulse-x,.lab-pulse-y{display:none}}
 .booktoc .bpart h3{font-size:17px;color:var(--ink)}
 .booktoc li.noc a{grid-template-columns:minmax(0,1fr)}
