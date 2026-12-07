@@ -3,8 +3,18 @@
 .keisy-page strong,.keisy-page p b,.keisy-page dd b{color:#111916;font-weight:700}
 .keisy-page .h-acc{color:#0e7a5b}
 
-/* Первый экран */
-.keisy-hero{background:linear-gradient(180deg,#ffffff 0%,#f7faf8 100%);border-top:0;border-bottom:1px solid rgba(17,25,22,.10);padding:56px 0}
+/* Первый экран с лёгкой живой сеткой и траекториями */
+.keisy-hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#ffffff 0%,#f7faf8 100%);border-top:0;border-bottom:1px solid rgba(17,25,22,.10);padding:56px 0}
+.keisy-hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(to right,rgba(14,122,91,.045) 1px,transparent 1px),linear-gradient(to bottom,rgba(14,122,91,.045) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 85% 75% at 50% 35%,#000 30%,transparent 94%);pointer-events:none}
+.keisy-arch{position:absolute;inset:0;overflow:hidden;pointer-events:none;mask-image:radial-gradient(ellipse 95% 85% at 55% 45%,#000 35%,transparent 96%)}
+.keisy-arch svg{width:100%;height:100%;display:block}
+.ka-line{fill:none;stroke:rgba(14,122,91,.13);stroke-width:1.2}
+.ka-pulse{fill:none;stroke:#0e7a5b;stroke-width:1.8;stroke-linecap:round;stroke-dasharray:90 920;opacity:.65}
+.ka-pulse.kp1{animation:kaDash 10s linear infinite}
+.ka-pulse.kp2{animation:kaDash 13s linear infinite -5s}
+@keyframes kaDash{0%{stroke-dashoffset:1010}100%{stroke-dashoffset:0}}
+.ka-nodes circle{fill:#0e7a5b;opacity:.45}
+.keisy-hero .wrap{position:relative;z-index:2}
 .keisy-hero .ph1{max-width:16ch;font-weight:800;letter-spacing:-.025em;line-height:1.09;color:#111916}
 .keisy-hero .lead{max-width:60ch;color:#3e4d47}
 .keisy-hero .btn.p{background:#0e7a5b;color:#ffffff;font-weight:700}

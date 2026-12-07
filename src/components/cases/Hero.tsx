@@ -7,6 +7,19 @@ export default function Hero() {
 	const c = keisy.hero;
 	return (
 		<section className="hero keisy-hero">
+			<div className="keisy-arch" aria-hidden="true">
+				<svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
+					<path className="ka-line" d="M -80,360 C 260,340 420,160 760,180 C 1060,200 1220,70 1520,90" />
+					<path className="ka-line" d="M -80,120 C 260,150 480,340 840,310 C 1140,285 1280,170 1520,190" />
+					<path className="ka-pulse kp1" d="M -80,360 C 260,340 420,160 760,180 C 1060,200 1220,70 1520,90" />
+					<path className="ka-pulse kp2" d="M -80,120 C 260,150 480,340 840,310 C 1140,285 1280,170 1520,190" />
+					<g className="ka-nodes">
+						<circle cx="760" cy="180" r="4" />
+						<circle cx="840" cy="310" r="4" />
+						<circle cx="1140" cy="285" r="3.5" />
+					</g>
+				</svg>
+			</div>
 			<div className="wrap hero-grid">
 				<div>
 					<p className="crumbs"><a href="/">{common.ui.home}</a><span>/</span>{c.crumb}</p>
