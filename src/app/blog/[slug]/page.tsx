@@ -62,7 +62,6 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 							</div>
 						</div>
 						<div className="anext">
-							<a className="anx anx-x" href={site.contacts.expressBot} target="_blank" rel="noopener" data-goal={goals.express}><span className="anx-l">{blog.next.express.label}</span><b>{blog.next.express.title}</b><span className="anx-t">{blog.next.express.text}</span><span className="anx-b">{blog.next.express.button} →</span></a>
 							<a className="anx anx-c" href={site.contacts.channel} target="_blank" rel="noopener" data-goal={goals.channel}><span className="anx-l">{blog.next.channel.label}</span><b>{blog.next.channel.title}</b><span className="anx-t">{blog.next.channel.text}</span><span className="anx-b">{blog.next.channel.button} →</span></a>
 						</div>
 						<nav className="pnav" aria-label={t.all}>

@@ -80,9 +80,8 @@
 .k-r{--c:#3bd39f}
 .k-o{--c:#6b46c1}
 
-/* Два шага под плашкой статьи (29.10): экспресс-разбор и канал отдельными карточками */
+/* Карточка Telegram-канала под плашкой статьи */
 .anext{display:grid;gap:12px;margin:0 0 28px}
-@media(min-width:700px){.anext{grid-template-columns:1fr 1fr}}
 .anx{display:flex;flex-direction:column;gap:6px;padding:20px 22px;border-radius:14px;border:1px solid #d7ddda;background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
 .anx:hover{border-color:var(--acc);transform:translateY(-2px)}
 .anx-l{font:600 10.5px/1 var(--m);letter-spacing:.07em;text-transform:uppercase;color:var(--acc)}
