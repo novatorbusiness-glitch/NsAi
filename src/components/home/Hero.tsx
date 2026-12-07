@@ -9,24 +9,23 @@ export default function Hero() {
 		<section className="home-hero">
 			<div className="home-arch" aria-hidden="true">
 				<svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice">
-					{/* Тонкие направляющие архитектуры: разрозненные входы -> логические узлы -> результат */}
-					<path className="ha-line" d="M -40,120 C 260,120 420,250 740,250 C 1020,250 1180,170 1480,170" />
-					<path className="ha-line" d="M -40,340 C 310,340 460,250 740,250 C 1020,250 1200,360 1480,360" />
-					<path className="ha-line" d="M -40,490 C 340,490 520,390 860,390 C 1140,390 1280,260 1480,260" />
+					{/* Тонкие направляющие архитектуры в правой зоне (не пересекают заголовок слева) */}
+					<path className="ha-line" d="M 640,95 C 800,95 880,210 1040,210 C 1180,210 1240,145 1340,145 L 1480,145" />
+					<path className="ha-line" d="M 640,310 C 820,310 890,210 1040,210 C 1190,210 1280,315 1480,315" />
+					<path className="ha-line" d="M 720,455 C 880,455 980,365 1140,365 C 1270,365 1350,245 1480,245" />
 
 					{/* Бегущие изумрудные импульсы по маршрутам системы */}
-					<path className="ha-pulse p1" d="M -40,120 C 260,120 420,250 740,250 C 1020,250 1180,170 1480,170" />
-					<path className="ha-pulse p2" d="M -40,340 C 310,340 460,250 740,250 C 1020,250 1200,360 1480,360" />
-					<path className="ha-pulse p3" d="M -40,490 C 340,490 520,390 860,390 C 1140,390 1280,260 1480,260" />
+					<path className="ha-pulse p1" d="M 640,95 C 800,95 880,210 1040,210 C 1180,210 1240,145 1340,145 L 1480,145" />
+					<path className="ha-pulse p2" d="M 640,310 C 820,310 890,210 1040,210 C 1190,210 1280,315 1480,315" />
+					<path className="ha-pulse p3" d="M 720,455 C 880,455 980,365 1140,365 C 1270,365 1350,245 1480,245" />
 
-					{/* Узлы связки на фоне */}
+					{/* Узлы связки строго в точках пересечения и излома линий */}
 					<g className="ha-nodes">
-						<circle cx="740" cy="250" r="5" />
-						<circle cx="740" cy="250" r="16" className="ha-ring" />
-						<circle cx="860" cy="390" r="4" />
-						<circle cx="1160" cy="210" r="4" />
-						<circle cx="1220" cy="340" r="5" />
-						<circle cx="1220" cy="340" r="14" className="ha-ring" />
+						<circle cx="1040" cy="210" r="5" />
+						<circle cx="1040" cy="210" r="16" className="ha-ring" />
+						<circle cx="1140" cy="365" r="4.5" />
+						<circle cx="1140" cy="365" r="13" className="ha-ring" />
+						<circle cx="1340" cy="145" r="4" />
 					</g>
 				</svg>
 			</div>

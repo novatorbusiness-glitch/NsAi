@@ -9,14 +9,13 @@ export default function Hero() {
 		<section className="hero keisy-hero">
 			<div className="keisy-arch" aria-hidden="true">
 				<svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice">
-					<path className="ka-line" d="M -80,360 C 260,340 420,160 760,180 C 1060,200 1220,70 1520,90" />
-					<path className="ka-line" d="M -80,120 C 260,150 480,340 840,310 C 1140,285 1280,170 1520,190" />
-					<path className="ka-pulse kp1" d="M -80,360 C 260,340 420,160 760,180 C 1060,200 1220,70 1520,90" />
-					<path className="ka-pulse kp2" d="M -80,120 C 260,150 480,340 840,310 C 1140,285 1280,170 1520,190" />
+					<path className="ka-line" d="M 680,140 C 840,140 900,220 1060,220 C 1220,220 1290,110 1480,110" />
+					<path className="ka-line" d="M 720,380 C 880,380 930,220 1060,220 C 1200,220 1300,320 1480,320" />
+					<path className="ka-pulse kp1" d="M 680,140 C 840,140 900,220 1060,220 C 1220,220 1290,110 1480,110" />
+					<path className="ka-pulse kp2" d="M 720,380 C 880,380 930,220 1060,220 C 1200,220 1300,320 1480,320" />
 					<g className="ka-nodes">
-						<circle cx="760" cy="180" r="4" />
-						<circle cx="840" cy="310" r="4" />
-						<circle cx="1140" cy="285" r="3.5" />
+						<circle cx="1060" cy="220" r="4.5" />
+						<circle cx="1060" cy="220" r="14" className="ka-ring" />
 					</g>
 				</svg>
 			</div>
