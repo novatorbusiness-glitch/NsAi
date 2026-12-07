@@ -9,8 +9,8 @@ export default function BrandMark({ size = 40 }: { size?: number }) {
 				{/* Новогодняя шапка на букве N */}
 				<g transform="rotate(-18 102 288)">
 					<path d="M168,284 C156,155 96,110 12,174 C52,182 72,216 44,284 Z" fill="#ef4444" />
-					<circle cx="10" cy="180" r="26" fill="#ffffff" />
-					<rect x="36" y="268" width="142" height="38" rx="19" fill="#ffffff" />
+					<circle cx="10" cy="180" r="26" fill="#eef3f1" stroke="#64746e" strokeWidth={6} />
+					<rect x="36" y="268" width="142" height="38" rx="19" fill="#eef3f1" stroke="#64746e" strokeWidth={6} />
 				</g>
 			</g>
 		</svg>

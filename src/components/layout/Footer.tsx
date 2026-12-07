@@ -17,8 +17,8 @@ export default function Footer() {
 							<svg className="fhat" viewBox="0 0 44 36" width={28} height={22} aria-hidden="true">
 								<g transform="rotate(-18 24 26)">
 									<path d="M37,25 C34,7 22,1 5,11 C13,12 16,17 11,25 Z" fill="#ef4444" />
-									<circle cx="4" cy="12" r="4.8" fill="#ffffff" />
-									<rect x="9" y="22" width="30" height="8" rx="4" fill="#ffffff" />
+									<circle cx="4" cy="12" r="4.8" fill="#eef3f1" stroke="#64746e" strokeWidth={1.1} />
+									<rect x="9" y="22" width="30" height="8" rx="4" fill="#eef3f1" stroke="#64746e" strokeWidth={1.1} />
 								</g>
 							</svg>
 						</div>

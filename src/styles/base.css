@@ -790,7 +790,7 @@ section.dark .kpath .ky{color:#7fd3b6}
 
 /* Лёгкий новогодний снег сверху экрана */
 .snow-layer{position:fixed;top:0;left:0;right:0;height:380px;pointer-events:none;z-index:45;overflow:hidden;mask-image:linear-gradient(to bottom,#000 38%,transparent 100%)}
-.snow-flake{position:absolute;top:-12px;border-radius:50%;background:radial-gradient(circle,#ffffff 30%,rgba(214,245,235,.75) 100%);box-shadow:0 0 6px rgba(255,255,255,.45);animation:snowDrop linear infinite;will-change:transform}
+.snow-flake{position:absolute;top:-12px;border-radius:50%;background:radial-gradient(circle,rgba(108,128,121,.58) 25%,rgba(145,165,158,.24) 100%);box-shadow:0 0 3px rgba(17,25,22,.14);animation:snowDrop linear infinite;will-change:transform}
 @keyframes snowDrop{0%{transform:translate3d(0,-12px,0)}50%{transform:translate3d(16px,200px,0)}100%{transform:translate3d(-10px,410px,0)}}
 @media(prefers-reduced-motion:reduce){.snow-layer{display:none}}
 .booktoc .bpart h3{font-size:17px;color:var(--ink)}
