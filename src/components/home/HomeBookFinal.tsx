@@ -63,7 +63,7 @@ export default function HomeBookFinal() {
 			<div className="wrap home-wrap">
 				<div className="hb-card">
 					<div className="hb-cover">
-						<img src={book.cover} alt={book.coverAlt} width={220} height={310} loading="lazy" />
+						<img src={book.cover} alt={book.coverAlt} width={220} height={310} decoding="async" />
 					</div>
 					<div className="hb-body">
 						<span className="home-tag">{book.label}</span>

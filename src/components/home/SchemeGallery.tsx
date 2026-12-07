@@ -21,7 +21,7 @@ const SCHEMES = [
 		src: "/images/site/scheme-leadmagnet.jpg",
 		w: 1000,
 		h: 530,
-		tag: "Микроворонка в Telegram",
+		tag: "Лид-магнитная воронка",
 		result: "12 000 в бота · 3 500 в канал",
 		note: "Выдача магнита и сотни продаж трипваера",
 	},
@@ -42,25 +42,25 @@ export default function SchemeGallery() {
 		<section className="sg-sec" aria-label="Схемы воронок">
 			<div className="wrap">
 				<div className="sg-head">
-					<span className="sg-label">АРХИТЕКТУРА НА ПРАКТИКЕ</span>
-					<h2>Реальные схемы воронок, которые уже принесли деньги</h2>
-					<p>Детали проектов размыты, но по картам виден масштаб логики, ветвлений и касаний.</p>
+					<span className="sg-label">02 / РЕАЛЬНЫЕ СХЕМЫ В РАБОТЕ</span>
+					<h2>Как это выглядит на живых проектах, которые уже принесли деньги</h2>
+					<p>Внутрянка клиентов размыта, но по картам видно логику, ветвления и то, как каждый шаг доводит до оплаты.</p>
 				</div>
-			</div>
-			<div className="sg-marquee">
-				<div className="sg-track">
-					{track.map((item, idx) => (
-						<figure className="sg-card" key={`${item.src}-${idx}`} aria-hidden={idx >= SCHEMES.length}>
-							<div className="sg-img-wrap">
-								<img src={item.src} width={item.w} height={item.h} alt={`${item.tag}: ${item.result}`} loading="lazy" decoding="async" />
-								<span className="sg-pill">{item.tag}</span>
-							</div>
-							<figcaption className="sg-cap">
-								<b>{item.result}</b>
-								<span>{item.note}</span>
-							</figcaption>
-						</figure>
-					))}
+				<div className="sg-marquee">
+					<div className="sg-track">
+						{track.map((item, idx) => (
+							<figure className="sg-card" key={`${item.src}-${idx}`} aria-hidden={idx >= SCHEMES.length}>
+								<div className="sg-img-wrap">
+									<img src={item.src} width={item.w} height={item.h} alt={`${item.tag}, ${item.result}`} loading="lazy" decoding="async" />
+									<span className="sg-pill">{item.tag}</span>
+								</div>
+								<figcaption className="sg-cap">
+									<b>{item.result}</b>
+									<span>{item.note}</span>
+								</figcaption>
+							</figure>
+						))}
+					</div>
 				</div>
 			</div>
 		</section>
