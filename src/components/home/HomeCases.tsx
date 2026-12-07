@@ -39,37 +39,7 @@ function CaseViz({ kind }: { kind: string }) {
 	);
 }
 
-function CustomViz({ kind }: { kind: string }) {
-	if (kind === "ltv") {
-		return (
-			<div className="cviz cviz-ltv" aria-hidden="true">
-				<span>LTV</span>
-				<i />
-				<b>+10 клиенток</b>
-			</div>
-		);
-	}
-	if (kind === "radar") {
-		return (
-			<div className="cviz cviz-radar" aria-hidden="true">
-				<span className="cr-ring" />
-				<span className="cr-dot" />
-				<b>Запрос → Лид</b>
-			</div>
-		);
-	}
-	return (
-		<div className="cviz cviz-nodes" aria-hidden="true">
-			<span>Звонки</span>
-			<i />
-			<span>Отчёты</span>
-			<i />
-			<span>Доска</span>
-		</div>
-	);
-}
-
-// Экран 3: открытые денежные цифры с индивидуальными графиками + кастомные ИИ-решения.
+// Экран 3: открытые денежные цифры с индивидуальными графиками и переходом на /keisy.
 export default function HomeCases() {
 	const c = home.cases;
 	return (
@@ -91,23 +61,6 @@ export default function HomeCases() {
 							<p className="hc-text"><Rich t={item.text} /></p>
 						</article>
 					))}
-				</div>
-
-				<div className="hcust">
-					<div className="hcust-head">
-						<span className="home-tag">{c.customLabel}</span>
-						<h3><Rich t={c.customTitle} /></h3>
-					</div>
-					<div className="hcust-grid">
-						{c.custom.map((item) => (
-							<article key={item.name} className="hcust-item">
-								<CustomViz kind={item.viz} />
-								<span className="hcust-tag">{item.tag}</span>
-								<h4>{item.name}</h4>
-								<p><Rich t={item.text} /></p>
-							</article>
-						))}
-					</div>
 				</div>
 
 				<div className="hc-more">
