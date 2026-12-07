@@ -13,18 +13,6 @@
 <priority>0.8</priority>
 </url>
 <url>
-<loc>https://ilya-novitsky.ru/primer-chertezha</loc>
-<lastmod>2026-12-04</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
-<loc>https://ilya-novitsky.ru/primer-audita</loc>
-<lastmod>2026-12-04</lastmod>
-<changefreq>weekly</changefreq>
-<priority>0.8</priority>
-</url>
-<url>
 <loc>https://ilya-novitsky.ru/blog</loc>
 <lastmod>2026-12-07</lastmod>
 <changefreq>weekly</changefreq>
@@ -32,7 +20,7 @@
 </url>
 <url>
 <loc>https://ilya-novitsky.ru/book</loc>
-<lastmod>2026-10-29</lastmod>
+<lastmod>2026-12-07</lastmod>
 <changefreq>weekly</changefreq>
 <priority>0.8</priority>
 </url>
