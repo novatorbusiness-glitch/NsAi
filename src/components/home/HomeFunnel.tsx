@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import Rich from "@/components/ui/Rich";
 import { home } from "@content/pages/home";
 
-// Настоящая конусообразная SVG-воронка + живой поток частиц внутри стенок + цикл возврата клиента.
+// Конусообразная SVG-воронка с живым потоком частиц и боковой петлёй возврата (LTV-цикл).
 export default function HomeFunnel() {
 	const c = home.funnel;
 	const [active, setActive] = useState(0);
@@ -26,31 +26,44 @@ export default function HomeFunnel() {
 		resize();
 		window.addEventListener("resize", resize);
 
-		const particles = Array.from({ length: 36 }, (_, i) => ({
-			t: i / 36,
-			lane: ((i * 53) % 100) / 100 - 0.5, // -0.5 .. 0.5
+		const particles = Array.from({ length: 34 }, (_, i) => ({
+			t: i / 34,
+			lane: ((i * 53) % 100) / 100 - 0.5,
 			speed: 0.0024 + (i % 5) * 0.00045,
-			r: 1.5 + (i % 3) * 0.7,
-			ret: i % 5 === 0,
+			r: 1.5 + (i % 3) * 0.65,
+			ret: i % 4 === 0,
 		}));
 
 		const tick = () => {
 			const { width: w, height: h } = canvas;
 			ctx.clearRect(0, 0, w, h);
-			const cx = w / 2;
+
+			// Центр конуса смещён влево (~37% ширины), чтобы справа шла петля возврата
+			const coneCx = w * 0.37;
 
 			for (const p of particles) {
 				p.t += p.speed;
 				if (p.t > 1.02) p.t = -0.02;
 
-				const y = (0.04 + p.t * 0.9) * h;
-				const halfW = p.t < 0.72 ? (0.42 - p.t * 0.34) * w : 0.22 * w;
-				const x = cx + p.lane * halfW * 1.75;
-
-				ctx.beginPath();
-				ctx.arc(x, y, p.r, 0, Math.PI * 2);
-				ctx.fillStyle = p.ret ? "rgba(127, 211, 182, 0.8)" : "rgba(47, 181, 138, 0.58)";
-				ctx.fill();
+				if (p.ret) {
+					// Частицы возврата поднимаются по правой дуге от выхода к прогреву
+					const u = 1 - p.t;
+					const y = (0.36 + u * 0.5) * h;
+					const arcOffset = Math.sin(u * Math.PI) * 0.14 * w;
+					const x = w * 0.72 + arcOffset + p.lane * 10;
+					ctx.beginPath();
+					ctx.arc(x, y, p.r, 0, Math.PI * 2);
+					ctx.fillStyle = "rgba(127, 211, 182, 0.72)";
+					ctx.fill();
+				} else {
+					const y = (0.06 + p.t * 0.76) * h;
+					const halfW = (0.31 - p.t * 0.24) * w;
+					const x = coneCx + p.lane * halfW * 1.5;
+					ctx.beginPath();
+					ctx.arc(x, y, p.r, 0, Math.PI * 2);
+					ctx.fillStyle = "rgba(47, 181, 138, 0.56)";
+					ctx.fill();
+				}
 			}
 			raf = requestAnimationFrame(tick);
 		};
@@ -62,14 +75,21 @@ export default function HomeFunnel() {
 		};
 	}, []);
 
-	// Координаты 3 сужающихся ярусов трапеций + 4-й узел возврата и дуга в viewBox 0 0 520 380
+	// 3 сужающихся яруса конуса (cx = 205) + боковая капсула возврата на дуге LTV (4-й этап)
 	const shapes = [
-		"M 34,20 L 486,20 L 434,94 L 86,94 Z",
-		"M 92,104 L 428,104 L 378,178 L 142,178 Z",
-		"M 148,188 L 372,188 L 330,260 L 190,260 Z",
-		"M 140,286 L 380,286 Q 396,286 396,302 L 396,338 Q 396,354 380,354 L 140,354 Q 124,354 124,338 L 124,302 Q 124,286 140,286 Z",
+		"M 24,22 L 386,22 L 334,104 L 76,104 Z",
+		"M 82,114 L 328,114 L 278,196 L 132,196 Z",
+		"M 138,206 L 272,206 L 236,288 L 174,288 Z",
+		"M 362,176 L 534,176 Q 550,176 550,192 L 550,228 Q 550,244 534,244 L 362,244 Q 346,244 346,228 L 346,192 Q 346,176 362,176 Z",
 	];
-	const labelY = [52, 136, 220, 316];
+	const labelPos = [
+		{ x: 205, y: 58, sub: "лид-магнит · квиз" },
+		{ x: 205, y: 150, sub: "серия · кейсы" },
+		{ x: 205, y: 242, sub: "заявка · оплата" },
+		{ x: 448, y: 205, sub: "база · продления" },
+	];
+
+	const loopActive = active === 3;
 
 	return (
 		<section className="home-sec home-funnel-sec">
@@ -83,23 +103,38 @@ export default function HomeFunnel() {
 				<div className="vf-layout">
 					<div className="vf-visual">
 						<canvas ref={canvasRef} className="vf-canvas" aria-hidden="true" />
-						<svg className="vf-svg" viewBox="0 0 520 380" role="tablist" aria-label="Визуализация воронки продаж">
+						<svg className="vf-svg" viewBox="0 0 570 355" role="tablist" aria-label="Визуализация воронки продаж">
 							<defs>
 								<linearGradient id="vfCone" x1="0" y1="0" x2="0" y2="1">
 									<stop offset="0%" stopColor="rgba(47,181,138,0.22)" />
 									<stop offset="100%" stopColor="rgba(47,181,138,0.04)" />
 								</linearGradient>
 								<linearGradient id="vfActive" x1="0" y1="0" x2="1" y2="1">
-									<stop offset="0%" stopColor="rgba(47,181,138,0.42)" />
-									<stop offset="100%" stopColor="rgba(16,185,129,0.18)" />
+									<stop offset="0%" stopColor="rgba(47,181,138,0.44)" />
+									<stop offset="100%" stopColor="rgba(16,185,129,0.2)" />
 								</linearGradient>
+								<marker id="vfReturnArrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+									<path d="M 0,1 L 7,4 L 0,7 Z" fill={loopActive ? "#34d399" : "rgba(127,211,182,0.75)"} />
+								</marker>
 							</defs>
 
-							{/* Внешний контур самой воронки */}
-							<path d="M 24,14 L 496,14 L 336,266 L 184,266 Z" fill="url(#vfCone)" stroke="rgba(127,211,182,0.16)" strokeWidth="1" />
+							{/* Внешний конус воронки */}
+							<path d="M 14,14 L 396,14 L 242,294 L 168,294 Z" fill="url(#vfCone)" stroke="rgba(127,211,182,0.16)" strokeWidth="1" />
+
+							{/* Замкнутая петля возврата от оплаты обратно в прогрев */}
+							<path
+								d="M 205,296 C 205,336 448,336 448,248 L 448,162 C 448,130 400,128 338,148"
+								fill="none"
+								stroke={loopActive ? "#34d399" : "rgba(127,211,182,0.45)"}
+								strokeWidth={loopActive ? "2.4" : "1.6"}
+								strokeDasharray={loopActive ? "none" : "5 4"}
+								markerEnd="url(#vfReturnArrow)"
+								className="vf-loop-arc"
+							/>
 
 							{c.stages.map((s, i) => {
 								const isOn = active === i;
+								const pos = labelPos[i];
 								return (
 									<g
 										key={s.num}
@@ -118,15 +153,15 @@ export default function HomeFunnel() {
 									>
 										<path
 											d={shapes[i]}
-											fill={isOn ? "url(#vfActive)" : "rgba(10,16,14,0.78)"}
-											stroke={isOn ? "#34d399" : "rgba(127,211,182,0.28)"}
+											fill={isOn ? "url(#vfActive)" : "rgba(10,16,14,0.82)"}
+											stroke={isOn ? "#34d399" : "rgba(127,211,182,0.3)"}
 											strokeWidth={isOn ? "2" : "1.1"}
 										/>
-										<text x="260" y={labelY[i]} textAnchor="middle" className="vf-svg-t">
-											{s.num} · {s.title}
+										<text x={pos.x} y={pos.y} textAnchor="middle" className="vf-svg-t">
+											{s.num} · {i === 3 ? "Возврат и LTV" : s.title}
 										</text>
-										<text x="260" y={labelY[i] + 20} textAnchor="middle" className="vf-svg-s">
-											{s.short}
+										<text x={pos.x} y={pos.y + 19} textAnchor="middle" className="vf-svg-s">
+											{pos.sub}
 										</text>
 									</g>
 								);
@@ -135,14 +170,35 @@ export default function HomeFunnel() {
 					</div>
 
 					<div className="vf-info" role="tabpanel">
+						<div className="vf-tabs" aria-label="Выбор этапа воронки">
+							{c.stages.map((s, i) => (
+								<button
+									key={s.num}
+									type="button"
+									className={active === i ? "vf-tab on" : "vf-tab"}
+									onClick={() => setActive(i)}
+								>
+									{s.num}
+								</button>
+							))}
+						</div>
 						<span className="vf-k">Этап {current.num} · {current.short}</span>
 						<h3>{current.title}</h3>
 						<p className="vf-desc"><Rich t={current.detail} /></p>
+						<div className="vf-chips">
+							{current.chips.map((ch) => (
+								<span key={ch} className="vf-chip">{ch}</span>
+							))}
+						</div>
 						<ul className="vf-points">
 							{current.points.map((pt) => (
 								<li key={pt}>{pt}</li>
 							))}
 						</ul>
+						<div className="vf-outcome">
+							<b>Результат этапа</b>
+							<span>{current.outcome}</span>
+						</div>
 					</div>
 				</div>
 			</div>
