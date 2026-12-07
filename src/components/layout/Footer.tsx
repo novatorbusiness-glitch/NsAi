@@ -13,7 +13,7 @@ export default function Footer() {
 				<div className="fgrid">
 					<div className="fbrand">
 						<div className="fmark-wrap">
-							<img className="fmark" src="/brand/ncai-white.svg" alt="NCAi" width={77} height={27} />
+							<img className="fmark" src="/brand/ncai.svg" alt="NCAi" width={77} height={27} />
 							<svg className="fhat" viewBox="0 0 44 36" width={28} height={22} aria-hidden="true">
 								<g transform="rotate(-18 24 26)">
 									<path d="M37,25 C34,7 22,1 5,11 C13,12 16,17 11,25 Z" fill="#ef4444" />

@@ -1,12 +1,7 @@
-/* Стили страницы: книга: страница и читалка. Общее — в styles/base.css. */
-.book-page{position:relative;overflow-x:clip;background:
-  radial-gradient(75% 32% at 18% 8%,rgba(47,181,138,.20),transparent 62%),
-  radial-gradient(65% 30% at 85% 28%,rgba(16,185,129,.12),transparent 60%),
-  radial-gradient(70% 30% at 30% 68%,rgba(47,181,138,.12),transparent 62%),
-  #070c0b;
-  color:#f7f8fa}
+/* Стили страницы: книга: страница и читалка (единая светлая контрастная тема). Общее — в styles/base.css. */
+.book-page{position:relative;overflow-x:clip;background:linear-gradient(180deg,#ffffff 0%,#f7faf8 100%);color:#111916}
 .book-page .bookhero,.book-page .booktoc{background:transparent!important;border-top:0!important}
-.book-page .bpart{background:rgba(13,22,20,.68);border-color:rgba(127,211,182,.15);backdrop-filter:blur(10px)}
+.book-page .bpart{background:#f4f7f5;border-color:rgba(17,25,22,.12)}
 .bookgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:center}
 .bookcover{width:100%;height:auto;max-width:280px;justify-self:end;border-radius:10px;box-shadow:0 24px 48px rgba(0,0,0,.18)}
 @media(max-width:900px){.bookgrid{grid-template-columns:1fr;gap:28px}}

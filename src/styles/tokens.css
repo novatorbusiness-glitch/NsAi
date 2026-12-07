@@ -1,12 +1,9 @@
-/* tokens.css — цвета, шрифты, размеры сайта.
-   07.11: тёмная тема на всём сайте (главная v3 тёмная — внутренние страницы приведены к ней).
-   07.11: серые карточки как на zcode.z.ai (цвета сняты со скриншота): фон страницы #09090a, карточка #1b1b1f, рамка #28292f 1px, радиус 16px, заголовок #f7f8fa, текст #76767f, без теней.
-   Меняются только здесь. */
+/* tokens.css — цвета, шрифты, размеры сайта (единый светлый контрастный стиль с якорными тёмными блоками). */
 :root{
-  --bg:#09090a; --bg2:#0c0c0e; --ink:#f7f8fa; --ink2:#a8b3ae; --mut:#8a9196;
-  --line:#28292f; --line2:#34353c;
-  --acc:#2fb58a; --acc-ink:#05231c; --acc-soft:rgba(47,184,138,.12);
-  --dark:#0c0c0e; --dark2:#1b1b1f; --dark-ink:#e9ecea; --dark-mut:#8f979c;
-  --card:#1b1b1f; --card-line:#28292f; --card-ink:#f7f8fa; --card-mut:#76767f; --r:16px; --max:1120px; --col:680px;
+  --bg:#ffffff; --bg2:#f4f7f5; --ink:#111916; --ink2:#3e4d47; --mut:#56665f;
+  --line:rgba(17,25,22,.12); --line2:rgba(17,25,22,.22);
+  --acc:#0e7a5b; --acc-ink:#ffffff; --acc-soft:rgba(14,122,91,.09);
+  --dark:#0c1411; --dark2:#131f1a; --dark-ink:#f2f7f5; --dark-mut:#b6c7c0;
+  --card:#f4f7f5; --card-line:rgba(17,25,22,.12); --card-ink:#111916; --card-mut:#4a5952; --r:16px; --max:1120px; --col:680px;
   --f:'Manrope',-apple-system,system-ui,sans-serif; --m:'JetBrains Mono',ui-monospace,monospace;
 }
