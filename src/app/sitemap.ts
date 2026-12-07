@@ -19,8 +19,6 @@ const changed = (...files: string[]) => {
 const pageFiles: Record<string, string[]> = {
 	"/": ["content/pages/home.ts"],
 	"/keisy": ["content/pages/keisy.ts", "content/cases"],
-	"/primer-chertezha": ["content/pages/primer.ts"],
-	"/primer-audita": ["content/pages/razbor.ts"],
 	"/blog": ["content/pages/blog.ts", "content/blog"],
 	"/book": ["content/pages/book.ts"],
 };

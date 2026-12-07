@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/cases/Hero";
 import Cases from "@/components/cases/Cases";
+import SchemeGallery from "@/components/home/SchemeGallery";
 import Products from "@/components/cases/Products";
 import Path from "@/components/cases/Path";
 import Quotes from "@/components/cases/Quotes";
@@ -19,6 +20,7 @@ export default function Page() {
 		<div className="keisy-page">
 			<Hero />
 			<Cases />
+			<SchemeGallery />
 			<Products />
 			<Path />
 			<Quotes />

@@ -1,0 +1,127 @@
+.sg-sec {
+	padding: 56px 0;
+	overflow: hidden;
+}
+
+.sg-head {
+	max-width: 680px;
+	margin-bottom: 28px;
+}
+
+.sg-label {
+	display: inline-block;
+	font: 600 11px/1 var(--m);
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--acc);
+	margin-bottom: 10px;
+}
+
+.sg-head h2 {
+	margin: 0 0 10px;
+}
+
+.sg-head p {
+	margin: 0;
+	color: var(--ink2);
+}
+
+.sg-marquee {
+	width: 100%;
+	overflow: hidden;
+	mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+	-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.sg-track {
+	display: flex;
+	gap: 18px;
+	width: max-content;
+	padding: 6px 0 12px;
+	animation: sg-scroll 46s linear infinite;
+}
+
+.sg-marquee:hover .sg-track {
+	animation-play-state: paused;
+}
+
+@keyframes sg-scroll {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.sg-card {
+	flex: 0 0 340px;
+	margin: 0;
+	background: var(--card);
+	border: 1px solid var(--line);
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: 0 4px 20px rgba(16, 24, 20, 0.04);
+	transition: transform 0.2s, border-color 0.2s;
+}
+
+@media (min-width: 760px) {
+	.sg-card {
+		flex: 0 0 400px;
+	}
+}
+
+.sg-card:hover {
+	transform: translateY(-3px);
+	border-color: var(--acc);
+}
+
+.sg-img-wrap {
+	position: relative;
+	height: 210px;
+	overflow: hidden;
+	background: #f3f5f4;
+	border-bottom: 1px solid var(--line);
+}
+
+.sg-img-wrap img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	filter: blur(2.2px) saturate(1.05);
+	transform: scale(1.04);
+	pointer-events: none;
+	user-select: none;
+}
+
+.sg-pill {
+	position: absolute;
+	top: 12px;
+	left: 12px;
+	padding: 5px 11px;
+	border-radius: 999px;
+	background: rgba(255, 255, 255, 0.92);
+	border: 1px solid var(--line);
+	font: 600 11px/1 var(--m);
+	color: var(--ink);
+	backdrop-filter: blur(6px);
+}
+
+.sg-cap {
+	padding: 16px 18px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.sg-cap b {
+	font-size: 17px;
+	line-height: 1.3;
+	color: var(--ink);
+}
+
+.sg-cap span {
+	font-size: 13.5px;
+	line-height: 1.45;
+	color: var(--ink2);
+}
