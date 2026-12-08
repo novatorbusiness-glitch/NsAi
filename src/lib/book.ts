@@ -9,18 +9,20 @@ import { nb } from "@/lib/typo";
 export type Figure = { src: string; alt: string; caption: string; w: number; h: number };
 export type Chapter = { slug: string; num: string; title: string; part: number; partTitle: string };
 type Cover = { src: string; alt: string; w: number; h: number; before: string };
-type Book = { chapters: Chapter[]; figures: Record<string, Figure>; covers: Record<string, Cover[]> };
+type ChapterSeo = { title: string; description: string; sub: string };
+type Book = { chapters: Chapter[]; figures: Record<string, Figure>; covers: Record<string, Cover[]>; seo: Record<string, ChapterSeo> };
 
 let cache: Book | null = null;
 export function bookData(): Book {
 	if (!cache) {
 		const read = (f: string) => JSON.parse(fs.readFileSync(path.join(process.cwd(), "content/book", f), "utf8"));
-		cache = { ...read("book.json"), covers: read("covers.json") } as Book;
+		cache = { ...read("book.json"), covers: read("covers.json"), seo: read("seo.json") } as Book;
 	}
 	return cache;
 }
 
 export const chapters = () => bookData().chapters;
+export const chapterSeo = (slug: string): ChapterSeo | null => bookData().seo[slug] || null;
 
 // Этапы для оглавления: «Глава 1. Нейромаркетинг: как говорить…» → номер и короткое название до двоеточия.
 export function parts() {

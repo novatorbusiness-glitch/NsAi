@@ -52,6 +52,7 @@ def wrap(s, fonts, maxw):
     return lines + [cur]
 
 SUBS = json.load(open(f'{ROOT}/content/og.json', encoding='utf-8'))
+BOOK_SEO = json.load(open(f'{ROOT}/content/book/seo.json', encoding='utf-8'))
 MARK = {k: Image.open(f'{ROOT}/public/brand/{k}.png').convert('RGBA') for k in ('n', 'n-white')}  # знак «N с лепестком»
 COVER = Image.open(f'{ROOT}/public/images/site/book-cover.jpg').convert('RGB')  # обложка — на превью глав
 PHOTO = Image.open(f'{ROOT}/public/images/site/ilya-main.jpg').convert('RGB')
@@ -91,10 +92,13 @@ def title_block(d, x, y, title, sub, maxw, color, subcolor, room, sizes=(68, 62,
     for ln in slines:
         draw(d, x, y, ln, sf, subcolor); y += int(ss * 1.35)
 
-def chapter(t, title):
-    # глава книги: отметка из крошек («Глава 1.3», «Начало», «Эпилог»), заголовок без номера, подзаголовок — первая фраза описания
+def chapter(t, title, slug):
+    # глава книги: отметка из крошек («Глава 1.3», «Начало», «Эпилог»), заголовок и подзаголовок из content/book/seo.json
     nav = re.search(r'class="nav-chap">([^<]*)<', t); part = nav.group(1).split(' · ')[0].strip() if nav else ''
     part = part if part.startswith(('Глава', 'Начало', 'Эпилог')) else ''
+    seo = BOOK_SEO.get(slug)
+    if seo:
+        return seo['title'], seo['sub'], 'КНИГА «НЕЙРО-ВОРОНКА»' + (' · ' + part.upper() if part else '')
     title = re.sub(r'\s*—\s*Нейро-воронка$', '', title); title = re.sub(r'^(\d\.\d\s+|Пролог\.\s+|Эпилог\.\s+)', '', title)
     desc = html.unescape(re.search(r'name="description" content="([^"]*)"', t).group(1))
     parts = re.split(r'(?<=[.!?])\s', desc)
@@ -151,7 +155,7 @@ for f in sorted(glob.glob(f'{OUT}/**/*.html', recursive=True)):
     if name in seen: continue
     seen.add(name)
     if name.startswith('book-'):  # главы книги
-        ctitle, csub, kick = chapter(t, title)
+        ctitle, csub, kick = chapter(t, title, name[5:])
         want = {'title': title, 'sub': csub, 'brand': 2}
         if man.get(name) == want and os.path.exists(f'{DST}/{name}.jpg'): continue
         render(name, ctitle, csub, kick); man[name] = want; made += 1; continue

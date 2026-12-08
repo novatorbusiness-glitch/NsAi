@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { book } from "@content/pages/book";
 import { common } from "@content/pages/common";
 import { goals } from "@/config/goals";
-import { chapters, getChapter, label, seoTitle, describe, readMins } from "@/lib/book";
+import { chapters, getChapter, chapterSeo, label, seoTitle, describe, readMins } from "@/lib/book";
 import { redirects } from "@/config/redirects";
 import { pageMeta, crumbs, redirectMeta } from "@/lib/seo";
 import { site } from "@/config/site";
@@ -28,7 +28,8 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 	if (moved(params.slug)) return redirectMeta(`/book/${params.slug}`, moved(params.slug));
 	const r = getChapter(params.slug);
 	if (!r) return {};
-	return pageMeta({ title: seoTitle(r.chapter), description: describe(r.body) }, `/book/${r.chapter.slug}`, `book-${r.chapter.slug}`, { type: "article" });
+	const seo = chapterSeo(r.chapter.slug);
+	return pageMeta({ title: seo?.title || seoTitle(r.chapter), description: seo?.description || describe(r.body) }, `/book/${r.chapter.slug}`, `book-${r.chapter.slug}`, { type: "article" });
 }
 
 export default function ChapterPage({ params }: { params: { slug: string } }) {
