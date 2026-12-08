@@ -12,7 +12,7 @@ NM = f'{ROOT}/node_modules'
 W, H = 1200, 630
 INK, INK2, ACC = '#15181a', '#4b5257', '#0F6E56'
 SECTION = {'home': 'Лаборатория воронок Ильи Новицкого', 'keisy': 'Реальные цифры и проекты', 'kak-my-rabotaem': 'Как работаю в команде',
-           'blog': 'Статьи и разборы', 'book': 'Книга', 'primer-chertezha': 'Пример чертежа', 'primer-audita': 'Пример аудита',
+           'blog': 'Статьи и разборы', 'book': 'Книга Ильи Новицкого', 'primer-chertezha': 'Пример чертежа', 'primer-audita': 'Пример аудита',
            'svoya-ai-sreda': 'Консультация по AI', 'offer': 'Документы', 'privacy': 'Документы', 'consent': 'Документы'}
 
 def font(name, size, weight=None):
@@ -112,7 +112,7 @@ def render(name, title, sub_text=None, kicker=None):
         subtle = ink
     else:
         im = Image.new('RGB', (W, H), '#ffffff'); d = ImageDraw.Draw(im); ink, sub = INK, INK2; acc = ACC; subtle = INK2
-        if kicker:  # глава книги — с обложкой справа
+        if kicker or name == 'book':  # книга и её главы — с обложкой справа
             ch = 470; cw = round(COVER.width * ch / COVER.height); cv = COVER.resize((cw, ch), Image.LANCZOS)
             d.rectangle((W - 72 - cw + 8, 88, W - 72 + 8, 80 + ch + 8), fill='#e3e6e4')  # тень
             im.paste(cv, (W - 72 - cw, 80)); maxw = W - cw - 2 * x - 56
