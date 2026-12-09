@@ -34,7 +34,7 @@ export const materialy = {
 			"Никакой воды и теории. Практические схемы, чек-листы, ИИ-промпты и диагностика из опыта на 300+ проектах. Всё открывается бесплатно за 5 секунд в Telegram-боте.",
 		primary: "Выбрать материал",
 		secondary: "Открыть всё в боте",
-		secondaryHref: "https://t.me/ilya_novator_bot",
+		secondaryHref: "https://t.me/ilya_novator_bot?start=menu",
 		facts: [
 			{ title: "Бесплатно · 0 ₽", desc: "Доступ ко всем материалам без скрытых условий" },
 			{ title: "Выдача за 5 секунд", desc: "Сразу в Telegram-боте, всегда под рукой в телефоне" },
