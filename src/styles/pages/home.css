@@ -148,16 +148,23 @@ html{scroll-behavior:smooth}
 .hb-text{margin:0 0 10px;font:400 15.5px/1.6 var(--f);color:#3e4d47;max-width:58ch}
 .hb-note{margin:0 0 22px;font:600 14px/1.5 var(--f);color:#0e7a5b}
 
-.hfin-card{position:relative;overflow:hidden;padding:44px 28px;border-radius:18px;background:#0c1411;border:1px solid rgba(47,181,138,.28);text-align:center;color:#ffffff}
-@media(min-width:760px){.hfin-card{padding:58px 48px}}
+.hfin-card{position:relative;overflow:hidden;padding:36px 24px;border-radius:18px;background:#0c1411;border:1px solid rgba(47,181,138,.28);text-align:center;color:#ffffff}
+@media(min-width:760px){.hfin-card{padding:48px 44px;text-align:left}}
 .hfin-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.85}
-.hfin-inner{position:relative;z-index:1;max-width:640px;margin:0 auto}
-.hfin-inner h2{margin:0 0 12px;font:800 clamp(26px,3.2vw,36px)/1.15 var(--f);color:#ffffff}
-.hfin-inner p{margin:0 0 24px;font:400 16px/1.6 var(--f);color:#d0ddd7}
+.hfin-inner{position:relative;z-index:1;max-width:920px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:24px;align-items:center}
+@media(min-width:760px){.hfin-inner{grid-template-columns:210px minmax(0,1fr);gap:36px}}
+.hfin-photo{margin:0 auto}
+.hfin-photo img{display:block;width:180px;height:220px;object-fit:cover;object-position:50% 12%;border-radius:16px;border:2px solid rgba(78,227,172,.38);background:#f4f7f5;box-shadow:0 16px 36px rgba(0,0,0,.35)}
+@media(min-width:760px){.hfin-photo img{width:210px;height:256px}}
+.hfin-inner h2{margin:0 0 12px;font:800 clamp(24px,3vw,34px)/1.15 var(--f);color:#ffffff}
+.hfin-inner p{margin:0 0 22px;font:400 15.5px/1.6 var(--f);color:#d0ddd7}
 .hfin-inner .h-acc{color:#4ee3ac}
 .hfin-card .home-btn-p{background:#2fb58a;color:#05231c}
 .hfin-card .home-btn-p:hover{background:#39c99a;color:#05231c}
-.hfin-cta{justify-content:center;margin-bottom:18px}
+.hfin-card .home-btn-s{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.28);color:#ffffff}
+.hfin-card .home-btn-s:hover{border-color:#4ee3ac;color:#4ee3ac}
+.hfin-cta{justify-content:center;margin-bottom:16px}
+@media(min-width:760px){.hfin-cta{justify-content:flex-start}}
 .hfin-ch{margin:0!important;font-size:14px!important;color:#a9bdb5!important}
 .hfin-ch a{color:#7fd3b6;font-weight:600}
 

@@ -84,22 +84,27 @@ export default function HomeBookFinal() {
 				<div className="hfin-card">
 					<canvas ref={canvasRef} className="hfin-canvas" aria-hidden="true" />
 					<div className="hfin-inner">
-						<h2>{final.h2}</h2>
-						<p><Rich t={final.text} /></p>
-						<div className="home-cta hfin-cta">
-							<a className="home-btn-p" href={final.href} target="_blank" rel="noopener noreferrer" data-direct="1" data-goal="cta_start">
-								{final.cta}
-							</a>
-							<Link className="home-btn-s" href={final.materialsHref}>
-								{final.materialsCta}
-							</Link>
+						<div className="hfin-photo">
+							<img src="/images/site/ilya-main.jpg" alt="Илья Новицкий" width={220} height={275} loading="lazy" decoding="async" />
 						</div>
-						<p className="hfin-ch">
-							{final.channelLabel}{" "}
-							<a href={final.channelHref} target="_blank" rel="noopener noreferrer">
-								{final.channelHandle}
-							</a>
-						</p>
+						<div className="hfin-body">
+							<h2>{final.h2}</h2>
+							<p><Rich t={final.text} /></p>
+							<div className="home-cta hfin-cta">
+								<a className="home-btn-p" href={final.href} target="_blank" rel="noopener noreferrer" data-direct="1" data-goal="cta_start">
+									{final.cta}
+								</a>
+								<Link className="home-btn-s" href={final.materialsHref}>
+									{final.materialsCta}
+								</Link>
+							</div>
+							<p className="hfin-ch">
+								{final.channelLabel}{" "}
+								<a href={final.channelHref} target="_blank" rel="noopener noreferrer">
+									{final.channelHandle}
+								</a>
+							</p>
+						</div>
 					</div>
 				</div>
 			</div>

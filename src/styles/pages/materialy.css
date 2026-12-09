@@ -56,6 +56,8 @@
 .mat-badge{font:700 11px/1 var(--f);padding:5px 10px;border-radius:999px;background:#fbbf24;color:#111916;white-space:nowrap}
 
 .mat-cover-box{position:relative;z-index:2;margin-top:16px;padding:16px 14px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+.mat-cover-box:has(.mat-cover-shot){padding:6px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(0,0,0,.22)}
+.mat-cover-shot{display:block;width:100%;height:auto;border-radius:7px}
 .mat-cover-kicker{display:block;font:600 9.5px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:8px}
 .mat-cover-title{display:block;font:800 20px/1.12 var(--f);letter-spacing:-.02em;color:#ffffff;white-space:pre-line}
 .mat-cover-sub{display:block;margin-top:8px;font:500 12px/1.35 var(--f);color:rgba(255,255,255,.84)}

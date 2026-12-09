@@ -83,9 +83,22 @@ export default function Page() {
 										{item.badge && <span className="mat-badge">{item.badge}</span>}
 									</div>
 									<div className="mat-cover-box">
-										<span className="mat-cover-kicker">{item.coverKicker}</span>
-										<span className="mat-cover-title">{item.coverTitle}</span>
-										<span className="mat-cover-sub">{item.coverSub}</span>
+										{item.coverImage ? (
+											<img
+												className="mat-cover-shot"
+												src={item.coverImage}
+												alt={item.title}
+												width={640}
+												height={436}
+												loading="eager"
+											/>
+										) : (
+											<>
+												<span className="mat-cover-kicker">{item.coverKicker}</span>
+												<span className="mat-cover-title">{item.coverTitle}</span>
+												<span className="mat-cover-sub">{item.coverSub}</span>
+											</>
+										)}
 									</div>
 								</div>
 

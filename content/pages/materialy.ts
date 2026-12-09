@@ -10,6 +10,7 @@ export interface MaterialItem {
 	coverKicker: string;
 	coverTitle: string;
 	coverSub: string;
+	coverImage?: string;
 	title: string;
 	lead: string;
 	inside: string[];
@@ -58,6 +59,7 @@ export const materialy = typo({
 			coverKicker: "КАРТА-НАВИГАТОР · 2026–2027",
 			coverTitle: "НЕЙРО-\nВОРОНКА",
 			coverSub: "6 блоков · 18 шагов системы продаж",
+			coverImage: "/downloads/neyro-voronka-mindmap.png",
 			title: "Карта-навигатор «Нейро-воронка»",
 			lead: "Вся система продаж на одном листе: от первого клика до регулярных оплат.",
 			inside: [
