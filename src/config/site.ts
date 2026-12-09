@@ -20,19 +20,22 @@ export const site = {
 	// Книга на Литрес (вышла 24.10): ссылка на карточке книги на главной, на /book и в разметке Book.
 	litres: "https://www.litres.ru/book/il-ia-novitskii-34062304/neiro-voronka-kak-stroit-sistemy-prodazh-74459107/",
 	requisites: "Новицкий Илья Сергеевич, самозанятый (НПД), ИНН 550115335168",
-	// Шапка: три пункта меню; мобильное меню и подвал — те же разделы.
+	// Шапка: четыре пункта меню; мобильное меню и подвал — те же разделы.
 	nav: [
 		{ href: "/keisy", label: "Кейсы" },
+		{ href: "/materialy", label: "Материалы" },
 		{ href: "/blog", label: "Блог" },
 		{ href: "/book", label: "Книга" },
 	],
 	menu: [
 		{ href: "/keisy", label: "Кейсы" },
+		{ href: "/materialy", label: "Материалы" },
 		{ href: "/blog", label: "Блог" },
 		{ href: "/book", label: "Книга" },
 	],
 	footerNav: [
 		{ href: "/keisy", label: "Кейсы" },
+		{ href: "/materialy", label: "Материалы" },
 		{ href: "/blog", label: "Блог" },
 		{ href: "/book", label: "Книга" },
 	],
