@@ -7,8 +7,7 @@ import Quotes from "@/components/cases/Quotes";
 import Contact from "@/components/home/Contact";
 import { keisy } from "@content/pages/keisy";
 import JsonLd from "@/components/ui/JsonLd";
-import { allCases } from "@/lib/cases";
-import { pageMeta, crumbs, casesLd } from "@/lib/seo";
+import { pageMeta, crumbs } from "@/lib/seo";
 import "@/styles/pages/keisy.css";
 
 export const metadata: Metadata = pageMeta(keisy.meta, "/keisy", "keisy");
@@ -23,7 +22,7 @@ export default function Page() {
 			<Path />
 			<Quotes />
 			<Contact h2={keisy.contactH2} hideOptions />
-			<JsonLd data={[crumbs([{ name: keisy.hero.crumb, path: "/keisy" }]), casesLd(allCases())]} />
+			<JsonLd data={[crumbs([{ name: keisy.hero.crumb, path: "/keisy" }])]} />
 		</div>
 	);
 }

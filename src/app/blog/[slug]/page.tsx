@@ -63,6 +63,7 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
 						</div>
 						<div className="anext">
 							<a className="anx anx-c" href={site.contacts.channel} target="_blank" rel="noopener" data-goal={goals.channel}><span className="anx-l">{blog.next.channel.label}</span><b>{blog.next.channel.title}</b><span className="anx-t">{blog.next.channel.text}</span><span className="anx-b">{blog.next.channel.button} →</span></a>
+							<Link className="anx anx-e" href={blog.next.materials.href}><span className="anx-l">{blog.next.materials.label}</span><b>{blog.next.materials.title}</b><span className="anx-t">{blog.next.materials.text}</span><span className="anx-b">{blog.next.materials.button} →</span></Link>
 						</div>
 						<nav className="pnav" aria-label={t.all}>
 							{prev ? <Link className="pn prev" href={`/blog/${prev.slug}`}><span>← {t.prev}</span><b>{prev.cover}</b></Link> : <span />}

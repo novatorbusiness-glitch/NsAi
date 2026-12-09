@@ -1,3 +1,4 @@
+import Link from "next/link";
 import "./SchemeGallery.css";
 
 const SCHEMES = [
@@ -23,7 +24,7 @@ const SCHEMES = [
 		h: 530,
 		tag: "Лид-магнитная воронка",
 		result: "12 000 в бота · 3 500 в канал",
-		note: "Выдача магнита и сотни продаж трипваера",
+		note: "Выдача магнита и сотни продаж первого недорогого продукта",
 	},
 	{
 		src: "/images/site/scheme-webinar.jpg",
@@ -42,9 +43,14 @@ export default function SchemeGallery() {
 		<section className="sg-sec" aria-label="Схемы воронок">
 			<div className="wrap">
 				<div className="sg-head">
-					<span className="sg-label">02 / РЕАЛЬНЫЕ СХЕМЫ В РАБОТЕ</span>
+					<span className="sg-label">03 / РЕАЛЬНЫЕ СХЕМЫ В РАБОТЕ</span>
 					<h2>Реальные схемы воронок, которые уже принесли деньги</h2>
-					<p>Внутрянку и детали клиентов мы размыли, а реальные цифры оставили. Хочешь узнать, какая из этих связок сработает у тебя? Разберём на 15-минутном созвоне.</p>
+					<p>Внутрянку и детали клиентов мы размыли, а реальные цифры оставили. Хочешь увидеть всю систему целиком или разобрать, какая связка сработает у тебя?</p>
+					<div className="home-cta" style={{ marginTop: 18 }}>
+						<Link className="home-btn-s" href="/materialy">
+							Забрать карту-навигатор и схемы бесплатно →
+						</Link>
+					</div>
 				</div>
 				<div className="sg-marquee">
 					<div className="sg-track">

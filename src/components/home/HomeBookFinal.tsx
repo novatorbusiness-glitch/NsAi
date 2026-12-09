@@ -90,6 +90,9 @@ export default function HomeBookFinal() {
 							<a className="home-btn-p" href={final.href} target="_blank" rel="noopener noreferrer" data-direct="1" data-goal="cta_start">
 								{final.cta}
 							</a>
+							<Link className="home-btn-s" href={final.materialsHref}>
+								{final.materialsCta}
+							</Link>
 						</div>
 						<p className="hfin-ch">
 							{final.channelLabel}{" "}

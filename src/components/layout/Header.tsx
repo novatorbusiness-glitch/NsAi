@@ -36,6 +36,16 @@ export default function Header() {
 					))}
 				</nav>
 					<div className="cta-row">
+						<a
+							className="btn p header-cta"
+							href={site.contacts.telegram}
+							target="_blank"
+							rel="noopener noreferrer"
+							data-direct="1"
+							data-goal="cta_header"
+						>
+							{common.ui.headerStart}
+						</a>
 						<button className="burger" aria-label={common.ui.menu} aria-expanded={open} onClick={() => setOpen(!open)}>
 							<span></span>
 						</button>

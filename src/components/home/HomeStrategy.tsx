@@ -5,7 +5,7 @@ import { home } from "@content/pages/home";
 export default function HomeStrategy() {
 	const s = home.strategy;
 	return (
-		<section className="home-sec" id="strategy">
+		<section className="home-sec home-strategy-sec" id="strategy">
 			<div className="wrap home-wrap">
 				<div className="home-head">
 					<span className="home-tag">{s.label}</span>

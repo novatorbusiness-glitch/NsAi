@@ -33,6 +33,9 @@ export default function BlogPage() {
 					<h1>{h.h1}</h1>
 					<p className="lead">{h.lead}</p>
 					<p className="tgline">{h.channel} <a href={site.contacts.channel} target="_blank" rel="noopener">{site.contacts.channelHandle}</a></p>
+					<div className="cta-row" style={{ marginTop: 18 }}>
+						<Link className="btn p" href="/materialy">{h.materialsCta}</Link>
+					</div>
 					<div className="bstats" aria-label="Статистика блога">
 						<div><b>{posts.length}</b><span>статей</span></div>
 						<div><b>{totalMins} мин</b><span>общего чтения</span></div>

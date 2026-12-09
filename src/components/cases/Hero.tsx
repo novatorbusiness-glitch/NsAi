@@ -40,7 +40,7 @@ export default function Hero() {
 									<b>{item.title}</b>
 									<span>{item.desc}</span>
 								</div>
-								<em className={item.owner === "моя часть" ? "ks-own me" : "ks-own"}>{item.owner}</em>
+								<em className={item.owner !== "команда" ? "ks-own me" : "ks-own"}>{item.owner}</em>
 							</li>
 						))}
 					</ol>

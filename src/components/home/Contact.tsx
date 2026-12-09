@@ -16,7 +16,7 @@ export default function Contact({ h2, hideOptions = false }: { h2?: string; hide
 	const choose = (i: number) => {
 		setPick(i);
 		goal(goals.pickStep, { variant: i + 1 });
-		navigator.clipboard?.writeText(`Здравствуйте! ${c.options[i]}.`).catch(() => {});
+		navigator.clipboard?.writeText(`Привет! ${c.options[i]}.`).catch(() => {});
 	};
 	return (
 		<section id="contact" className="final">
