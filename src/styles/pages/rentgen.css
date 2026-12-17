@@ -925,7 +925,40 @@
 }
 
 @media print {
-	.rg-gate, .rg-prompt-actions button, .rg-footer-bar button, .rg-example-link {
+	@page {
+		margin: 14mm 12mm;
+	}
+	* {
+		-webkit-print-color-adjust: exact !important;
+		print-color-adjust: exact !important;
+	}
+	header.top,
+	body > footer,
+	body > canvas,
+	[class*="cookie"],
+	.rg-unlocked-banner,
+	.rg-gate,
+	.rg-prompt-actions button,
+	.rg-footer-bar button,
+	.rg-example-link {
 		display: none !important;
+	}
+	.rg-article {
+		max-width: 100%;
+		padding: 0;
+	}
+	.rg-figure,
+	.rg-dash,
+	.rg-math-card,
+	.rg-dark-band,
+	.rg-final-box,
+	.rg-case-card,
+	.rg-path-card,
+	.rg-model-stage {
+		break-inside: avoid;
+		page-break-inside: avoid;
+	}
+	.rg-dark-band {
+		margin: 24px 0;
 	}
 }
