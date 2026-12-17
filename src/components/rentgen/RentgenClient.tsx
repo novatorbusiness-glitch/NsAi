@@ -49,7 +49,7 @@ const POINTS: PointItem[] = [
 		id: "bridge",
 		short: "Мостик",
 		title: "3. Мостик от первого касания до первой оплаты",
-		q: "Доводит ли триал (IT), бесплатный урок (онлайн-школа) или гостевой вход (клуб) до ощутимого результата?",
+		q: "Доводит ли триал (IT), бесплатный урок (обучение) или гостевой вход (клуб) до ощутимого результата?",
 		red: "Человек зашёл, потыкал пустой интерфейс, открыл вводный ролик или чат и закрыл. К первому результату его никто не довёл.",
 		amber: "Онбординг, триал или эфир есть, но до реального «вау-результата» на своей задаче доходит меньше трети.",
 		green: "Пользователь быстро получает результат на своей задаче и сразу видит понятный шаг к оплате или подписке.",
@@ -253,14 +253,14 @@ export default function RentgenClient() {
 	}, [points]);
 
 	const promptText = useMemo(() => {
-		const prod = prodInput.trim() || "[опиши свой IT-продукт, онлайн-школу или клуб и средний чек в 1 строку]";
+		const prod = prodInput.trim() || "[опиши свой IT-продукт, обучение или клуб и средний чек в 1 строку]";
 		const traffic = trafficInput.trim() || "[откуда сейчас приходят люди]";
 		const redList = stats.reds.length ? stats.reds.map((p) => p.title).join("; ") : "пока не отмечены";
 		const amberList = stats.ambers.length ? stats.ambers.map((p) => p.title).join("; ") : "пока не отмечены";
-		return `Действуй как практик по системам продаж и пути клиента (CJM) для IT-продуктов, онлайн-школ и клубов по подписке. Без общих советов и воды.
+		return `Действуй как практик по системам продаж и пути клиента (CJM) для IT-продуктов, обучения и клубов по подписке. Без общих советов и воды.
 
 Вот вводные по моему проекту:
-1. Продукт (IT / онлайн-школа / клуб) и чек: ${prod}
+1. Продукт (IT / обучение / клуб) и чек: ${prod}
 2. Стадия: ${STAGES[stage].label}
 3. Модель продаж по формату и чеку: ${MODEL_DATA[model].label}
 4. Откуда сейчас приходят люди: ${traffic}
@@ -306,9 +306,9 @@ export default function RentgenClient() {
 							<circle cx="32" cy="45" r="5" fill="#10b981" />
 						</svg>
 						<div className="rg-eyebrow" style={{ marginBottom: 6 }}>
-							Закрытый инструмент · IT, онлайн-школы и клубы
+							Закрытый инструмент · IT, обучение и клубы
 						</div>
-						<h1>Как за 10 минут найти, где твой IT-продукт, онлайн-школа или клуб теряет оплаты</h1>
+						<h1>Как за 10 минут найти, где твой IT-продукт, обучение или клуб теряет оплаты</h1>
 						<p>
 							Интерактивная статья со светофором 5 точек отвала, 3 моделями продаж по формату и чеку и AI-промптом на
 							план правок за 7 дней.
@@ -368,13 +368,13 @@ export default function RentgenClient() {
 				<header className="rg-top">
 					<div className="rg-brand-line">
 						<span className="rg-live-dot" />
-						Илья Новицкий · Системы продаж для IT, онлайн-школ и клубов
+						Илья Новицкий · Системы продаж для IT, обучения и клубов
 					</div>
 					<div>Чтение и диагностика: 10 минут</div>
 				</header>
 
-				<div className="rg-eyebrow">Рабочий разбор для IT-продуктов, онлайн-школ и клубов</div>
-				<h1 className="rg-title">Как за 10 минут найти, где твой IT-продукт, онлайн-школа или клуб теряет оплаты</h1>
+				<div className="rg-eyebrow">Рабочий разбор для IT-продуктов, обучения и клубов</div>
+				<h1 className="rg-title">Как за 10 минут найти, где твой IT-продукт, обучение или клуб теряет оплаты</h1>
 				<p className="rg-sub">
 					Светофор 5 точек отвала + матрица 3 моделей продаж + AI-промпт на план правок за 7 дней
 				</p>
@@ -505,9 +505,9 @@ export default function RentgenClient() {
 						вера в то, что у него получится. На другой время ожидания, сложность и страх зря потратить деньги.
 					</p>
 					<p className="rg-prose">
-						Большинство IT-продуктов, онлайн-школ и клубов годами досыпают в левую чашу: дописывают функции, добавляют
-						20 новых уроков и 4 эфира в неделю. Но пока правую чашу перетягивают непонятный вход, долгий путь до
-						первого результата и тишина после вопроса о цене, человек просто закрывает вкладку.
+						Большинство IT-продуктов, образовательных проектов и клубов годами досыпают в левую чашу: дописывают функции,
+						добавляют 20 новых уроков и 4 эфира в неделю. Но пока правую чашу перетягивают непонятный вход, долгий путь
+						до первого результата и тишина после вопроса о цене, человек просто закрывает вкладку.
 					</p>
 
 					{/* SVG №2: Весы ценности в стиле Хормози */}
@@ -883,7 +883,7 @@ export default function RentgenClient() {
 							onClick={() => setModel("mid")}
 						>
 							<div className="rg-mt-price">5 000–35 000 ₽</div>
-							<div className="rg-mt-name">SaaS или онлайн-школа</div>
+							<div className="rg-mt-name">SaaS или обучение</div>
 						</button>
 						<button
 							type="button"
@@ -1042,7 +1042,7 @@ export default function RentgenClient() {
 
 					<div className="rg-inputs-row">
 						<div className="rg-field">
-							<label htmlFor="rg-prod">Продукт (IT / онлайн-школа / клуб) и чек (необязательно)</label>
+							<label htmlFor="rg-prod">Продукт (IT / обучение / клуб) и чек (необязательно)</label>
 							<input
 								id="rg-prod"
 								type="text"
@@ -1099,36 +1099,32 @@ export default function RentgenClient() {
 								strokeDasharray="6 6"
 								fill="none"
 							/>
-							<rect x="210" y="14" width="260" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
+							<rect x="200" y="14" width="280" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
 							<text x="340" y="32" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#64748b">
-								Путь 1 · Сам через тесты (3–6 мес)
+								Путь 1 · Искать дыры вслепую самому
 							</text>
 
-							{/* Нижний путь: прямой мост через реку (15-мин разбор) */}
-							{/* Река / разрыв по центру */}
+							{/* Нижний путь: прямой мост через реку */}
 							<path d="M312 152 Q340 142 368 152 T424 152" stroke="#93c5fd" strokeWidth="2.4" fill="none" />
 							<path d="M322 164 Q346 156 370 164 T416 164" stroke="#bfdbfe" strokeWidth="2" fill="none" />
 
-							{/* Прямой зелёный мост */}
 							<path d="M96 122 L592 122" stroke="#059669" strokeWidth="3.2" strokeLinecap="round" className="rg-flow-line" />
 							<path d="M584 115 L594 122 L584 129" stroke="#059669" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
 
-							<rect x="200" y="102" width="280" height="30" rx="15" fill="#ecfdf5" stroke="#059669" strokeWidth="1.6" />
+							<rect x="194" y="102" width="292" height="30" rx="15" fill="#ecfdf5" stroke="#059669" strokeWidth="1.6" />
 							<text x="340" y="121" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="800" fill="#047857">
-								Путь 2 · Взгляд со стороны за 15 мин
+								Путь 2 · Увидеть слепые зоны со стороны
 							</text>
 
-							{/* Финиш справа: стабильные оплаты */}
+							{/* Финиш справа: ясный план */}
 							<g>
 								<circle cx="644" cy="112" r="24" fill="#ecfdf5" stroke="#059669" strokeWidth="2.4" />
-								<text x="644" y="118" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="18" fontWeight="800" fill="#059669">
-									₽
-								</text>
+								<path d="M634 112 l7 7 l14 -14" stroke="#059669" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
 								<text x="644" y="156" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#047857">
-									Стабильные
+									Ясный план
 								</text>
 								<text x="644" y="172" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#047857">
-									оплаты
+									правок
 								</text>
 							</g>
 						</svg>
@@ -1143,10 +1139,10 @@ export default function RentgenClient() {
 							</p>
 						</div>
 						<div className="rg-path-card fast">
-							<h4>Путь 2 · Срезать месяцы проб</h4>
+							<h4>Путь 2 · Свежий взгляд со стороны</h4>
 							<p>
-								Изнутри проекта всегда есть 2–3 слепые зоны, которые не видно самому. За 15 минут вживую пройдёмся по
-								твоим красным точкам, и ты уйдёшь с ясным планом первого шага.
+								Изнутри проекта всегда есть 2–3 слепые зоны, которые не видно самому. На коротком 15-минутном созвоне
+								пройдёмся по твоим красным точкам, и ты уйдёшь с ясным планом первого шага.
 							</p>
 						</div>
 					</div>
