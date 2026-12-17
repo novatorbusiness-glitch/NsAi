@@ -28,17 +28,17 @@ const POINTS: PointItem[] = [
 		short: "Вход",
 		title: "1. Предложение на входе и попадание в задачу",
 		q: "Понятно ли с первого экрана, какую конкретную задачу и кому решает продукт?",
-		red: "Говоришь про фичи сервиса, список уроков или «уютное комьюнити», но непонятно, какой конкретный результат получит человек.",
+		red: "Говоришь про фичи сервиса, программу уроков или «уютное комьюнити», но непонятно, какой конкретный результат получит человек.",
 		amber: "Задача описана слишком широко («для всех, кто хочет расти»), без конкретной подпотребности и понятного результата.",
 		green: "Сразу ясно, для кого продукт, какую боль закрывает и что человек получит уже на первом шаге.",
-		cost: "Любой трафик уходит сразу, и создаётся иллюзия, что сервис, курс или клуб никому не нужен.",
+		cost: "Любой трафик уходит сразу, и создаётся иллюзия, что сервис, обучение или клуб никому не нужен.",
 		fix: "Выбери 1 узкую подпотребность и перепиши первый экран словами живых клиентов, а не автора или разработчика.",
 	},
 	{
 		id: "model",
 		short: "Модель",
 		title: "2. Модель воронки под твой формат и средний чек",
-		q: "Совпадает ли механика продажи с ценой и сложностью твоего IT-сервиса, курса или клуба?",
+		q: "Совпадает ли механика продажи с ценой и сложностью твоего IT-сервиса, обучения или клуба?",
 		red: "Связка скопирована с чужой ниши (дорогой B2B или флагман продаёшь кнопкой в лоб, или ради подписки за 2 500 ₽ зовёшь всех на созвон).",
 		amber: "Модель в целом верная, но внутри слишком много лишних шагов, на которых люди остывают.",
 		green: "Путь до оплаты точно совпадает с чеком, сложностью продукта и уровнем готовности клиента.",
@@ -49,7 +49,7 @@ const POINTS: PointItem[] = [
 		id: "bridge",
 		short: "Мостик",
 		title: "3. Мостик от первого касания до первой оплаты",
-		q: "Доводит ли триал (IT), бесплатный урок (EdTech) или гостевой вход (клуб) до ощутимого результата?",
+		q: "Доводит ли триал (IT), бесплатный урок (онлайн-школа) или гостевой вход (клуб) до ощутимого результата?",
 		red: "Человек зашёл, потыкал пустой интерфейс, открыл вводный ролик или чат и закрыл. К первому результату его никто не довёл.",
 		amber: "Онбординг, триал или эфир есть, но до реального «вау-результата» на своей задаче доходит меньше трети.",
 		green: "Пользователь быстро получает результат на своей задаче и сразу видит понятный шаг к оплате или подписке.",
@@ -102,7 +102,7 @@ const MODEL_DATA: Record<
 			"Важный нюанс: здесь решают быстрый первый результат без созвонов и система продлений. В простом сервисе даже не обязателен личный бренд.",
 	},
 	mid: {
-		label: "SaaS / ИИ-инструмент или EdTech со средним чеком (5 000–35 000 ₽)",
+		label: "SaaS / ИИ-инструмент или онлайн-обучение (5 000–35 000 ₽)",
 		example: "Примеры: Claude, Antigravity, Kimi, онлайн-практикум или курс",
 		steps: [
 			["01", "Точечный вход", "Под конкретную боль"],
@@ -114,7 +114,7 @@ const MODEL_DATA: Record<
 			"Важный нюанс: сразу в лоб не берут. Продукт или обучение продают себя сами, когда человек получил первый ощутимый результат на своих данных.",
 	},
 	high: {
-		label: "Сложный B2B-софт, внедрение или флагманский EdTech (от 100 000 ₽)",
+		label: "Сложный B2B-софт, внедрение или флагманская программа (от 100 000 ₽)",
 		example: "Примеры: amoCRM, Bitrix24, корпоративное обучение, наставничество",
 		steps: [
 			["01", "Разборы / конференции", "Смыслы и масштаб"],
@@ -140,6 +140,10 @@ const STAGES: Record<StageKey, { label: string; note: string }> = {
 
 const XS = [62, 174, 286, 398, 510];
 
+function formatRub(val: number) {
+	return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
+}
+
 export default function RentgenClient() {
 	const [unlocked, setUnlocked] = useState(false);
 	const [unlockedFromBot, setUnlockedFromBot] = useState(false);
@@ -148,6 +152,7 @@ export default function RentgenClient() {
 	const [stage, setStage] = useState<StageKey>("live");
 	const [model, setModel] = useState<ModelKey>("mid");
 	const [points, setPoints] = useState<Record<string, ColorVal>>({});
+	const [avgCheck, setAvgCheck] = useState(15000);
 	const [prodInput, setProdInput] = useState("");
 	const [trafficInput, setTrafficInput] = useState("");
 	const [copied, setCopied] = useState(false);
@@ -248,14 +253,14 @@ export default function RentgenClient() {
 	}, [points]);
 
 	const promptText = useMemo(() => {
-		const prod = prodInput.trim() || "[опиши свой IT-продукт, EdTech или клуб и средний чек в 1 строку]";
+		const prod = prodInput.trim() || "[опиши свой IT-продукт, онлайн-школу или клуб и средний чек в 1 строку]";
 		const traffic = trafficInput.trim() || "[откуда сейчас приходят люди]";
 		const redList = stats.reds.length ? stats.reds.map((p) => p.title).join("; ") : "пока не отмечены";
 		const amberList = stats.ambers.length ? stats.ambers.map((p) => p.title).join("; ") : "пока не отмечены";
-		return `Действуй как практик по системам продаж и пути клиента (CJM) для IT-продуктов, EdTech и клубов по подписке. Без общих советов и воды.
+		return `Действуй как практик по системам продаж и пути клиента (CJM) для IT-продуктов, онлайн-школ и клубов по подписке. Без общих советов и воды.
 
 Вот вводные по моему проекту:
-1. Продукт (IT / EdTech / клуб) и чек: ${prod}
+1. Продукт (IT / онлайн-школа / клуб) и чек: ${prod}
 2. Стадия: ${STAGES[stage].label}
 3. Модель продаж по формату и чеку: ${MODEL_DATA[model].label}
 4. Откуда сейчас приходят люди: ${traffic}
@@ -301,9 +306,9 @@ export default function RentgenClient() {
 							<circle cx="32" cy="45" r="5" fill="#10b981" />
 						</svg>
 						<div className="rg-eyebrow" style={{ marginBottom: 6 }}>
-							Закрытый инструмент · IT, EdTech и клубы
+							Закрытый инструмент · IT, онлайн-школы и клубы
 						</div>
-						<h1>Как за 10 минут найти, где твой IT-продукт, EdTech или клуб теряет оплаты</h1>
+						<h1>Как за 10 минут найти, где твой IT-продукт, онлайн-школа или клуб теряет оплаты</h1>
 						<p>
 							Интерактивная статья со светофором 5 точек отвала, 3 моделями продаж по формату и чеку и AI-промптом на
 							план правок за 7 дней.
@@ -346,6 +351,9 @@ export default function RentgenClient() {
 
 	const curModel = MODEL_DATA[model];
 	const healthColor = stats.reds.length > 0 ? "#dc2626" : stats.ambers.length > 0 ? "#d97706" : "#059669";
+	const revBefore = avgCheck * 5;
+	const revAfter = avgCheck * 20;
+	const revGap = revAfter - revBefore;
 
 	return (
 		<div className="rg-root">
@@ -360,34 +368,38 @@ export default function RentgenClient() {
 				<header className="rg-top">
 					<div className="rg-brand-line">
 						<span className="rg-live-dot" />
-						Илья Новицкий · Системы продаж для IT, EdTech и клубов
+						Илья Новицкий · Системы продаж для IT, онлайн-школ и клубов
 					</div>
 					<div>Чтение и диагностика: 10 минут</div>
 				</header>
 
-				<div className="rg-eyebrow">Рабочий разбор для IT, EdTech и клубов</div>
-				<h1 className="rg-title">Как за 10 минут найти, где твой IT-продукт, EdTech или клуб теряет оплаты</h1>
+				<div className="rg-eyebrow">Рабочий разбор для IT-продуктов, онлайн-школ и клубов</div>
+				<h1 className="rg-title">Как за 10 минут найти, где твой IT-продукт, онлайн-школа или клуб теряет оплаты</h1>
 				<p className="rg-sub">
 					Светофор 5 точек отвала + матрица 3 моделей продаж + AI-промпт на план правок за 7 дней
 				</p>
 
+				{/* Усиление 1: Боль = презентация (Хормози) */}
 				<p className="rg-prose">
-					Собрать сервис, записать курс или открыть клуб сегодня реально быстро. Но когда продукт уже работает, а оплаты
-					не отбивают вложения и время, почти у каждого включается один рефлекс: допилить ещё фичу, дописать новый
-					модуль или провести ещё эфир.
+					Знакомая картина. Сервис уже работает, курс записан, клуб открыт. Те, кто зашли внутрь, вроде хвалят и
+					говорят, что полезно. А в конце месяца открываешь выписку, и оплаты не отбивают ни твоё время, ни команду,
+					ни разработку. Хуже всего, когда этот проект приходится каждый месяц дотировать из другого твоего бизнеса.
 				</p>
 				<p className="rg-prose">
-					Только деньги теряются не внутри продукта. Они утекают в 5 конкретных точках между первым касанием, первой
-					оплатой и продлением. Ниже пошаговый маршрут: за 10 минут ты сам найдёшь свои красные зоны и заберёшь готовый
-					план правок на неделю.
+					В этот момент включается самый дорогой рефлекс. Идёшь к разработчикам, в нейросеть или к команде, получаешь
+					список «давай добавим ещё фичу, запишем новый модуль и проведём ещё пару эфиров». Тратишь ещё месяц, а
+					оплаты остаются на том же месте.
+				</p>
+				<p className="rg-prose">
+					Потому что деньги теряются не внутри продукта. Они утекают в 5 конкретных точках между первым касанием,
+					первой оплатой и продлением. Ниже честный маршрут на 10 минут: найдёшь свои красные зоны, посчитаешь потери
+					и заберёшь готовый план правок на неделю.
 				</p>
 
-				{/* Авторская SVG-иллюстрация №1 в стиле скетчей Хормози */}
+				{/* SVG №1: Продукт vs дырявая воронка */}
 				<figure className="rg-figure">
 					<svg viewBox="0 0 720 245" fill="none" xmlns="http://www.w3.org/2000/svg">
-						{/* Левая сцена: фаундер/автор у ноутбука */}
 						<g>
-							{/* Просторное облачко мысли в 2 строки */}
 							<rect x="12" y="10" width="196" height="48" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.6" />
 							<circle cx="96" cy="66" r="3.5" fill="#cbd5e1" />
 							<circle cx="102" cy="75" r="2.2" fill="#cbd5e1" />
@@ -398,45 +410,33 @@ export default function RentgenClient() {
 								и точно пойдут оплаты»
 							</text>
 
-							{/* Скетч-человечек за столом (чистая графика Хормози) */}
 							<g stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-								{/* Стул */}
 								<path d="M58 148 v46 M58 164 h26 M84 164 v30" stroke="#94a3b8" strokeWidth="2" />
-								{/* Голова */}
 								<circle cx="88" cy="100" r="14" fill="#ffffff" />
 								<circle cx="92" cy="98" r="1.3" fill="#0f172a" stroke="none" />
 								<circle cx="97" cy="98" r="1.3" fill="#0f172a" stroke="none" />
 								<path d="M91 105 c2.5 1.5 5 1.5 7 0" strokeWidth="1.6" />
-								{/* Спина (лёгкий наклон к экрану) */}
 								<path d="M86 114 Q78 136 80 158" />
-								{/* Руки на клавиатуре */}
 								<path d="M84 126 Q104 138 124 138" />
 								<path d="M82 132 Q100 143 118 142" />
-								{/* Ноги */}
 								<path d="M80 158 L104 160 L108 194" />
-								{/* Стол и ноутбук */}
 								<path d="M112 146 h74" strokeWidth="2.4" />
 								<path d="M174 146 v48" stroke="#94a3b8" strokeWidth="2" />
 								<path d="M126 146 h32 L166 120 h-26 L132 146" fill="#ecfdf5" stroke="#0f172a" strokeWidth="2.2" />
 							</g>
-							{/* Маленькие искры работы над экраном */}
 							<path d="M158 108 l3-7 M167 112 l6-4 M170 122 h7" stroke="#059669" strokeWidth="2" strokeLinecap="round" />
-
 							<text x="110" y="222" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="700" fill="#64748b">
 								Фокус на доработке продукта
 							</text>
 						</g>
 
-						{/* Разделитель */}
 						<path d="M214 128 h32" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4 4" />
 						<path d="M240 122 L248 128 L240 134" stroke="#cbd5e1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
 
-						{/* Центр: Воронка с 5 пронумерованными дырами */}
 						<g>
 							<text x="298" y="20" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#0f172a">
 								Вход / Трафик
 							</text>
-							{/* 3 маленьких человечка-лида сверху */}
 							{[276, 298, 320].map((cx, i) => (
 								<g key={cx} stroke="#0f172a" strokeWidth="1.8" strokeLinecap="round">
 									<circle cx={cx} cy={36 + (i === 1 ? -4 : 0)} r="4.5" fill="#ffffff" />
@@ -444,18 +444,7 @@ export default function RentgenClient() {
 								</g>
 							))}
 
-							{/* Открытая труба-воронка (справа открытый выход!) */}
-							<path
-								d="M258 60 L338 60 L320 112 L552 112 M552 140 L292 140 L258 60"
-								fill="none"
-								stroke="#0f172a"
-								strokeWidth="2.4"
-								strokeLinecap="round"
-								strokeLinejoin="round"
-							/>
-							{/* Светлая подложка внутри трубы */}
 							<path d="M261 62 L335 62 L318 113 L552 113 L552 139 L294 139 Z" fill="#ffffff" opacity="0.85" />
-							{/* Повтор обводки поверх подложки */}
 							<path
 								d="M258 60 L338 60 L320 112 L552 112 M552 140 L292 140 L258 60"
 								fill="none"
@@ -465,11 +454,9 @@ export default function RentgenClient() {
 								strokeLinejoin="round"
 							/>
 
-							{/* Анимированный поток сквозь всю трубу к чаше */}
 							<path d="M298 66 L298 126 L588 126" stroke="#10b981" strokeWidth="3" strokeLinecap="round" className="rg-flow-line" />
 							<path d="M582 120 L590 126 L582 132" stroke="#10b981" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
 
-							{/* 5 точек утечки ровно по трубе */}
 							{[336, 384, 432, 480, 528].map((hx, idx) => (
 								<g key={hx}>
 									<circle cx={hx} cy="140" r="8" fill="#fef2f2" stroke="#dc2626" strokeWidth="1.8" />
@@ -490,7 +477,6 @@ export default function RentgenClient() {
 							</text>
 						</g>
 
-						{/* Правая часть: чаша оплат */}
 						<g>
 							<path d="M602 104 L684 104 L672 154 L614 154 Z" fill="#ecfdf5" stroke="#059669" strokeWidth="2.4" strokeLinejoin="round" />
 							<circle cx="643" cy="133" r="11" fill="#ffffff" stroke="#059669" strokeWidth="1.8" />
@@ -510,9 +496,84 @@ export default function RentgenClient() {
 					</figcaption>
 				</figure>
 
+				{/* Усиление 2: Уравнение ценности + SVG №2 (Весы ценности по Хормози) */}
+				<section className="rg-chapter" style={{ marginTop: 32 }}>
+					<div className="rg-chapter-kicker">Почему сильные продукты не покупают</div>
+					<h2>Клиент взвешивает не количество твоих фич и уроков</h2>
+					<p className="rg-prose">
+						В голове у покупателя всегда работают простые весы. На одной чаше результат, который он хочет получить, и
+						вера в то, что у него получится. На другой время ожидания, сложность и страх зря потратить деньги.
+					</p>
+					<p className="rg-prose">
+						Большинство IT-продуктов, онлайн-школ и клубов годами досыпают в левую чашу: дописывают функции, добавляют
+						20 новых уроков и 4 эфира в неделю. Но пока правую чашу перетягивают непонятный вход, долгий путь до
+						первого результата и тишина после вопроса о цене, человек просто закрывает вкладку.
+					</p>
+
+					{/* SVG №2: Весы ценности в стиле Хормози */}
+					<figure className="rg-figure">
+						<svg viewBox="0 0 720 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+							{/* Стойка весов */}
+							<path d="M360 198 v-116 M312 198 h96" stroke="#0f172a" strokeWidth="2.6" strokeLinecap="round" />
+							<polygon points="360,74 352,88 368,88" fill="#0f172a" />
+
+							{/* Наклонённая перекладина (правая чаша тяжело перевешивает вниз) */}
+							<line x1="170" y1="74" x2="550" y2="118" stroke="#0f172a" strokeWidth="2.8" strokeLinecap="round" />
+
+							{/* Левая чаша (высоко) */}
+							<g>
+								<line x1="170" y1="74" x2="128" y2="132" stroke="#64748b" strokeWidth="1.8" />
+								<line x1="170" y1="74" x2="212" y2="132" stroke="#64748b" strokeWidth="1.8" />
+								<path d="M116 132 h108 c-6 14 -18 20 -54 20 c-36 0 -48 -6 -54 -20 Z" fill="#ecfdf5" stroke="#059669" strokeWidth="2.2" />
+								{/* Кубики "Фичи", "Уроки", "Эфиры" */}
+								<rect x="128" y="106" width="40" height="24" rx="5" fill="#ffffff" stroke="#059669" strokeWidth="1.8" />
+								<text x="148" y="122" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="10" fontWeight="800" fill="#047857">Фичи</text>
+								<rect x="172" y="106" width="42" height="24" rx="5" fill="#ffffff" stroke="#059669" strokeWidth="1.8" />
+								<text x="193" y="122" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="10" fontWeight="800" fill="#047857">Уроки</text>
+								<rect x="148" y="80" width="46" height="24" rx="5" fill="#ffffff" stroke="#059669" strokeWidth="1.8" />
+								<text x="171" y="96" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="10" fontWeight="800" fill="#047857">Эфиры</text>
+
+								<text x="170" y="178" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#047857">
+									Накачивают продукт
+								</text>
+								<text x="170" y="194" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11" fill="#64748b">
+									(чаша всё равно лёгкая)
+								</text>
+							</g>
+
+							{/* Правая чаша (тяжело внизу) */}
+							<g>
+								<line x1="550" y1="118" x2="504" y2="174" stroke="#64748b" strokeWidth="1.8" />
+								<line x1="550" y1="118" x2="596" y2="174" stroke="#64748b" strokeWidth="1.8" />
+								<path d="M490 174 h120 c-6 14 -20 20 -60 20 c-40 0 -54 -6 -60 -20 Z" fill="#fef2f2" stroke="#dc2626" strokeWidth="2.2" />
+								{/* Тяжёлая гиря "Время + Сложность + Страх" */}
+								<path d="M500 172 L512 124 h76 L600 172 Z" fill="#dc2626" stroke="#991b1b" strokeWidth="2" strokeLinejoin="round" />
+								<path d="M536 124 c0 -12 28 -12 28 0" stroke="#991b1b" strokeWidth="2.4" fill="none" />
+								<text x="550" y="144" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="10.5" fontWeight="800" fill="#ffffff">ВРЕМЯ</text>
+								<text x="550" y="159" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="9.2" fontWeight="700" fill="#fecaca">СТРАХ · ТРЕНИЕ</text>
+
+								<text x="550" y="218" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#dc2626">
+									Перевешивает и стопорит оплату
+								</text>
+							</g>
+
+							{/* Маленький человечек-клиент смотрит на весы и чешет голову */}
+							<g stroke="#0f172a" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+								<circle cx="56" cy="128" r="11" fill="#ffffff" />
+								<circle cx="60" cy="126" r="1.2" fill="#0f172a" stroke="none" />
+								<path d="M56 139 v32 M56 171 l-9 26 M56 171 l9 26 M56 149 l-12 -14 l6 -8 M56 149 l12 10" />
+							</g>
+							<text x="56" y="106" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="15" fontWeight="800" fill="#dc2626">?</text>
+						</svg>
+						<figcaption className="rg-figure-cap">
+							Оплаты вырастают в 2–3 раза, когда ты снимаешь гирю справа (режешь время до результата и трение), а не досыпаешь фичи слева.
+						</figcaption>
+					</figure>
+				</section>
+
 				{/* Развилка по стадии */}
 				<p className="rg-prose" style={{ marginBottom: 10 }}>
-					<strong>Сначала отметь, на какой ты стадии сейчас</strong> (это подтянется в AI-промпт внизу):
+					<strong>Отметь свою стадию сейчас</strong> (это подтянется в AI-промпт внизу):
 				</p>
 				<div className="rg-stage-switch">
 					<button
@@ -715,6 +776,87 @@ export default function RentgenClient() {
 							);
 						})}
 					</div>
+
+					{/* Усиление 3: Математика на салфетке (×4 без нового трафика) + SVG №3 + ползунок чека */}
+					<div className="rg-math-card">
+						<div className="rg-chapter-kicker" style={{ marginBottom: 4 }}>
+							Математика на салфетке
+						</div>
+						<h3 style={{ margin: "0 0 8px", fontSize: 20, lineHeight: 1.25 }}>
+							Сколько денег остаётся на столе с тех же 1 000 заходов
+						</h3>
+						<p style={{ margin: "0 0 16px", fontSize: 14.5, color: "var(--rg-ink-2)" }}>
+							Не нужно вливать новый бюджет в рекламу, чтобы вырасти. Подкрути всего 2 точки (вход и мостик до первой
+							оплаты) и посмотри, что происходит на твоём среднем чеке:
+						</p>
+
+						{/* SVG №3: Две лестницы конверсии Было / Стало */}
+						<svg viewBox="0 0 680 148" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "auto", marginBottom: 18 }}>
+							{/* Левая воронка (Было) */}
+							<text x="150" y="18" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#64748b">
+								СЕЙЧАС (2 дыры открыты)
+							</text>
+							<rect x="20" y="30" width="260" height="24" rx="6" fill="#e2e8f0" />
+							<text x="150" y="46" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#334155">1 000 заходов</text>
+
+							<rect x="66" y="64" width="168" height="24" rx="6" fill="#fef2f2" stroke="#fecaca" strokeWidth="1.5" />
+							<text x="150" y="80" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#991b1b">5% → 50 в тест / эфир</text>
+
+							<rect x="115" y="98" width="70" height="26" rx="6" fill="#dc2626" />
+							<text x="150" y="115" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#ffffff">5 оплат</text>
+
+							{/* Стрелка x4 по центру */}
+							<path d="M306 78 h56" stroke="#059669" strokeWidth="2.6" strokeLinecap="round" className="rg-flow-line" />
+							<path d="M356 71 L365 78 L356 85" stroke="#059669" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+							<rect x="314" y="42" width="44" height="24" rx="999" fill="#059669" />
+							<text x="336" y="58" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#ffffff">×4</text>
+
+							{/* Правая воронка (Стало) */}
+							<text x="530" y="18" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#047857">
+								ПОСЛЕ РЕМОНТА 2 ТОЧЕК
+							</text>
+							<rect x="400" y="30" width="260" height="24" rx="6" fill="#e2e8f0" />
+							<text x="530" y="46" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#334155">Те же 1 000 заходов</text>
+
+							<rect x="435" y="64" width="190" height="24" rx="6" fill="#ecfdf5" stroke="#a7f3d0" strokeWidth="1.5" />
+							<text x="530" y="80" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#047857">10% → 100 в тест / эфир</text>
+
+							<rect x="465" y="98" width="130" height="26" rx="6" fill="#059669" />
+							<text x="530" y="115" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#ffffff">20% → 20 оплат</text>
+						</svg>
+
+						<div className="rg-math-slider-row">
+							<label htmlFor="rg-check-slider">Подвинь под свой средний чек:</label>
+							<span className="rg-math-check-val">{formatRub(avgCheck)}</span>
+						</div>
+						<input
+							id="rg-check-slider"
+							className="rg-range"
+							type="range"
+							min={2000}
+							max={150000}
+							step={1000}
+							value={avgCheck}
+							onChange={(e) => setAvgCheck(Number(e.target.value))}
+						/>
+
+						<div className="rg-math-cols">
+							<div className="rg-math-col">
+								<div className="rg-mc-tag">Сейчас (5 оплат)</div>
+								<div className="rg-mc-num">{formatRub(revBefore)}</div>
+								<div className="rg-mc-sub">с каждой 1 000 целевых заходов</div>
+							</div>
+							<div className="rg-math-col after">
+								<div className="rg-mc-tag">После правки 2 узлов (20 оплат)</div>
+								<div className="rg-mc-num">{formatRub(revAfter)}</div>
+								<div className="rg-mc-sub">без +1 ₽ дополнительного рекламного бюджета</div>
+							</div>
+						</div>
+
+						<div className="rg-math-gap">
+							Разница на том же трафике: <strong>{formatRub(revGap)}</strong> остаются на столе, пока эти две точки красные.
+						</div>
+					</div>
 				</section>
 
 				{/* ГЛАВА 2 · 3 МОДЕЛИ ПРОДАЖ */}
@@ -741,7 +883,7 @@ export default function RentgenClient() {
 							onClick={() => setModel("mid")}
 						>
 							<div className="rg-mt-price">5 000–35 000 ₽</div>
-							<div className="rg-mt-name">SaaS или EdTech</div>
+							<div className="rg-mt-name">SaaS или онлайн-школа</div>
 						</button>
 						<button
 							type="button"
@@ -765,6 +907,29 @@ export default function RentgenClient() {
 							))}
 						</div>
 						<p className="rg-model-nuance">{curModel.nuance}</p>
+					</div>
+
+					{/* Усиление 4: 2 реальные живые врезки в цифрах */}
+					<p className="rg-prose" style={{ marginBottom: 8 }}>
+						<strong>Как это сработало вживую на реальных проектах:</strong>
+					</p>
+					<div className="rg-cases-grid">
+						<div className="rg-case-card">
+							<div className="rg-case-num">17 млн ₽</div>
+							<div className="rg-case-tag">Закрытый клуб по подписке · за 8 месяцев</div>
+							<p>
+								Не стали продавать «доступ в чат с эфирами». Выстроили понятный вход, доведение до первого результата и
+								автоматические сценарии продлений и возврата участников.
+							</p>
+						</div>
+						<div className="rg-case-card">
+							<div className="rg-case-num">300 заявок/мес</div>
+							<div className="rg-case-tag">Новый IT-сервис · 7 656 обращений за 4 мес</div>
+							<p>
+								У основателя был рабочий бизнес, но новый сервис не выходил в рынок. Собрали два двигателя: контент с
+								переливом в бота и поток заявок на интеграции для партнёров в CRM.
+							</p>
+						</div>
 					</div>
 
 					<p className="rg-prose" style={{ marginBottom: 6 }}>
@@ -810,7 +975,7 @@ export default function RentgenClient() {
 							</svg>
 							<h4>«Чистая голова»</h4>
 							<p>
-								Базовая тема одна, а задачи разные (как в шампуне: убрать перхоть или добавить объём). В IT, EdTech и
+								Базовая тема одна, а задачи разные (как в шампуне: убрать перхоть или добавить объём). В IT, обучении и
 								клубе «выйти на первые оплаты» и «выстроить масштаб» требуют разных слов на входе.
 							</p>
 						</div>
@@ -877,7 +1042,7 @@ export default function RentgenClient() {
 
 					<div className="rg-inputs-row">
 						<div className="rg-field">
-							<label htmlFor="rg-prod">Продукт (IT / EdTech / клуб) и чек (необязательно)</label>
+							<label htmlFor="rg-prod">Продукт (IT / онлайн-школа / клуб) и чек (необязательно)</label>
 							<input
 								id="rg-prod"
 								type="text"
@@ -908,17 +1073,96 @@ export default function RentgenClient() {
 					</div>
 				</section>
 
+				{/* Усиление 5: Честная развилка «Два пути» + SVG №4 + Финал по Шагу 7 Хормози */}
+				<section className="rg-chapter">
+					<div className="rg-chapter-kicker">Что делать дальше</div>
+					<h2>У тебя сейчас два нормальных пути</h2>
+
+					{/* SVG №4: Развилка «Два пути» в стиле Хормози */}
+					<figure className="rg-figure" style={{ marginTop: 18, marginBottom: 22 }}>
+						<svg viewBox="0 0 700 205" fill="none" xmlns="http://www.w3.org/2000/svg">
+							{/* Человечек слева на старте */}
+							<g stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+								<circle cx="54" cy="86" r="11" fill="#ffffff" />
+								<circle cx="58" cy="84" r="1.2" fill="#0f172a" stroke="none" />
+								<path d="M54 97 v34 M54 131 l-9 26 M54 131 l9 26 M54 108 l15 -6 M54 108 l-10 12" />
+							</g>
+							<text x="54" y="178" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="800" fill="#334155">
+								Ты сейчас
+							</text>
+
+							{/* Верхний путь: длинная кочковатая тропа (Сам 3-6 мес) */}
+							<path
+								d="M92 98 C150 38, 220 90, 290 46 C360 12, 430 78, 520 44 C560 32, 588 52, 608 72"
+								stroke="#94a3b8"
+								strokeWidth="2.4"
+								strokeDasharray="6 6"
+								fill="none"
+							/>
+							<rect x="210" y="14" width="260" height="28" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.4" />
+							<text x="340" y="32" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#64748b">
+								Путь 1 · Сам через тесты (3–6 мес)
+							</text>
+
+							{/* Нижний путь: прямой мост через реку (15-мин разбор) */}
+							{/* Река / разрыв по центру */}
+							<path d="M312 152 Q340 142 368 152 T424 152" stroke="#93c5fd" strokeWidth="2.4" fill="none" />
+							<path d="M322 164 Q346 156 370 164 T416 164" stroke="#bfdbfe" strokeWidth="2" fill="none" />
+
+							{/* Прямой зелёный мост */}
+							<path d="M96 122 L592 122" stroke="#059669" strokeWidth="3.2" strokeLinecap="round" className="rg-flow-line" />
+							<path d="M584 115 L594 122 L584 129" stroke="#059669" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+
+							<rect x="200" y="102" width="280" height="30" rx="15" fill="#ecfdf5" stroke="#059669" strokeWidth="1.6" />
+							<text x="340" y="121" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="800" fill="#047857">
+								Путь 2 · Взгляд со стороны за 15 мин
+							</text>
+
+							{/* Финиш справа: стабильные оплаты */}
+							<g>
+								<circle cx="644" cy="112" r="24" fill="#ecfdf5" stroke="#059669" strokeWidth="2.4" />
+								<text x="644" y="118" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="18" fontWeight="800" fill="#059669">
+									₽
+								</text>
+								<text x="644" y="156" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#047857">
+									Стабильные
+								</text>
+								<text x="644" y="172" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#047857">
+									оплаты
+								</text>
+							</g>
+						</svg>
+					</figure>
+
+					<div className="rg-paths-grid">
+						<div className="rg-path-card">
+							<h4>Путь 1 · Внедрить самому</h4>
+							<p>
+								У тебя уже есть светофор, порядок ремонта, готовый AI-промпт на 7 дней и бесплатная книга
+								«Нейро-воронка». Спокойно бери и докручивай своими руками.
+							</p>
+						</div>
+						<div className="rg-path-card fast">
+							<h4>Путь 2 · Срезать месяцы проб</h4>
+							<p>
+								Изнутри проекта всегда есть 2–3 слепые зоны, которые не видно самому. За 15 минут вживую пройдёмся по
+								твоим красным точкам, и ты уйдёшь с ясным планом первого шага.
+							</p>
+						</div>
+					</div>
+				</section>
+
 				{/* ФИНАЛ ПО ШАГУ 7 ХОРМОЗИ */}
-				<section className="rg-final-box">
+				<section className="rg-final-box" style={{ marginTop: 24 }}>
 					<div className="rg-deficit-pill">
 						<span className="rg-live-dot" />
 						До 3 бесплатных разборов в неделю
 					</div>
 					<h2>Хочешь разобрать свои красные точки вживую со стороны?</h2>
 					<p>
-						Если после этого листа хочешь посмотреть на свой путь клиента свежим взглядом, напиши мне в личку слово
-						«РАЗБОР». Я беру до 3 бесплатных 15-минутных разборов в неделю, потому что сначала сам руками прохожу твой
-						продукт. Кнопка ниже сразу подставит твои отмеченные точки.
+						Напиши мне в личку слово «РАЗБОР». Я беру до 3 бесплатных 15-минутных разборов в неделю, потому что сначала
+						сам руками прохожу твой продукт, воронку и переписки глазами холодного клиента. Кнопка ниже сразу подставит
+						твои отмеченные точки.
 					</p>
 					<a
 						className="rg-btn-primary"

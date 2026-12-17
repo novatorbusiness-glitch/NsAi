@@ -578,6 +578,169 @@
 .rg-subseg-item h4 { font-size: 15px; font-weight: 800; margin: 0 0 6px; color: var(--rg-ink); }
 .rg-subseg-item p { font-size: 13.5px; color: var(--rg-ink-2); margin: 0; line-height: 1.5; }
 
+/* Калькулятор на салфетке (Хормози) */
+.rg-math-card {
+	margin: 26px 0 30px;
+	padding: 24px 22px;
+	border-radius: 20px;
+	background: var(--rg-bg-soft);
+	border: 1px solid var(--rg-border);
+}
+
+.rg-math-slider-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 14px;
+	flex-wrap: wrap;
+	margin-bottom: 10px;
+}
+
+.rg-math-slider-row label {
+	font-size: 14px;
+	font-weight: 700;
+	color: var(--rg-ink);
+}
+
+.rg-math-check-val {
+	font-size: 16px;
+	font-weight: 800;
+	color: var(--rg-accent-dark);
+}
+
+.rg-range {
+	width: 100%;
+	accent-color: var(--rg-accent);
+	cursor: pointer;
+	margin-bottom: 18px;
+}
+
+.rg-math-cols {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+	margin-top: 14px;
+}
+
+.rg-math-col {
+	background: #ffffff;
+	border: 1px solid var(--rg-border);
+	border-radius: 14px;
+	padding: 16px;
+}
+
+.rg-math-col.after {
+	background: var(--rg-accent-soft);
+	border-color: var(--rg-accent-border);
+}
+
+.rg-mc-tag {
+	font-size: 11px;
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--rg-muted);
+	margin-bottom: 4px;
+}
+
+.rg-math-col.after .rg-mc-tag { color: var(--rg-accent-dark); }
+
+.rg-mc-num {
+	font-size: 22px;
+	font-weight: 800;
+	color: var(--rg-ink);
+	margin-bottom: 4px;
+}
+
+.rg-math-col.after .rg-mc-num { color: var(--rg-accent-dark); }
+
+.rg-mc-sub {
+	font-size: 13px;
+	color: var(--rg-ink-2);
+	line-height: 1.4;
+}
+
+.rg-math-gap {
+	margin-top: 14px;
+	padding: 12px 14px;
+	border-radius: 12px;
+	background: #fef2f2;
+	border: 1px solid #fecaca;
+	font-size: 14px;
+	color: #991b1b;
+	font-weight: 600;
+}
+
+/* Живые врезки кейсов */
+.rg-cases-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin: 24px 0 28px;
+}
+
+.rg-case-card {
+	background: #ffffff;
+	border: 1px solid var(--rg-border);
+	border-radius: 16px;
+	padding: 18px;
+}
+
+.rg-case-num {
+	font-size: 22px;
+	font-weight: 800;
+	color: var(--rg-accent-dark);
+	margin-bottom: 2px;
+}
+
+.rg-case-tag {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--rg-muted);
+	margin-bottom: 8px;
+}
+
+.rg-case-card p {
+	margin: 0;
+	font-size: 13.5px;
+	color: var(--rg-ink-2);
+	line-height: 1.5;
+}
+
+/* Развилка 2 пути перед финалом */
+.rg-paths-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 14px;
+	margin: 18px 0 24px;
+}
+
+.rg-path-card {
+	background: #ffffff;
+	border: 1px solid var(--rg-border);
+	border-radius: 14px;
+	padding: 16px;
+}
+
+.rg-path-card.fast {
+	background: var(--rg-accent-soft);
+	border-color: var(--rg-accent-border);
+}
+
+.rg-path-card h4 {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 800;
+	color: var(--rg-ink);
+}
+
+.rg-path-card p {
+	margin: 0;
+	font-size: 13.5px;
+	color: var(--rg-ink-2);
+	line-height: 1.5;
+}
+
 /* Тёмная вставка в стиле Vibe Week */
 .rg-dark-band {
 	margin: 44px -16px;
@@ -753,7 +916,7 @@
 
 @media (max-width: 700px) {
 	.rg-dash-grid { grid-template-columns: 1fr; }
-	.rg-model-tabs, .rg-flow-steps, .rg-subseg-list, .rg-dark-chain, .rg-inputs-row {
+	.rg-model-tabs, .rg-flow-steps, .rg-subseg-list, .rg-dark-chain, .rg-inputs-row, .rg-math-cols, .rg-cases-grid, .rg-paths-grid {
 		grid-template-columns: 1fr;
 	}
 	.rg-dark-band { margin: 36px -10px; padding: 26px 18px; }
