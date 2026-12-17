@@ -574,7 +574,7 @@
 }
 
 .rg-subseg-item { padding: 14px 0; }
-.rg-subseg-icon { width: 48px; height: 48px; margin-bottom: 10px; }
+.rg-subseg-icon { width: 56px; height: 56px; margin-bottom: 12px; display: block; }
 .rg-subseg-item h4 { font-size: 15px; font-weight: 800; margin: 0 0 6px; color: var(--rg-ink); }
 .rg-subseg-item p { font-size: 13.5px; color: var(--rg-ink-2); margin: 0; line-height: 1.5; }
 

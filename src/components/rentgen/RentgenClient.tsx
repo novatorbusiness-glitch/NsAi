@@ -28,10 +28,10 @@ const POINTS: PointItem[] = [
 		short: "Вход",
 		title: "1. Предложение на входе и попадание в задачу",
 		q: "Понятно ли с первого экрана, какую конкретную задачу и кому решает продукт?",
-		red: "Говоришь про фичи сервиса, список уроков или «уютное комьюнити», непонятно, какой результат получит клиент.",
-		amber: "Задача описана слишком широко («для всех, кто хочет расти»), без конкретной подпотребности и примера результата.",
-		green: "Сразу ясно, для кого продукт, какую боль закрывает и что человек получит на первом шаге.",
-		cost: "Любой трафик уходит сразу, и создаётся иллюзия, что продукт, курс или клуб никому не нужен.",
+		red: "Говоришь про фичи сервиса, список уроков или «уютное комьюнити», но непонятно, какой конкретный результат получит человек.",
+		amber: "Задача описана слишком широко («для всех, кто хочет расти»), без конкретной подпотребности и понятного результата.",
+		green: "Сразу ясно, для кого продукт, какую боль закрывает и что человек получит уже на первом шаге.",
+		cost: "Любой трафик уходит сразу, и создаётся иллюзия, что сервис, курс или клуб никому не нужен.",
 		fix: "Выбери 1 узкую подпотребность и перепиши первый экран словами живых клиентов, а не автора или разработчика.",
 	},
 	{
@@ -50,10 +50,10 @@ const POINTS: PointItem[] = [
 		short: "Мостик",
 		title: "3. Мостик от первого касания до первой оплаты",
 		q: "Доводит ли триал (IT), бесплатный урок (EdTech) или гостевой вход (клуб) до ощутимого результата?",
-		red: "Человек зашёл, потыкал пустой интерфейс, открыл вводный ролик или чат и закрыл. К результату его никто не довёл.",
+		red: "Человек зашёл, потыкал пустой интерфейс, открыл вводный ролик или чат и закрыл. К первому результату его никто не довёл.",
 		amber: "Онбординг, триал или эфир есть, но до реального «вау-результата» на своей задаче доходит меньше трети.",
 		green: "Пользователь быстро получает результат на своей задаче и сразу видит понятный шаг к оплате или подписке.",
-		cost: "Ты платишь за привлечение, серверы, контент и токены, а в оплату доходят единицы.",
+		cost: "Ты платишь за привлечение, серверы, контент и токены, а до оплаты доходят единицы.",
 		fix: "Убери лишние шаги на входе и доведи человека до 1 ощутимого результата до экрана оплаты.",
 	},
 	{
@@ -65,11 +65,11 @@ const POINTS: PointItem[] = [
 		amber: "Есть 1 канал, но непонятно, какие заходы приводят именно платящих, а не просто просмотры.",
 		green: "Есть 1–2 стабильных канала (контент, блогеры, партнёры, разборы), которые дают целевых каждую неделю.",
 		cost: "Проект зависит от случайности, а разработка, команда и контент продолжают съедать деньги каждый месяц.",
-		fix: "Прокликай 5–10 воронок сильных проектов из твоей модели и выбери 1 повторяемый канал на 14 дней.",
+		fix: "Прокликай 5–10 воронок сильных проектов из твоей модели и выбери 1 повторяемый канал на ближайшие 14 дней.",
 	},
 	{
 		id: "followup",
-		short: "Дожим и LTV",
+		short: "Дожим",
 		title: "5. Дожим ушедших и регулярные продления",
 		q: "Что происходит с теми, кто спросил цену, ушёл с триала/вебинара или подошёл к продлению подписки?",
 		red: "Человек замолчал или не продлил месяц, и контакт на этом обрывается навсегда.",
@@ -138,7 +138,7 @@ const STAGES: Record<StageKey, { label: string; note: string }> = {
 	},
 };
 
-const XS = [55, 168, 280, 392, 505];
+const XS = [62, 174, 286, 398, 510];
 
 export default function RentgenClient() {
 	const [unlocked, setUnlocked] = useState(false);
@@ -372,101 +372,135 @@ export default function RentgenClient() {
 				</p>
 
 				<p className="rg-prose">
-					Собрать сервис, записать программу обучения или открыть клуб сегодня реально быстро. Но когда продукт уже
-					работает, а оплат с десяток и они не отбивают вложения, почти у каждого включается один рефлекс: допилить ещё
-					пару фич, дописать новый модуль или добавить ещё эфиров.
+					Собрать сервис, записать курс или открыть клуб сегодня реально быстро. Но когда продукт уже работает, а оплаты
+					не отбивают вложения и время, почти у каждого включается один рефлекс: допилить ещё фичу, дописать новый
+					модуль или провести ещё эфир.
 				</p>
 				<p className="rg-prose">
-					Только деньги теряются не внутри продукта. Они утекают в 5 конкретных узлах между первым касанием, первой
+					Только деньги теряются не внутри продукта. Они утекают в 5 конкретных точках между первым касанием, первой
 					оплатой и продлением. Ниже пошаговый маршрут: за 10 минут ты сам найдёшь свои красные зоны и заберёшь готовый
 					план правок на неделю.
 				</p>
 
-				{/* Авторская SVG-иллюстрация в стиле Хормози */}
+				{/* Авторская SVG-иллюстрация №1 в стиле скетчей Хормози */}
 				<figure className="rg-figure">
-					<svg viewBox="0 0 700 220" fill="none" xmlns="http://www.w3.org/2000/svg">
-						<g stroke="#0f172a" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-							<rect x="10" y="14" width="184" height="36" rx="12" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.5" />
-							<circle cx="96" cy="58" r="3" fill="#cbd5e1" stroke="none" />
-							<circle cx="102" cy="66" r="2" fill="#cbd5e1" stroke="none" />
-							<circle cx="98" cy="88" r="14" fill="#ffffff" />
-							<path d="M93 86h2 M101 86h2 M94 93c3 1 6 1 8 0" strokeWidth="1.8" />
-							<path d="M98 102 v44" />
-							<path d="M98 116 L124 126 L136 122" />
-							<path d="M98 116 L76 130 L88 136" />
-							<path d="M98 146 L82 184 M98 146 L114 184" />
-							<path d="M126 138 h58" />
-							<path d="M138 138 L144 114 h26 L164 138" fill="#ecfdf5" />
-							<circle cx="158" cy="96" r="8" stroke="#059669" strokeWidth="2" />
-							<circle cx="158" cy="96" r="2.5" fill="#059669" stroke="none" />
-						</g>
-						<text x="102" y="36" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#334155">
-							«Щас ещё фичу или урок допилю...»
-						</text>
-						<text x="108" y="206" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="700" fill="#64748b">
-							Доработка продукта
-						</text>
-
-						<path d="M210 112 h42" stroke="#94a3b8" strokeWidth="2" strokeDasharray="5 5" />
-						<path d="M246 106 L254 112 L246 118" stroke="#94a3b8" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-
+					<svg viewBox="0 0 720 245" fill="none" xmlns="http://www.w3.org/2000/svg">
+						{/* Левая сцена: фаундер/автор у ноутбука */}
 						<g>
-							<circle cx="290" cy="40" r="6" fill="#0f172a" />
-							<circle cx="310" cy="30" r="6" fill="#0f172a" />
-							<circle cx="330" cy="42" r="6" fill="#0f172a" />
-							<text x="310" y="18" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#0f172a">
-								Вход / Трафик
+							{/* Просторное облачко мысли в 2 строки */}
+							<rect x="12" y="10" width="196" height="48" rx="14" fill="#ffffff" stroke="#cbd5e1" strokeWidth="1.6" />
+							<circle cx="96" cy="66" r="3.5" fill="#cbd5e1" />
+							<circle cx="102" cy="75" r="2.2" fill="#cbd5e1" />
+							<text x="110" y="30" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#334155">
+								«Добавлю ещё фичу / урок,
+							</text>
+							<text x="110" y="46" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11.5" fontWeight="700" fill="#334155">
+								и точно пойдут оплаты»
 							</text>
 
+							{/* Скетч-человечек за столом (чистая графика Хормози) */}
+							<g stroke="#0f172a" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+								{/* Стул */}
+								<path d="M58 148 v46 M58 164 h26 M84 164 v30" stroke="#94a3b8" strokeWidth="2" />
+								{/* Голова */}
+								<circle cx="88" cy="100" r="14" fill="#ffffff" />
+								<circle cx="92" cy="98" r="1.3" fill="#0f172a" stroke="none" />
+								<circle cx="97" cy="98" r="1.3" fill="#0f172a" stroke="none" />
+								<path d="M91 105 c2.5 1.5 5 1.5 7 0" strokeWidth="1.6" />
+								{/* Спина (лёгкий наклон к экрану) */}
+								<path d="M86 114 Q78 136 80 158" />
+								{/* Руки на клавиатуре */}
+								<path d="M84 126 Q104 138 124 138" />
+								<path d="M82 132 Q100 143 118 142" />
+								{/* Ноги */}
+								<path d="M80 158 L104 160 L108 194" />
+								{/* Стол и ноутбук */}
+								<path d="M112 146 h74" strokeWidth="2.4" />
+								<path d="M174 146 v48" stroke="#94a3b8" strokeWidth="2" />
+								<path d="M126 146 h32 L166 120 h-26 L132 146" fill="#ecfdf5" stroke="#0f172a" strokeWidth="2.2" />
+							</g>
+							{/* Маленькие искры работы над экраном */}
+							<path d="M158 108 l3-7 M167 112 l6-4 M170 122 h7" stroke="#059669" strokeWidth="2" strokeLinecap="round" />
+
+							<text x="110" y="222" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="700" fill="#64748b">
+								Фокус на доработке продукта
+							</text>
+						</g>
+
+						{/* Разделитель */}
+						<path d="M214 128 h32" stroke="#cbd5e1" strokeWidth="2" strokeDasharray="4 4" />
+						<path d="M240 122 L248 128 L240 134" stroke="#cbd5e1" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+
+						{/* Центр: Воронка с 5 пронумерованными дырами */}
+						<g>
+							<text x="298" y="20" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#0f172a">
+								Вход / Трафик
+							</text>
+							{/* 3 маленьких человечка-лида сверху */}
+							{[276, 298, 320].map((cx, i) => (
+								<g key={cx} stroke="#0f172a" strokeWidth="1.8" strokeLinecap="round">
+									<circle cx={cx} cy={36 + (i === 1 ? -4 : 0)} r="4.5" fill="#ffffff" />
+									<path d={`M${cx - 6} ${50 + (i === 1 ? -4 : 0)} Q${cx} ${42 + (i === 1 ? -4 : 0)} ${cx + 6} ${50 + (i === 1 ? -4 : 0)}`} />
+								</g>
+							))}
+
+							{/* Открытая труба-воронка (справа открытый выход!) */}
 							<path
-								d="M268 54 L352 54 L334 102 L486 102 L486 128 L334 128 L294 128 L268 54 Z"
-								fill="#ffffff"
+								d="M258 60 L338 60 L320 112 L552 112 M552 140 L292 140 L258 60"
+								fill="none"
 								stroke="#0f172a"
-								strokeWidth="2.2"
+								strokeWidth="2.4"
+								strokeLinecap="round"
 								strokeLinejoin="round"
 							/>
-							<path d="M310 62 L310 115 L476 115" stroke="#10b981" strokeWidth="3" className="rg-flow-line" />
+							{/* Светлая подложка внутри трубы */}
+							<path d="M261 62 L335 62 L318 113 L552 113 L552 139 L294 139 Z" fill="#ffffff" opacity="0.85" />
+							{/* Повтор обводки поверх подложки */}
+							<path
+								d="M258 60 L338 60 L320 112 L552 112 M552 140 L292 140 L258 60"
+								fill="none"
+								stroke="#0f172a"
+								strokeWidth="2.4"
+								strokeLinecap="round"
+								strokeLinejoin="round"
+							/>
 
-							<circle cx="362" cy="128" r="6" fill="#fef2f2" stroke="#dc2626" strokeWidth="2" />
-							<circle cx="412" cy="128" r="6" fill="#fef2f2" stroke="#dc2626" strokeWidth="2" />
-							<circle cx="458" cy="128" r="6" fill="#fef2f2" stroke="#dc2626" strokeWidth="2" />
+							{/* Анимированный поток сквозь всю трубу к чаше */}
+							<path d="M298 66 L298 126 L588 126" stroke="#10b981" strokeWidth="3" strokeLinecap="round" className="rg-flow-line" />
+							<path d="M582 120 L590 126 L582 132" stroke="#10b981" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
 
-							<g className="rg-leak-drop">
-								<circle cx="362" cy="150" r="9" fill="#fef2f2" stroke="#dc2626" strokeWidth="1.6" />
-								<text x="362" y="154" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="800" fill="#dc2626">
-									₽
-								</text>
-							</g>
-							<g className="rg-leak-drop" style={{ animationDelay: "0.45s" }}>
-								<circle cx="412" cy="154" r="9" fill="#fef2f2" stroke="#dc2626" strokeWidth="1.6" />
-								<text x="412" y="158" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="800" fill="#dc2626">
-									₽
-								</text>
-							</g>
-							<g className="rg-leak-drop" style={{ animationDelay: "0.9s" }}>
-								<circle cx="458" cy="148" r="9" fill="#fef2f2" stroke="#dc2626" strokeWidth="1.6" />
-								<text x="458" y="152" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11" fontWeight="800" fill="#dc2626">
-									₽
-								</text>
-							</g>
+							{/* 5 точек утечки ровно по трубе */}
+							{[336, 384, 432, 480, 528].map((hx, idx) => (
+								<g key={hx}>
+									<circle cx={hx} cy="140" r="8" fill="#fef2f2" stroke="#dc2626" strokeWidth="1.8" />
+									<text x={hx} y="144" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="9.5" fontWeight="800" fill="#dc2626">
+										{idx + 1}
+									</text>
+									<g className="rg-leak-drop" style={{ animationDelay: `${idx * 0.28}s` }}>
+										<circle cx={hx} cy="166" r="8.5" fill="#fef2f2" stroke="#dc2626" strokeWidth="1.5" />
+										<text x={hx} y="170" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="10.5" fontWeight="800" fill="#dc2626">
+											₽
+										</text>
+									</g>
+								</g>
+							))}
 
-							<text x="410" y="196" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="700" fill="#dc2626">
+							<text x="432" y="210" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#dc2626">
 								Оплаты утекают в 5 точках пути
 							</text>
 						</g>
 
+						{/* Правая часть: чаша оплат */}
 						<g>
-							<path d="M538 115 h44" stroke="#059669" strokeWidth="2.2" className="rg-flow-line" />
-							<path d="M578 109 L586 115 L578 121" stroke="#059669" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-							<path d="M600 94 L668 94 L658 142 L610 142 Z" fill="#ecfdf5" stroke="#059669" strokeWidth="2.2" strokeLinejoin="round" />
-							<circle cx="634" cy="122" r="10" fill="#ffffff" stroke="#059669" strokeWidth="1.8" />
-							<text x="634" y="126" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#059669">
+							<path d="M602 104 L684 104 L672 154 L614 154 Z" fill="#ecfdf5" stroke="#059669" strokeWidth="2.4" strokeLinejoin="round" />
+							<circle cx="643" cy="133" r="11" fill="#ffffff" stroke="#059669" strokeWidth="1.8" />
+							<text x="643" y="137" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="13" fontWeight="800" fill="#059669">
 								₽
 							</text>
-							<text x="634" y="164" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="800" fill="#059669">
+							<text x="643" y="176" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12.5" fontWeight="800" fill="#059669">
 								Оплаты
 							</text>
-							<text x="634" y="180" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11" fill="#64748b">
+							<text x="643" y="193" textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="11" fill="#64748b">
 								доходят единицы
 							</text>
 						</g>
@@ -545,16 +579,16 @@ export default function RentgenClient() {
 								/>
 							</svg>
 
-							<svg viewBox="0 0 560 130" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "auto" }}>
+							<svg viewBox="0 0 572 132" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ width: "100%", height: "auto" }}>
 								{[0, 1, 2, 3].map((i) => {
 									const blocked = stats.firstRedIdx !== -1 && i >= stats.firstRedIdx;
 									return (
 										<line
 											key={i}
 											x1={XS[i] + 22}
-											y1={52}
+											y1={54}
 											x2={XS[i + 1] - 22}
-											y2={52}
+											y2={54}
 											stroke={blocked ? "#cbd5e1" : "#10b981"}
 											strokeWidth="3"
 											strokeLinecap="round"
@@ -573,26 +607,26 @@ export default function RentgenClient() {
 										<g key={p.id}>
 											{cur === "red" && (
 												<>
-													<circle cx={x} cy={52} r="22" fill="#dc2626" className="rg-pulse-ring-red" />
+													<circle cx={x} cy={54} r="22" fill="#dc2626" className="rg-pulse-ring-red" />
 													<g className="rg-leak-drop">
 														<path
-															d={`M${x} 78 v14 M${x - 4} 88 L${x} 93 L${x + 4} 88`}
+															d={`M${x} 80 v14 M${x - 4} 90 L${x} 95 L${x + 4} 90`}
 															stroke="#dc2626"
 															strokeWidth="2"
 															strokeLinecap="round"
 															strokeLinejoin="round"
 														/>
 													</g>
-													<text x={x} y={114} textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="10.5" fontWeight="800" fill="#dc2626">
+													<text x={x} y={118} textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="10.5" fontWeight="800" fill="#dc2626">
 														Утечка
 													</text>
 												</>
 											)}
-											<circle cx={x} cy={52} r="20" fill={fill} stroke={stroke} strokeWidth="2.5" />
-											<text x={x} y={57} textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="14" fontWeight="800" fill={textCol}>
+											<circle cx={x} cy={54} r="20" fill={fill} stroke={stroke} strokeWidth="2.5" />
+											<text x={x} y={59} textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="14" fontWeight="800" fill={textCol}>
 												{idx + 1}
 											</text>
-											<text x={x} y={18} textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="700" fill="#334155">
+											<text x={x} y={20} textAnchor="middle" fontFamily="Manrope, sans-serif" fontSize="12" fontWeight="700" fill="#334155">
 												{p.short}
 											</text>
 										</g>
@@ -739,42 +773,45 @@ export default function RentgenClient() {
 
 					<div className="rg-subseg-list">
 						<div className="rg-subseg-item">
-							<svg className="rg-subseg-icon" viewBox="0 0 48 48" fill="none" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-								<rect x="6" y="6" width="24" height="36" rx="3" fill="#f8fafc" />
-								<path d="M18 6v36 M6 24h24" />
-								<path d="M32 16c4 0 6-2 10-2 M32 24c5 0 7-2 11-2 M32 32c4 0 6-2 9-2" stroke="#059669" />
+							<svg className="rg-subseg-icon" viewBox="0 0 56 56" fill="none" stroke="#0f172a" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+								<rect x="4" y="4" width="48" height="48" rx="14" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" />
+								<rect x="12" y="13" width="18" height="30" rx="2.5" fill="#ffffff" />
+								<path d="M21 13v30 M12 28h18" />
+								<path d="M33 21c4 0 6-2 10-2 M33 28c5 0 7-2 11-2 M33 35c4 0 6-2 9-2" stroke="#059669" />
 							</svg>
 							<h4>«Дует пластиковое окно»</h4>
 							<p>
-								Проблема уже горит. Долгий прогрев не нужен: человек сравнивает 3–5 вариантов по цене, срокам и доверию.
-								Знай, по чему сравнивают именно тебя.
+								Проблема горит прямо сейчас (нужна CRM до понедельника или срочно закрыть навык). Долгий прогрев не
+								нужен: клиент сравнивает 3–5 вариантов по цене, срокам и доверию.
 							</p>
 						</div>
 
 						<div className="rg-subseg-item">
-							<svg className="rg-subseg-icon" viewBox="0 0 48 48" fill="none" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-								<circle cx="14" cy="12" r="5" fill="#f8fafc" />
-								<path d="M14 17v13 M14 30l-5 10 M14 30l5 10 M14 21l8-3" />
-								<path d="M26 24l14-10 M26 24h15 M26 24l14 10" stroke="#059669" />
+							<svg className="rg-subseg-icon" viewBox="0 0 56 56" fill="none" stroke="#0f172a" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+								<rect x="4" y="4" width="48" height="48" rx="14" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" />
+								<circle cx="18" cy="18" r="4.5" fill="#ffffff" />
+								<path d="M18 22.5v11 M18 33.5l-4 9 M18 33.5l4 9 M18 26l7-2.5" />
+								<path d="M29 28l13-9 M29 28h14 M29 28l13 9" stroke="#059669" />
 							</svg>
 							<h4>«Хочу похудеть»</h4>
 							<p>
 								Никто не просыпается с мыслью «куплю SaaS или вступлю в клуб». Сначала человек чувствует дискомфорт,
-								затем выбирает формат решения и только потом ищет продукт.
+								затем выбирает формат (самому, сервис, курс или клуб) и только потом ищет продукт.
 							</p>
 						</div>
 
 						<div className="rg-subseg-item">
-							<svg className="rg-subseg-icon" viewBox="0 0 48 48" fill="none" stroke="#0f172a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-								<circle cx="24" cy="12" r="6" fill="#f8fafc" />
-								<path d="M24 18v7 M24 25L12 37 M24 25L36 37" />
-								<circle cx="12" cy="39" r="4" fill="#ecfdf5" stroke="#059669" />
-								<circle cx="36" cy="39" r="4" fill="#fef2f2" stroke="#dc2626" />
+							<svg className="rg-subseg-icon" viewBox="0 0 56 56" fill="none" stroke="#0f172a" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round">
+								<rect x="4" y="4" width="48" height="48" rx="14" fill="#f8fafc" stroke="#e2e8f0" strokeWidth="1.5" />
+								<circle cx="28" cy="17" r="5" fill="#ffffff" />
+								<path d="M28 22v6 M28 28L17 38 M28 28L39 38" />
+								<circle cx="16" cy="40" r="4" fill="#ecfdf5" stroke="#059669" />
+								<circle cx="40" cy="40" r="4" fill="#fef2f2" stroke="#dc2626" />
 							</svg>
 							<h4>«Чистая голова»</h4>
 							<p>
-								Базовая тема одна, а задачи разные: убрать перхоть или добавить объём. Под каждую задачу нужны свои слова
-								и свой вход, иначе автоматизация не спасёт.
+								Базовая тема одна, а задачи разные (как в шампуне: убрать перхоть или добавить объём). В IT, EdTech и
+								клубе «выйти на первые оплаты» и «выстроить масштаб» требуют разных слов на входе.
 							</p>
 						</div>
 					</div>
