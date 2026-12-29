@@ -168,11 +168,13 @@
 
 13.3. Во всём, что не урегулировано офертой, стороны руководствуются законодательством РФ.
 
-## 14. Реквизиты
+## 14. Реквизиты Исполнителя
 
-Новицкий Илья Сергеевич
-Плательщик налога на профессиональный доход
-ИНН 550115335168
-Эл. почта: ilya.novitskii@yandex.ru
-MAX: https://max.ru/u/f9LHodD0cOJ7sFFvli4XlmkEOONE_hl47mUJ5CDNggHpSU7D9dpD65nPB3w
+Исполнитель: Новицкий Илья Сергеевич.
+ИНН: 550115335168
+Специальный налоговый режим: «Налог на профессиональный доход» (самозанятый).
+Сайт: https://ilya-novitsky.ru
+Email: ilya.novitskii@yandex.ru
 Telegram: @Ilya_novator
+MAX: https://max.ru/u/f9LHodD0cOJ7sFFvli4XlmkEOONE_hl47mUJ5CDNggHpSU7D9dpD65nPB3w
+Дата последнего обновления: 29 декабря 2026
