@@ -395,14 +395,10 @@ export default function KalkulyatorClient() {
 				<div className="kl-hero">
 					<h1 className="kl-title">Калькулятор потерянных часов в бизнесе</h1>
 					<p className="kl-lead">
-						Отметь ниже свои часы по 5 направлениям дела: упаковка, трафик, продажи, операционка и автоматизация.
-						В самом низу страницы сразу соберётся твой <strong>вердикт по цифрам, потери в рублях и персональный дашборд по ответам</strong>.
+						Посчитай за 2 минуты, сколько часов и денег сжигает рутина в 5 ключевых направлениях: упаковка, трафик,
+						продажи, операционка и автоматизация. <strong>Отметь свои часы в задачах ниже — внизу страницы сразу соберётся твой вердикт по цифрам и дашборд по твоим ответам</strong>{" "}
+						(<a href="#verdict" style={{ color: "var(--kl-accent)", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>перейти к вердикту ↓</a>).
 					</p>
-					<div style={{ marginTop: 12 }}>
-						<a href="#kl-verdict" className="kl-lab-badge" style={{ textDecoration: "none" }}>
-							↓ Внизу: вердикт по цифрам и дашборд по твоим ответам
-						</a>
-					</div>
 				</div>
 
 				{/* ШАГ 1 · ПРОФИЛЬ И ЦЕНА ЧАСА */}
@@ -528,7 +524,7 @@ export default function KalkulyatorClient() {
 									setCustomLabel("");
 								}}
 							>
-								Заполнить пример
+								Средние значения
 							</button>
 							<button
 								type="button"
@@ -651,7 +647,7 @@ export default function KalkulyatorClient() {
 				</section>
 
 				{/* ШАГ 3 · ЛАБОРАТОРНЫЙ ВЕРДИКТ + МОСТ К ИИ-ОТДЕЛАМ */}
-				<section id="kl-verdict" className="kl-verdict kl-frame" aria-live="polite">
+				<section id="verdict" className="kl-verdict kl-frame" aria-live="polite">
 					<span className="kl-cross tl" aria-hidden="true">+</span>
 					<span className="kl-cross tr" aria-hidden="true">+</span>
 					<span className="kl-cross bl" aria-hidden="true">+</span>
@@ -668,7 +664,9 @@ export default function KalkulyatorClient() {
 					</div>
 
 					<h2>
-						Рутина забирает {formatHours(calc.totalWeek)} ч в неделю, или {formatNum(calc.costMonth)} ₽ каждый месяц
+						{calc.totalWeek > 0
+							? `Рутина забирает ${formatHours(calc.totalWeek)} ч в неделю, или ${formatNum(calc.costMonth)} ₽ каждый месяц`
+							: "Отметь часы в задачах выше — здесь сразу появится твой вердикт и дашборд"}
 					</h2>
 					<p className="kl-verdict-bridge">
 						Вот сколько времени сгорает в твоём деле, и какие конкретные ИИ-отделы и роли заберут эту рутину за тебя.
