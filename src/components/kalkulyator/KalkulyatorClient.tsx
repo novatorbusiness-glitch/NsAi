@@ -54,7 +54,7 @@ const DEPARTMENTS: DeptDef[] = [
 		num: "02",
 		name: "Трафик и контент",
 		short: "Трафик",
-		roles: ["Копирайтер", "Специалист по контенту"],
+		roles: ["Копирайтер", "Специалист по трафику и видео"],
 		effect: "Переводят 1 мысль в контент-план, посты, сценарии и адаптации под все площадки",
 		tasks: [
 			{ id: "traffic_plan", label: "Придумывание тем, контент-план и рубрики", defaultHours: 1.5 },
@@ -69,7 +69,7 @@ const DEPARTMENTS: DeptDef[] = [
 		num: "03",
 		name: "Продажи и переписки",
 		short: "Продажи",
-		roles: ["Менеджер КП", "Специалист по возражениям"],
+		roles: ["Менеджер по продажам", "Специалист по клиентам"],
 		effect: "Готовят персональные КП за минуты, ускоряют переписки и дожимают «подумаю»",
 		tasks: [
 			{ id: "sales_kp", label: "Подготовка индивидуальных КП и расчётов под клиента", defaultHours: 2 },
@@ -97,7 +97,7 @@ const DEPARTMENTS: DeptDef[] = [
 		num: "05",
 		name: "Автоматизация и возня с ИИ",
 		short: "Автоматизация",
-		roles: ["Архитектор связок", "Разработчик-автоматизатор"],
+		roles: ["Разработчик-автоматизатор", "Архитектор"],
 		effect: "Убирают повторный ввод контекста в новых чатах и связывают таблицы, ботов и CRM",
 		tasks: [
 			{ id: "auto_context", label: "Объяснять нейросетям контекст бизнеса с нуля в новых чатах", defaultHours: 2 },
@@ -685,7 +685,7 @@ export default function KalkulyatorClient() {
 						</div>
 
 						<div className="kl-kpi-card is-save">
-							<div className="kl-kpi-tag">Личная ИИ-команда · Слой 1</div>
+							<div className="kl-kpi-tag">Личная ИИ-команда</div>
 							<div className="kl-kpi-num">+{formatHours(calc.savedWeek)} ч / нед</div>
 							<div className="kl-kpi-sub">
 								~70% рутины уходит ИИ-отделам (+{formatHours(calc.savedMonth)} ч и {formatNum(calc.savedCostMonth)} ₽/мес)
@@ -769,14 +769,17 @@ export default function KalkulyatorClient() {
 						)}
 					</div>
 
-					{/* Мостик к Офферу Слоя 1 (@FunnelsBot?start=from_calc) */}
+					{/* Мостик к продукту AI Products Lab (@FunnelsBot?start=from_calc) */}
 					<div className="kl-rec-box" style={{ marginTop: 14, borderColor: "rgba(127,211,182,0.45)", background: "rgba(15,110,86,0.14)" }}>
-						<div className="kl-rec-kicker">Готовое решение · Оффер Слоя 1</div>
+						<div className="kl-rec-kicker">AI PRODUCTS LAB · ЛИЧНАЯ ИИ-КОМАНДА ЗА 15 МИНУТ</div>
 						<p className="kl-rec-lead" style={{ marginBottom: 10 }}>
 							<strong>За 15 минут разверни личную ИИ-команду из 5 отделов под своё дело — и забери обратно 20+ часов в неделю.</strong>
 						</p>
-						<p className="kl-rec-lead" style={{ marginBottom: 0, fontSize: 13.5, color: "#cbd5e1" }}>
-							Отвечаешь голосом на 6 вопросов в боте → получаешь персональный артефакт (5 отделов, общая память, 10 прошитых ролей под твой голос и пульт DASHBOARD.html + видеозапуск и доступ из РФ) всего за <strong>990 ₽</strong> вместо недель настройки руками.
+						<p className="kl-rec-lead" style={{ marginBottom: 8, fontSize: 13.5, color: "#cbd5e1" }}>
+							Внутри: 5 отделов (Упаковка · Трафик · Продажи · Операционка · Автоматизация), общая память, 10 прошитых ролей и пульт управления DASHBOARD.html + бонусы: видеозапуск за 5 минут, связка доступа из РФ, протокол «Фокус в деньги» и 7 дней закрытого клуба «Состояние × ИИ × Деньги» за 0 ₽.
+						</p>
+						<p className="kl-rec-lead" style={{ marginBottom: 0, fontSize: 13.5, color: "#7fd3b6" }}>
+							Ценность <s>14 900 ₽</s> → <strong>Сегодня: 990 ₽</strong> · Гарантия запуска: не развернулось — поможем за 5 минут или вернём 990 ₽.
 						</p>
 					</div>
 
@@ -789,7 +792,7 @@ export default function KalkulyatorClient() {
 							data-direct="1"
 							data-goal="calc_offer_990"
 						>
-							Забрать личную ИИ-команду за 990 ₽ ↗
+							Забрать всё за 990 ₽ ↗
 						</a>
 						<a
 							className="kl-btn-ghost"
