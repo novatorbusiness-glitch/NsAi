@@ -20,7 +20,12 @@ export const metadata: Metadata = {
 	openGraph: { type: "website", locale: "ru_RU", siteName: site.name, images: [{ url: site.og, width: 1200, height: 630, alt: site.name }] },
 	twitter: { card: "summary_large_image" },
 	manifest: "/site.webmanifest",
-	verification: { yandex: "0a04b9c11bffe08d" },
+	verification: {
+		yandex: "0a04b9c11bffe08d",
+		other: {
+			"zen-verification": "tzzc4XAkRgvveTcXZYUVzYOytwGPoxL1LitKdVCFsihT0v4t4YTeYZIR6WrSznqw",
+		},
+	},
 	robots: { index: true, follow: true },
 	icons: {
 		icon: [
