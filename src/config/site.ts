@@ -40,6 +40,7 @@ export const site = {
 		{ href: "/book", label: "Книга" },
 	],
 	legal: [
+		{ href: "/offer", label: "Публичная оферта" },
 		{ href: "/privacy", label: "Политика обработки данных" },
 		{ href: "/consent", label: "Согласие на обработку данных" },
 	],
