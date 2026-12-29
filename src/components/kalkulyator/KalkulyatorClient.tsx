@@ -41,10 +41,12 @@ const DEPARTMENTS: DeptDef[] = [
 		name: "Упаковка и смыслы",
 		short: "Упаковка",
 		roles: ["Маркетолог-стратег", "Методолог"],
-		effect: "Ускоряют сборку офферов, лендингов, презентаций и кейсов из твоих заметок",
+		effect: "Ускоряют сборку офферов, лендингов, презентаций, кейсов и продуктовой линейки",
 		tasks: [
-			{ id: "pack_offers", label: "Офферы, лендинги, презентации", defaultHours: 2 },
-			{ id: "pack_cases", label: "Упаковка кейсов и продуктов", defaultHours: 1.5 },
+			{ id: "pack_offers", label: "Офферы, заголовки, тексты лендингов и сайтов", defaultHours: 1.5 },
+			{ id: "pack_cases", label: "Презентации, упаковка кейсов и портфолио", defaultHours: 1 },
+			{ id: "pack_lineup", label: "Продуктовая линейка, программы и тарифы", defaultHours: 0.5 },
+			{ id: "pack_research", label: "Анализ конкурентов, ЦА и распаковка смыслов", defaultHours: 0.5 },
 		],
 	},
 	{
@@ -53,10 +55,13 @@ const DEPARTMENTS: DeptDef[] = [
 		name: "Трафик и контент",
 		short: "Трафик",
 		roles: ["Копирайтер", "Специалист по контенту"],
-		effect: "Переводят 1 мысль в посты, ветки, сценарии и адаптации под все площадки",
+		effect: "Переводят 1 мысль в контент-план, посты, сценарии и адаптации под все площадки",
 		tasks: [
-			{ id: "traffic_posts", label: "Посты, ветки, сценарии видео", defaultHours: 4.5 },
-			{ id: "traffic_adapt", label: "Адаптация под TG, Threads, TenChat, Дзен", defaultHours: 2.5 },
+			{ id: "traffic_plan", label: "Придумывание тем, контент-план и рубрики", defaultHours: 1.5 },
+			{ id: "traffic_posts", label: "Написание постов, статей и веток (TG, Threads, TenChat, Дзен)", defaultHours: 3 },
+			{ id: "traffic_video", label: "Сценарии для Reels, Shorts, YouTube и эфиров", defaultHours: 1.5 },
+			{ id: "traffic_adapt", label: "Адаптация под разные площадки и обложки/визуалы", defaultHours: 1.5 },
+			{ id: "traffic_outreach", label: "Комментинг, поиск площадок, партнёров и блогеров", defaultHours: 0 },
 		],
 	},
 	{
@@ -65,10 +70,12 @@ const DEPARTMENTS: DeptDef[] = [
 		name: "Продажи и переписки",
 		short: "Продажи",
 		roles: ["Менеджер КП", "Специалист по возражениям"],
-		effect: "Готовят персональные КП за минуты и дают точные ответы на «подумаю»",
+		effect: "Готовят персональные КП за минуты, ускоряют переписки и дожимают «подумаю»",
 		tasks: [
-			{ id: "sales_kp", label: "Подготовка КП и разбор запросов", defaultHours: 3 },
-			{ id: "sales_followup", label: "Дожим «подумаю» и возражения", defaultHours: 2.5 },
+			{ id: "sales_kp", label: "Подготовка индивидуальных КП и расчётов под клиента", defaultHours: 2 },
+			{ id: "sales_inbox", label: "Ответы на входящие и переписки в мессенджерах", defaultHours: 2 },
+			{ id: "sales_followup", label: "Дожим тех, кто сказал «подумаю», и разбор возражений", defaultHours: 1.5 },
+			{ id: "sales_calls", label: "Подготовка к созвонам и разбор записей/итогов встреч", defaultHours: 0.5 },
 		],
 	},
 	{
@@ -77,25 +84,25 @@ const DEPARTMENTS: DeptDef[] = [
 		name: "Операционка и контроль",
 		short: "Операционка",
 		roles: ["Личный ассистент", "Контролёр качества"],
-		effect: "Собирают план недели, сводки, конспекты и проверяют тексты и задачи по чек-листу",
+		effect: "Собирают план недели, конспекты и сводки, проверяют тексты и задачи по чек-листу",
 		tasks: [
-			{ id: "ops_plan", label: "План недели, сводки, конспекты", defaultHours: 2.5 },
-			{ id: "ops_qa", label: "Ручная проверка текстов и задач", defaultHours: 1.5 },
+			{ id: "ops_plan", label: "Планирование недели, приоритизация и трекер задач", defaultHours: 1.5 },
+			{ id: "ops_notes", label: "Конспекты встреч, сводки, отчёты и таблицы", defaultHours: 1.5 },
+			{ id: "ops_qa", label: "Ручная вычитка, правка текстов и контроль подрядчиков", defaultHours: 1 },
+			{ id: "ops_kb", label: "Ведение базы знаний, документов и инструкций", defaultHours: 0 },
 		],
 	},
 	{
 		id: "auto",
 		num: "05",
-		name: "Автоматизация и возня с чатами ИИ",
+		name: "Автоматизация и возня с ИИ",
 		short: "Автоматизация",
 		roles: ["Архитектор связок", "Разработчик-автоматизатор"],
-		effect: "Убирают повторный ввод контекста в новых чатах и связывают инструменты напрямую",
+		effect: "Убирают повторный ввод контекста в новых чатах и связывают таблицы, ботов и CRM",
 		tasks: [
-			{
-				id: "auto_chats",
-				label: "Объяснять нейросетям контекст бизнеса с нуля в новых чатах + ручной перенос данных",
-				defaultHours: 3,
-			},
+			{ id: "auto_context", label: "Объяснять нейросетям контекст бизнеса с нуля в новых чатах", defaultHours: 2 },
+			{ id: "auto_transfer", label: "Ручной перенос данных между таблицами, ботами и CRM", defaultHours: 1 },
+			{ id: "auto_scripts", label: "Сборка и починка рассылок, ботов и мелких скриптов", defaultHours: 0 },
 		],
 	},
 ];
@@ -118,6 +125,10 @@ function buildZeroHours(): Record<string, number> {
 		}
 	}
 	return map;
+}
+
+function clampHours(val: number, max = 12): number {
+	return Math.max(0, Math.min(max, Math.round(val * 2) / 2));
 }
 
 function formatNum(val: number): string {
@@ -146,6 +157,8 @@ export default function KalkulyatorClient() {
 	const [helperApplied, setHelperApplied] = useState(false);
 
 	const [hours, setHours] = useState<Record<string, number>>(buildInitialHours);
+	const [customLabel, setCustomLabel] = useState("");
+	const [customHours, setCustomHours] = useState<number>(0);
 
 	useEffect(() => {
 		const params = new URLSearchParams(window.location.search);
@@ -200,7 +213,7 @@ export default function KalkulyatorClient() {
 	}
 
 	function setTaskHours(taskId: string, val: number) {
-		setHours((prev) => ({ ...prev, [taskId]: val }));
+		setHours((prev) => ({ ...prev, [taskId]: clampHours(val, 12) }));
 	}
 
 	const calc = useMemo(() => {
@@ -211,7 +224,10 @@ export default function KalkulyatorClient() {
 			return { ...d, weekHours, monthHours, monthCost };
 		});
 
-		const totalWeek = deptStats.reduce((s, d) => s + d.weekHours, 0);
+		const customMonthHours = customHours * WEEKS_PER_MONTH;
+		const customMonthCost = Math.round(customMonthHours * hourlyRate);
+
+		const totalWeek = deptStats.reduce((s, d) => s + d.weekHours, 0) + customHours;
 		const totalMonth = totalWeek * WEEKS_PER_MONTH;
 		const workdaysMonth = totalMonth / 8;
 		const workdaysYear = (totalMonth * 12) / 8;
@@ -223,14 +239,40 @@ export default function KalkulyatorClient() {
 		const savedMonth = totalMonth * AI_SAVE_RATIO;
 		const savedCostMonth = Math.round(costMonth * AI_SAVE_RATIO);
 
-		const sorted = [...deptStats].sort((a, b) => b.weekHours - a.weekHours);
-		const maxDeptHours = Math.max(1, sorted[0]?.weekHours || 1);
-		const topTwo = sorted.filter((d) => d.weekHours > 0).slice(0, 2);
+		const sortedDepts = [...deptStats].sort((a, b) => b.weekHours - a.weekHours);
+		const topTwo = sortedDepts.filter((d) => d.weekHours > 0).slice(0, 2);
+
+		const chartItems: {
+			id: string;
+			num: string;
+			name: string;
+			weekHours: number;
+			monthCost: number;
+		}[] = deptStats.map((d) => ({
+			id: d.id,
+			num: d.num,
+			name: d.name,
+			weekHours: d.weekHours,
+			monthCost: d.monthCost,
+		}));
+
+		if (customHours > 0) {
+			chartItems.push({
+				id: "custom",
+				num: "+",
+				name: customLabel.trim() || "Дополнительная своя рутина",
+				weekHours: customHours,
+				monthCost: customMonthCost,
+			});
+		}
+
+		chartItems.sort((a, b) => b.weekHours - a.weekHours);
+		const maxChartHours = Math.max(1, chartItems[0]?.weekHours || 1);
 
 		return {
 			deptStats,
-			sorted,
-			maxDeptHours,
+			chartItems,
+			maxChartHours,
 			topTwo,
 			totalWeek,
 			totalMonth,
@@ -242,7 +284,7 @@ export default function KalkulyatorClient() {
 			savedMonth,
 			savedCostMonth,
 		};
-	}, [hours, hourlyRate]);
+	}, [hours, hourlyRate, customHours, customLabel]);
 
 	const profileLabel = PROFILES.find((p) => p.key === profile)?.label || "Эксперт / консультант";
 
@@ -251,29 +293,45 @@ export default function KalkulyatorClient() {
 			calc.topTwo.length > 0
 				? calc.topTwo.map((d) => `${d.short} (${formatHours(d.weekHours)} ч/нед)`).join(" и ")
 				: "пока по нулям";
+		const customNote =
+			customHours > 0
+				? `\nСвоя рутина: ${customLabel.trim() || "дополнительные задачи"} (${formatHours(customHours)} ч/нед).`
+				: "";
 		const msg =
-			`Привет, Илья! Прошёл калькулятор 5 ИИ-отделов.\n` +
+			`Привет, Илья! Прошёл калькулятор потерянных часов в бизнесе.\n` +
 			`Формат: ${profileLabel}, цена часа: ${formatNum(hourlyRate)} ₽.\n` +
 			`Рутина забирает: ${formatHours(calc.totalWeek)} ч/нед (~${formatNum(calc.costMonth)} ₽/мес).\n` +
-			`Главные утечки: ${topText}.\n` +
+			`Главные утечки: ${topText}.${customNote}\n` +
 			`Хочу понять, с каких ИИ-ролей начать у себя.`;
 		return `https://t.me/ilya_novator?text=${encodeURIComponent(msg)}`;
-	}, [calc.topTwo, calc.totalWeek, calc.costMonth, hourlyRate, profileLabel]);
+	}, [calc.topTwo, calc.totalWeek, calc.costMonth, hourlyRate, profileLabel, customHours, customLabel]);
 
 	if (!unlocked) {
 		return (
 			<div className="kl-root">
 				<section className="kl-gate">
-					<div className="kl-gate-card">
+					<div className="kl-gate-card kl-frame">
+						<span className="kl-cross tl" aria-hidden="true">+</span>
+						<span className="kl-cross tr" aria-hidden="true">+</span>
+						<span className="kl-cross bl" aria-hidden="true">+</span>
+						<span className="kl-cross br" aria-hidden="true">+</span>
+
 						<div className="kl-lab-badge">
 							<span className="kl-live-dot" />
-							AI PRODUCTS LAB // LAB-01
+							AI PRODUCTS LAB // TOOL-01
 						</div>
-						<h1>Калькулятор потерянных часов по 5 ИИ-отделам</h1>
+
+						<h1>Калькулятор потерянных часов в бизнесе</h1>
 						<p>
-							Посчитай за 2 минуты, сколько часов и рублей в месяц сжигает рутина, и какие 2 ИИ-отдела вернут до 70%
-							твоего времени.
+							Посчитай за 2 минуты, сколько часов и денег сжигает рутина в 5 ключевых направлениях: упаковка, трафик,
+							продажи, операционка и автоматизация. Узнай, что можно делегировать ИИ уже на этой неделе.
 						</p>
+
+						<div className="kl-gate-pills">
+							<span className="kl-gate-pill">5 направлений · 20 задач</span>
+							<span className="kl-gate-pill">Формула цены часа</span>
+							<span className="kl-gate-pill">Расчёт потерь в ₽</span>
+						</div>
 
 						<a
 							className="kl-btn-bright"
@@ -299,7 +357,7 @@ export default function KalkulyatorClient() {
 								autoComplete="off"
 							/>
 							<div className="kl-gate-error">{codeError}</div>
-							<button type="submit" className="kl-btn-ghost-dark" style={{ width: "100%" }}>
+							<button type="submit" className="kl-btn-ghost" style={{ width: "100%" }}>
 								Открыть калькулятор
 							</button>
 						</form>
@@ -326,17 +384,21 @@ export default function KalkulyatorClient() {
 					</div>
 				)}
 
-				<header className="kl-hero">
-					<div className="kl-lab-badge">
+				<header className="kl-top">
+					<div className="kl-brand-line">
 						<span className="kl-live-dot" />
-						AI PRODUCTS LAB // LAB-01 · КАЛЬКУЛЯТОР РУТИНЫ
+						AI PRODUCTS LAB // TOOL-01
 					</div>
-					<h1 className="kl-title">Калькулятор потерянных часов по 5 ИИ-отделам</h1>
-					<p className="kl-lead">
-						Выставь цену своего часа и реальные часы на рутину в неделю. Ниже сразу соберётся твой расчёт потерь в
-						рублях и 2 приоритетных ИИ-отдела, которые разгружают быстрее всего.
-					</p>
+					<div>ВРЕМЯ РАСЧЁТА: 2 МИН</div>
 				</header>
+
+				<div className="kl-hero">
+					<h1 className="kl-title">Калькулятор потерянных часов в бизнесе</h1>
+					<p className="kl-lead">
+						Посчитай за 2 минуты, сколько часов и денег сжигает рутина в 5 ключевых направлениях: упаковка, трафик,
+						продажи, операционка и автоматизация. Ниже сразу увидишь, что можно делегировать ИИ уже на этой неделе.
+					</p>
+				</div>
 
 				{/* ШАГ 1 · ПРОФИЛЬ И ЦЕНА ЧАСА */}
 				<section className="kl-section">
@@ -433,9 +495,9 @@ export default function KalkulyatorClient() {
 								</div>
 								<div className="kl-helper-foot">
 									<div className="kl-helper-result">
-										Твоя расчётная цена часа: <strong>{formatNum(computedHelperRate)} ₽/час</strong>
+										Расчётная цена часа: <strong>{formatNum(computedHelperRate)} ₽/час</strong>
 									</div>
-									<button type="button" className="kl-btn-primary" onClick={applyHelperRate}>
+									<button type="button" className="kl-btn-bright" onClick={applyHelperRate}>
 										{helperApplied ? "Подставлено ✓" : "Подставить эту цену часа"}
 									</button>
 								</div>
@@ -444,18 +506,33 @@ export default function KalkulyatorClient() {
 					</div>
 				</section>
 
-				{/* ШАГ 2 · 5 ИИ-ОТДЕЛОВ */}
+				{/* ШАГ 2 · 5 НАПРАВЛЕНИЙ ДЕЛА (20 ЗАДАЧ) + СВОЯ РУТИНА */}
 				<section className="kl-section">
 					<div className="kl-step-head">
 						<div>
-							<div className="kl-step-kicker">Шаг 02 · 5 слоёв рутины</div>
-							<h2>Сколько часов в неделю уходит на задачи по отделам</h2>
+							<div className="kl-step-kicker">Шаг 02 · 5 направлений дела (20 задач)</div>
+							<h2>Сколько часов в неделю уходит на рутину</h2>
 						</div>
 						<div className="kl-reset-links">
-							<button type="button" className="kl-link-btn" onClick={() => setHours(buildInitialHours())}>
+							<button
+								type="button"
+								className="kl-link-btn"
+								onClick={() => {
+									setHours(buildInitialHours());
+									setCustomHours(0);
+									setCustomLabel("");
+								}}
+							>
 								Средние значения
 							</button>
-							<button type="button" className="kl-link-btn" onClick={() => setHours(buildZeroHours())}>
+							<button
+								type="button"
+								className="kl-link-btn"
+								onClick={() => {
+									setHours(buildZeroHours());
+									setCustomHours(0);
+								}}
+							>
 								Обнулить всё
 							</button>
 						</div>
@@ -481,7 +558,27 @@ export default function KalkulyatorClient() {
 													<label htmlFor={`slider-${task.id}`} className="kl-task-label">
 														{task.label}
 													</label>
-													<span className="kl-task-val">{formatHours(val)} ч/нед</span>
+													<div className="kl-stepper">
+														<button
+															type="button"
+															className="kl-step-btn"
+															aria-label={`Уменьшить часы: ${task.label}`}
+															onClick={() => setTaskHours(task.id, val - 0.5)}
+														>
+															−
+														</button>
+														<span className={`kl-task-val ${val === 0 ? "is-zero" : ""}`}>
+															{formatHours(val)} ч
+														</span>
+														<button
+															type="button"
+															className="kl-step-btn"
+															aria-label={`Увеличить часы: ${task.label}`}
+															onClick={() => setTaskHours(task.id, val + 0.5)}
+														>
+															+
+														</button>
+													</div>
 												</div>
 												<input
 													id={`slider-${task.id}`}
@@ -500,10 +597,61 @@ export default function KalkulyatorClient() {
 							</div>
 						))}
 					</div>
+
+					{/* Дополнительная своя рутина */}
+					<div className="kl-custom-card">
+						<h3 className="kl-custom-title">Не нашли свою задачу? Добавьте свою рутину</h3>
+						<div className="kl-custom-grid">
+							<input
+								className="kl-custom-input"
+								type="text"
+								placeholder="Например: монтаж видео, сверка оплат, поиск подрядчиков..."
+								aria-label="Название своей рутинной задачи"
+								value={customLabel}
+								onChange={(e) => setCustomLabel(e.target.value)}
+							/>
+							<div className="kl-stepper">
+								<button
+									type="button"
+									className="kl-step-btn"
+									aria-label="Уменьшить часы своей рутины"
+									onClick={() => setCustomHours((v) => clampHours(v - 0.5, 15))}
+								>
+									−
+								</button>
+								<span className={`kl-task-val ${customHours === 0 ? "is-zero" : ""}`}>
+									{formatHours(customHours)} ч
+								</span>
+								<button
+									type="button"
+									className="kl-step-btn"
+									aria-label="Увеличить часы своей рутины"
+									onClick={() => setCustomHours((v) => clampHours(v + 0.5, 15))}
+								>
+									+
+								</button>
+							</div>
+						</div>
+						<input
+							className="kl-slider"
+							type="range"
+							min={0}
+							max={15}
+							step={0.5}
+							aria-label="Часов в неделю на свою рутину"
+							value={customHours}
+							onChange={(e) => setCustomHours(clampHours(Number(e.target.value), 15))}
+						/>
+					</div>
 				</section>
 
-				{/* ШАГ 3 · ТЁМНЫЙ ДАШБОРД ВЕРДИКТА */}
-				<section className="kl-verdict" aria-live="polite">
+				{/* ШАГ 3 · ЛАБОРАТОРНЫЙ ВЕРДИКТ + МОСТ К ИИ-ОТДЕЛАМ */}
+				<section className="kl-verdict kl-frame" aria-live="polite">
+					<span className="kl-cross tl" aria-hidden="true">+</span>
+					<span className="kl-cross tr" aria-hidden="true">+</span>
+					<span className="kl-cross bl" aria-hidden="true">+</span>
+					<span className="kl-cross br" aria-hidden="true">+</span>
+
 					<div className="kl-verdict-head">
 						<div className="kl-verdict-kicker">
 							<span className="kl-live-dot" />
@@ -517,6 +665,9 @@ export default function KalkulyatorClient() {
 					<h2>
 						Рутина забирает {formatHours(calc.totalWeek)} ч в неделю, или {formatNum(calc.costMonth)} ₽ каждый месяц
 					</h2>
+					<p className="kl-verdict-bridge">
+						Вот сколько времени сгорает в твоём деле, и какие конкретные ИИ-отделы и роли заберут эту рутину за тебя.
+					</p>
 
 					<div className="kl-kpi-grid">
 						<div className="kl-kpi-card">
@@ -542,16 +693,16 @@ export default function KalkulyatorClient() {
 						</div>
 					</div>
 
-					{/* Рейтинг 5 отделов */}
+					{/* Рейтинг по направлениям */}
 					<div className="kl-bars-box">
 						<div className="kl-bars-title">Где утекает больше всего времени (от главного узла к меньшему)</div>
 						<div className="kl-bar-list">
-							{calc.sorted.map((d, idx) => {
+							{calc.chartItems.map((d, idx) => {
 								const pct = calc.totalWeek > 0 ? Math.round((d.weekHours / calc.totalWeek) * 100) : 0;
-								const barWidth = d.weekHours > 0 ? Math.max(4, Math.round((d.weekHours / calc.maxDeptHours) * 100)) : 0;
+								const barWidth = d.weekHours > 0 ? Math.max(4, Math.round((d.weekHours / calc.maxChartHours) * 100)) : 0;
 								const barColor =
 									d.weekHours === 0
-										? "rgba(255,255,255,0.15)"
+										? "rgba(255,255,255,0.14)"
 										: idx === 0
 											? "#ef4444"
 											: idx === 1
@@ -561,7 +712,7 @@ export default function KalkulyatorClient() {
 									<div key={d.id} className="kl-bar-item">
 										<div className="kl-bar-meta">
 											<span className="kl-bar-name">
-												<span className="kl-mono" style={{ color: "#94a3b8", fontSize: 12 }}>
+												<span className="kl-mono" style={{ color: "#849c94", fontSize: 11.5 }}>
 													{d.num}
 												</span>
 												{d.name}
@@ -581,19 +732,19 @@ export default function KalkulyatorClient() {
 						</div>
 					</div>
 
-					{/* Персональная рекомендация по 2 приоритетным отделам и ролям */}
+					{/* Персональная рекомендация по 2 приоритетным ИИ-отделам и ролям */}
 					<div className="kl-rec-box">
-						<div className="kl-rec-kicker">С чего запускать ИИ-команду в первую очередь</div>
+						<div className="kl-rec-kicker">Какие ИИ-отделы и роли включать в первую очередь</div>
 						{calc.topTwo.length > 0 ? (
 							<>
 								<p className="kl-rec-lead">
-									Твои 2 приоритетных отдела прямо сейчас:{" "}
+									Твои 2 приоритетных направления прямо сейчас:{" "}
 									<strong>
 										{firstDept.name}
 										{secondDept ? ` и ${secondDept.name}` : ""}
 									</strong>
-									. Чтобы не распыляться на всё сразу, сначала включай{" "}
-									<strong>{priorityRolesList.join(", ")}</strong>: именно эти роли снимут основную нагрузку уже в
+									. Чтобы не распыляться на всё сразу, сначала подключай{" "}
+									<strong>{priorityRolesList.join(", ")}</strong>: именно эти ИИ-роли снимут основную рутину уже в
 									первую неделю.
 								</p>
 
@@ -613,7 +764,7 @@ export default function KalkulyatorClient() {
 							</>
 						) : (
 							<p className="kl-rec-lead" style={{ marginBottom: 0 }}>
-								Выставь ползунки выше хотя бы на одном отделе, и здесь появятся твои приоритетные ИИ-роли.
+								Выставь ползунки выше хотя бы в одном направлении, и здесь появятся твои приоритетные ИИ-роли.
 							</p>
 						)}
 					</div>
@@ -630,7 +781,7 @@ export default function KalkulyatorClient() {
 							Узнать про 5 ИИ-отделов и живой разбор ↗
 						</a>
 						<a
-							className="kl-btn-ghost-dark"
+							className="kl-btn-ghost"
 							href={tgShareHref}
 							target="_blank"
 							rel="noopener noreferrer"
@@ -643,7 +794,7 @@ export default function KalkulyatorClient() {
 				</section>
 
 				<div className="kl-foot-note">
-					<span>AI Products Lab · Илья Новицкий</span>
+					<span>AI PRODUCTS LAB // ИЛЬЯ НОВИЦКИЙ</span>
 					<Link href="/materialy">← Все бесплатные материалы</Link>
 				</div>
 			</div>
