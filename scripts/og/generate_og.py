@@ -13,7 +13,7 @@ W, H = 1200, 630
 INK, INK2, ACC = '#15181a', '#4b5257', '#0F6E56'
 SECTION = {'home': 'Лаборатория воронок Ильи Новицкого', 'keisy': 'Реальные цифры и проекты', 'materialy': 'Бесплатная библиотека', 'kak-my-rabotaem': 'Как работаю в команде',
            'blog': 'Статьи и разборы', 'book': 'Книга Ильи Новицкого', 'primer-chertezha': 'Пример чертежа', 'primer-audita': 'Пример аудита',
-           'svoya-ai-sreda': 'Консультация по AI', 'offer': 'Документы', 'privacy': 'Документы', 'consent': 'Документы'}
+           'svoya-ai-sreda': 'Консультация по AI', 'kalkulyator': 'AI Products Lab · LAB-01', 'offer': 'Документы', 'privacy': 'Документы', 'consent': 'Документы'}
 
 def font(name, size, weight=None):
     f = ImageFont.truetype(f'{NM}/{name}', size)
