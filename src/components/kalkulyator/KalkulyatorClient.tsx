@@ -156,7 +156,7 @@ export default function KalkulyatorClient() {
 	const [weeklyWorkHours, setWeeklyWorkHours] = useState<number>(40);
 	const [helperApplied, setHelperApplied] = useState(false);
 
-	const [hours, setHours] = useState<Record<string, number>>(buildInitialHours);
+	const [hours, setHours] = useState<Record<string, number>>(buildZeroHours);
 	const [customLabel, setCustomLabel] = useState("");
 	const [customHours, setCustomHours] = useState<number>(0);
 
@@ -395,9 +395,14 @@ export default function KalkulyatorClient() {
 				<div className="kl-hero">
 					<h1 className="kl-title">Калькулятор потерянных часов в бизнесе</h1>
 					<p className="kl-lead">
-						Посчитай за 2 минуты, сколько часов и денег сжигает рутина в 5 ключевых направлениях: упаковка, трафик,
-						продажи, операционка и автоматизация. Ниже сразу увидишь, что можно делегировать ИИ уже на этой неделе.
+						Отметь ниже свои часы по 5 направлениям дела: упаковка, трафик, продажи, операционка и автоматизация.
+						В самом низу страницы сразу соберётся твой <strong>вердикт по цифрам, потери в рублях и персональный дашборд по ответам</strong>.
 					</p>
+					<div style={{ marginTop: 12 }}>
+						<a href="#kl-verdict" className="kl-lab-badge" style={{ textDecoration: "none" }}>
+							↓ Внизу: вердикт по цифрам и дашборд по твоим ответам
+						</a>
+					</div>
 				</div>
 
 				{/* ШАГ 1 · ПРОФИЛЬ И ЦЕНА ЧАСА */}
@@ -523,7 +528,7 @@ export default function KalkulyatorClient() {
 									setCustomLabel("");
 								}}
 							>
-								Средние значения
+								Заполнить пример
 							</button>
 							<button
 								type="button"
@@ -646,7 +651,7 @@ export default function KalkulyatorClient() {
 				</section>
 
 				{/* ШАГ 3 · ЛАБОРАТОРНЫЙ ВЕРДИКТ + МОСТ К ИИ-ОТДЕЛАМ */}
-				<section className="kl-verdict kl-frame" aria-live="polite">
+				<section id="kl-verdict" className="kl-verdict kl-frame" aria-live="polite">
 					<span className="kl-cross tl" aria-hidden="true">+</span>
 					<span className="kl-cross tr" aria-hidden="true">+</span>
 					<span className="kl-cross bl" aria-hidden="true">+</span>
