@@ -769,16 +769,27 @@ export default function KalkulyatorClient() {
 						)}
 					</div>
 
+					{/* Мостик к Офферу Слоя 1 (@FunnelsBot?start=from_calc) */}
+					<div className="kl-rec-box" style={{ marginTop: 14, borderColor: "rgba(127,211,182,0.45)", background: "rgba(15,110,86,0.14)" }}>
+						<div className="kl-rec-kicker">Готовое решение · Оффер Слоя 1</div>
+						<p className="kl-rec-lead" style={{ marginBottom: 10 }}>
+							<strong>За 15 минут разверни личную ИИ-команду из 5 отделов под своё дело — и забери обратно 20+ часов в неделю.</strong>
+						</p>
+						<p className="kl-rec-lead" style={{ marginBottom: 0, fontSize: 13.5, color: "#cbd5e1" }}>
+							Отвечаешь голосом на 6 вопросов в боте → получаешь персональный артефакт (5 отделов, общая память, 10 прошитых ролей под твой голос и пульт DASHBOARD.html + видеозапуск и доступ из РФ) всего за <strong>990 ₽</strong> вместо недель настройки руками.
+						</p>
+					</div>
+
 					<div className="kl-cta-row">
 						<a
 							className="kl-btn-bright"
-							href="https://t.me/lowcortisol_ai"
+							href="https://t.me/FunnelsBot?start=from_calc"
 							target="_blank"
 							rel="noopener noreferrer"
 							data-direct="1"
-							data-goal="calc_channel"
+							data-goal="calc_offer_990"
 						>
-							Узнать про 5 ИИ-отделов и живой разбор ↗
+							Забрать личную ИИ-команду за 990 ₽ ↗
 						</a>
 						<a
 							className="kl-btn-ghost"
