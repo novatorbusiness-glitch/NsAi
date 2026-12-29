@@ -44,23 +44,23 @@
 .mat-card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(17,25,22,.09);border-color:rgba(14,122,91,.35)}
 
 /* Цветные «обложки-коробки» сверху каждой карточки */
-.mat-cover{position:relative;padding:18px 18px 22px;min-height:212px;display:flex;flex-direction:column;justify-content:space-between;color:#ffffff;overflow:hidden}
+.mat-cover{position:relative;padding:18px 18px 20px;height:228px;display:flex;flex-direction:column;justify-content:space-between;color:#ffffff;overflow:hidden;box-sizing:border-box}
 .mat-cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1px);background-size:18px 18px;opacity:.55;pointer-events:none}
 .mat-cover.t-emerald{background:linear-gradient(145deg,#0d7c5c 0%,#084b38 100%)}
 .mat-cover.t-blue{background:linear-gradient(145deg,#2563eb 0%,#17388a 100%)}
 .mat-cover.t-violet{background:linear-gradient(145deg,#7c3aed 0%,#461b8f 100%)}
 .mat-cover.t-slate{background:linear-gradient(145deg,#1d2e28 0%,#0c1512 100%)}
 
-.mat-cover-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.mat-order{font:600 11px/1 var(--m);letter-spacing:.05em;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.24);color:rgba(255,255,255,.92)}
-.mat-badge{font:700 11px/1 var(--f);padding:5px 10px;border-radius:999px;background:#fbbf24;color:#111916;white-space:nowrap}
+.mat-cover-top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}
+.mat-order{font:600 11px/1 var(--m);letter-spacing:.05em;padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.24);color:rgba(255,255,255,.92);white-space:nowrap;flex-shrink:0}
+.mat-badge{font:700 11px/1 var(--f);padding:5px 10px;border-radius:999px;background:#fbbf24;color:#111916;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60%}
 
-.mat-cover-box{position:relative;z-index:2;margin-top:16px;padding:16px 14px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(4px)}
+.mat-cover-box{position:relative;z-index:2;margin-top:14px;flex:1;padding:14px 14px;border-radius:12px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(4px);display:flex;flex-direction:column;justify-content:center;overflow:hidden}
 .mat-cover-box:has(.mat-cover-shot){padding:6px;background:rgba(255,255,255,.95);border-color:rgba(255,255,255,.85);box-shadow:0 8px 20px rgba(0,0,0,.22)}
-.mat-cover-shot{display:block;width:100%;height:auto;border-radius:7px}
-.mat-cover-kicker{display:block;font:600 9.5px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:8px}
-.mat-cover-title{display:block;font:800 20px/1.12 var(--f);letter-spacing:-.02em;color:#ffffff;white-space:pre-line}
-.mat-cover-sub{display:block;margin-top:8px;font:500 12px/1.35 var(--f);color:rgba(255,255,255,.84)}
+.mat-cover-shot{display:block;width:100%;height:100%;object-fit:cover;border-radius:7px}
+.mat-cover-kicker{display:block;font:600 9.5px/1.2 var(--m);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.78);margin-bottom:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mat-cover-title{display:block;font:800 19px/1.12 var(--f);letter-spacing:-.02em;color:#ffffff;white-space:pre-line}
+.mat-cover-sub{display:block;margin-top:6px;font:500 12px/1.3 var(--f);color:rgba(255,255,255,.84)}
 
 /* Тело карточки */
 .mat-body{padding:20px 18px 20px;display:flex;flex-direction:column;flex:1}
